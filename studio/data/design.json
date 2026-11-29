@@ -831,6 +831,17 @@
    "yaw": 3.14159,
    "pitch": -0.05,
    "fov": 75
+  },
+  {
+   "id": "ff-console",
+   "name": "21. Living room: console behind the sofa (owner 11/29 photo idea)",
+   "level": "first",
+   "x": 352,
+   "y": 320,
+   "eye": 54,
+   "yaw": 1.5708,
+   "pitch": -0.2,
+   "fov": 66
   }
  ],
  "features": {
