@@ -505,6 +505,23 @@
      "color": "#5a9e6f"
     }
    }
+  },
+  "nookpaint": {
+   "label": "Dining nook colour block (concept)",
+   "items": {
+    "off": {
+     "name": "Off: walls as the room",
+     "color": "#e9e3d9"
+    },
+    "clay": {
+     "name": "Muted clay, to about 72 in",
+     "color": "#b48a72"
+    },
+    "olive": {
+     "name": "Muted olive, to about 72 in",
+     "color": "#928f6a"
+    }
+   }
   }
  },
  "schemes": [
@@ -842,6 +859,50 @@
    "yaw": 1.5708,
    "pitch": -0.2,
    "fov": 66
+  },
+  {
+   "id": "ff-mirror",
+   "name": "23. Living room: tall mirror on the north wall, opposite the window (owner 11/30)",
+   "level": "first",
+   "x": 232,
+   "y": 350,
+   "eye": 60,
+   "yaw": -0.25,
+   "pitch": -0.02,
+   "fov": 70
+  },
+  {
+   "id": "ff-tvwall",
+   "name": "22. Living room: TV wall from the sofa, seated (owner 11/30: TV 28 in south)",
+   "level": "first",
+   "x": 274,
+   "y": 316.4,
+   "eye": 42,
+   "yaw": 1.5708,
+   "pitch": -0.02,
+   "fov": 68
+  },
+  {
+   "id": "ff-nook",
+   "name": "24. Living room: dining nook (owner 11/30)",
+   "level": "first",
+   "x": 270,
+   "y": 292,
+   "eye": 58,
+   "yaw": -0.8,
+   "pitch": -0.08,
+   "fov": 68
+  },
+  {
+   "id": "ff-tvsofa",
+   "name": "25. Living room: TV wall from the sofa, TV lowered to about 57 in (owner 11/30)",
+   "level": "first",
+   "x": 276,
+   "y": 320,
+   "eye": 42,
+   "yaw": 1.5708,
+   "pitch": 0.03,
+   "fov": 78
   }
  ],
  "features": {
@@ -1252,6 +1313,12 @@
     "why": "The 11/22 room tests' routes, re-run on this model: the width is the narrowest point of the widest route from just inside the room's door to each spot (1 in grid). The route may finish within 12 in of each spot. Furniture as placed, chairs counted occupied (about 22 x 22 in), wall-hung pieces ignored, open door leaves not counted, design layers not counted. Green 36 in or more, amber 30 to 36, red under 30. Model figures about +/- 4 in: a check on the design, not a measurement.",
     "source": "route_layer.py (build 2026-11-22d); method of claude/3d/studio_v1/design_tests/*_test.py",
     "fix": "Re-run after the field measurements and with the actual furniture sizes."
+   },
+   "nookpaint": {
+    "status": "owner concept",
+    "why": "Owner 11/30: a switchable colour block behind the dining banquette, to judge whether it should read as a booth. Off by default. Screen colours only; no paint is selected, and the room palette (SW City Loft walls) is unchanged.",
+    "source": "Owner 11/30",
+    "fix": "Owner choice; paint sample on the wall if kept"
    }
   },
   "aduwin": {
@@ -15288,6 +15355,60 @@
      "level": "lower"
     }
    ]
+  },
+  "nookpaint": {
+   "clay": [
+    {
+     "type": "box",
+     "x": 314.0,
+     "y": 199.5,
+     "w": 53.0,
+     "d": 0.12,
+     "z": 0,
+     "h": 72,
+     "mat": "nookClay",
+     "level": "first",
+     "label": "Colour block, muted clay, on the two walls behind the banquette, up to about 72 in with a crisp top line (owner 11/30 concept; screen colour, not a selection)"
+    },
+    {
+     "type": "box",
+     "x": 366.75,
+     "y": 199.6,
+     "w": 0.12,
+     "d": 53.0,
+     "z": 0,
+     "h": 72,
+     "mat": "nookClay",
+     "level": "first",
+     "label": "Colour block, muted clay, on the two walls behind the banquette, up to about 72 in with a crisp top line (owner 11/30 concept; screen colour, not a selection)"
+    }
+   ],
+   "olive": [
+    {
+     "type": "box",
+     "x": 314.0,
+     "y": 199.5,
+     "w": 53.0,
+     "d": 0.12,
+     "z": 0,
+     "h": 72,
+     "mat": "nookOlive",
+     "level": "first",
+     "label": "Colour block, muted olive, on the two walls behind the banquette, up to about 72 in with a crisp top line (owner 11/30 concept; screen colour, not a selection)"
+    },
+    {
+     "type": "box",
+     "x": 366.75,
+     "y": 199.6,
+     "w": 0.12,
+     "d": 53.0,
+     "z": 0,
+     "h": 72,
+     "mat": "nookOlive",
+     "level": "first",
+     "label": "Colour block, muted olive, on the two walls behind the banquette, up to about 72 in with a crisp top line (owner 11/30 concept; screen colour, not a selection)"
+    }
+   ]
   }
  },
  "people": {
@@ -15373,13 +15494,13 @@
    },
    {
     "level": "first",
-    "x": 293.0,
-    "y": 237.5,
-    "yaw": -1.5708,
+    "x": 324.0,
+    "y": 214.0,
+    "yaw": 3.14159,
     "pose": "seat",
     "seat": 18,
     "h": 69,
-    "label": "Person at the dining table"
+    "label": "Person at the dining table, on the banquette north run"
    }
   ]
  }
