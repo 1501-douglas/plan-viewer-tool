@@ -903,6 +903,17 @@
    "yaw": 1.5708,
    "pitch": 0.03,
    "fov": 78
+  },
+  {
+   "id": "ff-hallend",
+   "name": "26. First-floor hall toward the end wall, master and Bed 132 doors (owner 11/30)",
+   "level": "first",
+   "x": 290,
+   "y": 178,
+   "eye": 62,
+   "yaw": -1.5708,
+   "pitch": -0.02,
+   "fov": 70
   }
  ],
  "features": {
