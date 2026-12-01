@@ -522,6 +522,40 @@
      "color": "#928f6a"
     }
    }
+  },
+  "bwaccent": {
+   "label": "Black & white accents (comparison only)",
+   "items": {
+    "off": {
+     "name": "Off: staging as designed",
+     "color": "#d8c9b4"
+    },
+    "selective": {
+     "name": "Selective: living and dining, hall and foyer, apartment (ADU)",
+     "color": "#3a3936"
+    }
+   }
+  },
+  "bwextra": {
+   "label": "Black & white extras (comparison only)",
+   "items": {
+    "none": {
+     "name": "None",
+     "color": "#d8c9b4"
+    },
+    "family": {
+     "name": "Family room",
+     "color": "#5a5854"
+    },
+    "bedart": {
+     "name": "First-floor bedrooms, art only",
+     "color": "#8a8a8a"
+    },
+    "both": {
+     "name": "Family room and bedroom art",
+     "color": "#4b4946"
+    }
+   }
   }
  },
  "schemes": [
@@ -914,6 +948,39 @@
    "yaw": -1.5708,
    "pitch": -0.02,
    "fov": 70
+  },
+  {
+   "id": "adu-dresser",
+   "name": "27. Apartment bedroom: dresser under the south window (owner 11/30)",
+   "level": "lower",
+   "x": 527,
+   "y": 300,
+   "eye": 60,
+   "yaw": 3.14159,
+   "pitch": -0.15,
+   "fov": 70
+  },
+  {
+   "id": "ff-mdresser",
+   "name": "28. Master: media dresser under the TV (owner 11/30)",
+   "level": "first",
+   "x": 545,
+   "y": 340,
+   "eye": 60,
+   "yaw": -0.35,
+   "pitch": -0.12,
+   "fov": 70
+  },
+  {
+   "id": "ll-laundry",
+   "name": "29. Common bath: laundry stack beside the shower (owner 12/01)",
+   "level": "lower",
+   "x": 122,
+   "y": 14,
+   "eye": 62,
+   "yaw": 2.95,
+   "pitch": -0.16,
+   "fov": 80
   }
  ],
  "features": {
@@ -1805,28 +1872,6 @@
     },
     {
      "type": "box",
-     "x": 491.5,
-     "y": 400.0,
-     "w": 83.0,
-     "d": 1.0,
-     "z": 89.5,
-     "h": 1.0,
-     "mat": "black",
-     "label": "Curtain rod, wall-mounted just under the ceiling: ADU bedroom south window (owner 11/22)"
-    },
-    {
-     "type": "box",
-     "x": 560.5,
-     "y": 397.0,
-     "w": 12.0,
-     "d": 3.5,
-     "z": 1.0,
-     "h": 88.0,
-     "mat": "curtain",
-     "label": "Blackout curtain and sheer, one-way stack east of the south window (owner 11/22)"
-    },
-    {
-     "type": "box",
      "x": 7.5,
      "y": 220.0,
      "w": 1.0,
@@ -1879,6 +1924,30 @@
      "h": 88.0,
      "mat": "curtain",
      "label": "Curtain stack: family room south window (owner 11/22)"
+    },
+    {
+     "type": "box",
+     "x": 494.0,
+     "y": 404.5,
+     "w": 66.0,
+     "d": 2.5,
+     "z": 81.5,
+     "h": 2.2,
+     "mat": "cassette",
+     "level": "lower",
+     "label": "Shade cassette, inside the opening: ADU bedroom south window (owner 11/30, O13)"
+    },
+    {
+     "type": "box",
+     "x": 494.5,
+     "y": 406.0,
+     "w": 65.0,
+     "d": 0.4,
+     "z": 66.0,
+     "h": 15.5,
+     "mat": "shade",
+     "level": "lower",
+     "label": "Blackout roller shade, inside mount, shown about a third down: ADU bedroom south window, so the dresser can sit under it (owner 11/30, O13; confirm window depth and operation clearance before ordering)"
     }
    ],
    "none": []
@@ -15420,6 +15489,12 @@
      "label": "Colour block, muted olive, on the two walls behind the banquette, up to about 72 in with a crisp top line (owner 11/30 concept; screen colour, not a selection)"
     }
    ]
+  },
+  "bwaccent": {
+   "selective": []
+  },
+  "bwextra": {
+   "family": []
   }
  },
  "people": {
