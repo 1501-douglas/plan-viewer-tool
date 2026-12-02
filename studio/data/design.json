@@ -556,6 +556,114 @@
      "color": "#4b4946"
     }
    }
+  },
+  "bedmirror": {
+   "label": "Bedroom mirrors (comparison only)",
+   "items": {
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    },
+    "on": {
+     "name": "Wall mirrors (master, Bed 113, ADU bedroom) + over-the-door mirrors (Bed 132, Bed 121)",
+     "color": "#cdd5da"
+    }
+   }
+  },
+  "ccshelf": {
+   "label": "Content corner: oak ledge shelf",
+   "items": {
+    "on": {
+     "name": "On",
+     "color": "#c9a47e"
+    },
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    }
+   }
+  },
+  "ccpanel": {
+   "label": "Content corner: acoustic art panel",
+   "items": {
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    },
+    "on": {
+     "name": "On",
+     "color": "#c9a47e"
+    }
+   }
+  },
+  "ccrug": {
+   "label": "Content corner: round rug",
+   "items": {
+    "on": {
+     "name": "On",
+     "color": "#c9a47e"
+    },
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    }
+   }
+  },
+  "ccled": {
+   "label": "Content corner: LED strip behind the banquette",
+   "items": {
+    "on": {
+     "name": "On",
+     "color": "#c9a47e"
+    },
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    }
+   }
+  },
+  "cctable": {
+   "label": "Content corner: table styling",
+   "items": {
+    "on": {
+     "name": "On",
+     "color": "#c9a47e"
+    },
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    }
+   }
+  },
+  "ccplant": {
+   "label": "Content corner: tall plant (test)",
+   "items": {
+    "off": {
+     "name": "Off",
+     "color": "#e9e5dd"
+    },
+    "on": {
+     "name": "On",
+     "color": "#c9a47e"
+    }
+   }
+  },
+  "ccwall": {
+   "label": "Content corner: backdrop finish (comparison)",
+   "items": {
+    "paint": {
+     "name": "C: painted colour block (baseline)",
+     "color": "#b48a72"
+    },
+    "limewash": {
+     "name": "A: limewash, same colour, soft mineral texture",
+     "color": "#c49a80"
+    },
+    "slats": {
+     "name": "B: light oak slats on the north wall",
+     "color": "#c9a77c"
+    }
+   }
   }
  },
  "schemes": [
@@ -972,8 +1080,8 @@
    "fov": 70
   },
   {
-   "id": "ll-laundry",
-   "name": "29. Common bath: laundry stack beside the shower (owner 12/01)",
+   "id": "ll-commonbath-sw",
+   "name": "29. Common bath: shower and linen shelves (owner 12/01)",
    "level": "lower",
    "x": 122,
    "y": 14,
@@ -981,6 +1089,17 @@
    "yaw": 2.95,
    "pitch": -0.16,
    "fov": 80
+  },
+  {
+   "id": "ff-content",
+   "name": "30. Living: content corner (dining nook), camera about 6 ft away on a tripod (owner 12/01)",
+   "level": "first",
+   "x": 306,
+   "y": 274,
+   "eye": 44,
+   "yaw": -0.49,
+   "pitch": -0.04,
+   "fov": 60
   }
  ],
  "features": {
@@ -15495,6 +15614,30 @@
   },
   "bwextra": {
    "family": []
+  },
+  "bedmirror": {
+   "on": []
+  },
+  "ccshelf": {
+   "on": []
+  },
+  "ccpanel": {
+   "on": []
+  },
+  "ccrug": {
+   "on": []
+  },
+  "ccled": {
+   "on": []
+  },
+  "cctable": {
+   "on": []
+  },
+  "ccplant": {
+   "on": []
+  },
+  "ccwall": {
+   "limewash": []
   }
  },
  "people": {
