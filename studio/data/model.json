@@ -4066,9 +4066,9 @@
      "feat": 0
     },
     {
-     "x": 206,
+     "x": 223.5,
      "y": 363.5,
-     "w": 109.5,
+     "w": 65.0,
      "d": 6,
      "feat": 0
     },
@@ -4102,9 +4102,9 @@
     },
     {
      "x": 0,
-     "y": 234.5,
+     "y": 213,
      "w": 6,
-     "d": 75.5,
+     "d": 97,
      "feat": 0
     },
     {
@@ -4188,7 +4188,7 @@
      "x": 2.5,
      "y": 198,
      "w": 4.5,
-     "d": 36.5,
+     "d": 15,
      "feat": 0
     },
     {
@@ -4231,7 +4231,7 @@
      "x": 2.5,
      "y": 193,
      "w": 3.5,
-     "d": 41.5,
+     "d": 20,
      "feat": 0
     },
     {
@@ -4605,6 +4605,20 @@
      "w": 4,
      "d": 13.0,
      "feat": 0
+    },
+    {
+     "x": 206,
+     "y": 363.5,
+     "w": 17.5,
+     "d": 6,
+     "feat": 0
+    },
+    {
+     "x": 288.5,
+     "y": 363.5,
+     "w": 27.0,
+     "d": 6,
+     "feat": 0
     }
    ],
    "diag": [
@@ -4670,14 +4684,14 @@
    "windows": [
     {
      "x": 0,
-     "y": 234.5,
+     "y": 213,
      "w": 6,
-     "d": 75.5
+     "d": 97
     },
     {
-     "x": 206,
+     "x": 223.5,
      "y": 363.5,
-     "w": 109.5,
+     "w": 65.0,
      "d": 6
     },
     {
@@ -4904,48 +4918,6 @@
      "kind": "table",
      "label": "coffee table (family room)",
      "op": 1,
-     "info": "famApprox"
-    },
-    {
-     "x": 196,
-     "y": 246,
-     "w": 20,
-     "d": 72,
-     "h": 36,
-     "z": 0,
-     "kind": "table",
-     "label": "counter-height table 72 x 20",
-     "op": 1,
-     "info": "famApprox"
-    },
-    {
-     "cx": 184,
-     "cy": 258,
-     "r": 7,
-     "h": 26,
-     "z": 0,
-     "kind": "chair",
-     "label": "stool",
-     "info": "famApprox"
-    },
-    {
-     "cx": 184,
-     "cy": 280,
-     "r": 7,
-     "h": 26,
-     "z": 0,
-     "kind": "chair",
-     "label": "stool",
-     "info": "famApprox"
-    },
-    {
-     "cx": 184,
-     "cy": 302,
-     "r": 7,
-     "h": 26,
-     "z": 0,
-     "kind": "chair",
-     "label": "stool",
      "info": "famApprox"
     },
     {
@@ -5451,63 +5423,58 @@
      "info": "design1122"
     },
     {
-     "cx": 100.0,
-     "cy": 285.0,
-     "r": 24.0,
-     "h": 30,
+     "x": 58,
+     "y": 230.1,
+     "w": 78,
+     "d": 38,
+     "h": 36,
      "z": 0,
-     "kind": "table",
-     "label": "48 in round table, game and dining zone (F2, owner 11/22); modern pedestal table, chairs tuck under (owner 11/24)",
-     "info": "design1122",
-     "pedestal": true
+     "kind": "island",
+     "overS": 14,
+     "overW": 14,
+     "info": "island1202",
+     "label": "contemporary freestanding island, top about 78 x 38 in, 36 in high, about 42 in in front of the wet bar: seats four (three stools on the room side, one at the west end, 14 in overhangs); light oak top with a waterfall east end, flat matte warm-white base with storage on the bar side (three drawers, a door with a shelf, two deep drawers; matte black edge pulls), casters hidden behind a recessed plinth; no power or plumbing (owner 12/02, replaces the 48 in round table and four chairs)",
+     "store": "N"
     },
     {
-     "x": 91.0,
-     "y": 249.0,
-     "w": 18.0,
-     "d": 18.0,
-     "h": 18,
+     "cx": 78,
+     "cy": 261.1,
+     "r": 7,
+     "h": 26,
      "z": 0,
-     "kind": "chairw",
-     "label": "chair at the 48 in round table (F2, owner 11/22), tucked under the table (owner 11/24)",
-     "info": "design1122",
-     "back": "N"
+     "kind": "chair",
+     "label": "backless counter stool, 24 to 26 in seat, tucked under the island overhang (owner 12/02)",
+     "info": "island1202"
     },
     {
-     "x": 91.0,
-     "y": 303.0,
-     "w": 18.0,
-     "d": 18.0,
-     "h": 18,
+     "cx": 102,
+     "cy": 268.1,
+     "r": 7,
+     "h": 26,
      "z": 0,
-     "kind": "chairw",
-     "label": "chair at the 48 in round table (F2, owner 11/22), tucked under the table (owner 11/24)",
-     "info": "design1122",
-     "back": "S"
+     "kind": "chair",
+     "label": "backless counter stool, 24 to 26 in seat, pulled out and in use at the island (owner 12/02)",
+     "info": "island1202"
     },
     {
-     "x": 64.0,
-     "y": 276.0,
-     "w": 18.0,
-     "d": 18.0,
-     "h": 18,
+     "cx": 126,
+     "cy": 261.1,
+     "r": 7,
+     "h": 26,
      "z": 0,
-     "kind": "chairw",
-     "label": "chair at the 48 in round table (F2, owner 11/22), tucked under the table (owner 11/24)",
-     "info": "design1122",
-     "back": "W"
+     "kind": "chair",
+     "label": "backless counter stool, 24 to 26 in seat, tucked under the island overhang (owner 12/02)",
+     "info": "island1202"
     },
     {
-     "x": 118.0,
-     "y": 276.0,
-     "w": 18.0,
-     "d": 18.0,
-     "h": 18,
+     "cx": 65,
+     "cy": 247.1,
+     "r": 7,
+     "h": 26,
      "z": 0,
-     "kind": "chairw",
-     "label": "chair at the 48 in round table (F2, owner 11/22), tucked under the table (owner 11/24)",
-     "info": "design1122",
-     "back": "E"
+     "kind": "chair",
+     "label": "backless counter stool, 24 to 26 in seat, tucked under the island west-end overhang (owner 12/02)",
+     "info": "island1202"
     },
     {
      "x": 602.5,

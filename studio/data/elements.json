@@ -186,31 +186,31 @@
    "level": "lower",
    "name": "Family room window, west",
    "x": 0,
-   "y": 234.5,
+   "y": 213,
    "values": {
-    "width_in": 75.5,
+    "width_in": 97,
     "sill_in": 48,
     "head_in": 84
    },
-   "status": "assumed",
-   "why": "Width 6'-4\" scaled from the owner sheets (about \u00b14 in). A001 gives no sill or head heights and there is no window schedule, so the 48 in sill and 84 in head are one placeholder used for every window on this level.",
-   "source": "Douglas_Plan_Geometry_v1.json (10/01) for width; heights are placeholders",
+   "status": "drawing-derived",
+   "why": "Width about 8 ft, scaled from the listing floor plan, which with the listing photo shows this window wider than the 10/01 geometry file (75.5 in). Not measured. The 48 in sill and 84 in head are placeholders. D13.",
+   "source": "Listing floor plan (CubiCasa, \"highly reliable but not guaranteed\"), scaled, and the owner's listing photo (12/07); heights are placeholders",
    "fix": "Measure width, sill height and head height (Site measurement worksheet (11/18), row L-31)."
   },
   {
    "id": "L-32",
    "level": "lower",
    "name": "Family room window, south",
-   "x": 206,
+   "x": 223.5,
    "y": 363.5,
    "values": {
-    "width_in": 109.5,
+    "width_in": 65.0,
     "sill_in": 48,
     "head_in": 84
    },
-   "status": "assumed",
-   "why": "Width 9'-2\" scaled from the owner sheets (about \u00b14 in). A001 gives no sill or head heights and there is no window schedule, so the 48 in sill and 84 in head are one placeholder used for every window on this level.",
-   "source": "Douglas_Plan_Geometry_v1.json (10/01) for width; heights are placeholders",
+   "status": "drawing-derived",
+   "why": "Width about 5 ft 5 in, centred about 21 ft from the west wall, scaled from the listing floor plan and confirmed smaller than modeled by the owner's listing photo (12/07); the 10/01 geometry file had 109.5 in. Not measured. The 48 in sill and 84 in head are placeholders. D13.",
+   "source": "Listing floor plan (CubiCasa, \"highly reliable but not guaranteed\"), scaled, and the owner's listing photo (12/07); heights are placeholders",
    "fix": "Measure width, sill height and head height (Site measurement worksheet (11/18), row L-32)."
   },
   {
@@ -506,6 +506,12 @@
    "title": "Gap in the Bed 113 / stair landing wall (closed 11/21)",
    "detail": "The 10/01 geometry file left a 32.5 in gap (y 7.5 to 40) at the north end of the wall between Bed 113 and the top of the stair. No record puts a door there; Bed 113 opens from the hall, and the room showed the stair landing through the gap. Closed on 11/21 with a 4.5 in wall matching the segment below it. The plan viewer walls layer and the owner sheets draw the same gap. Position drawing-derived, about +/- 4 in.",
    "settles": "Field-measure the Bed 113 west wall and the top of the stair (site visit; worksheet rows L-06 and L-07)"
+  },
+  {
+   "id": "D13",
+   "title": "Family room window sizes (3D model updated 12/07; owner sheets not)",
+   "detail": "The 10/01 geometry file modeled the family room south window at 109.5 in and the west window at 75.5 in. The owner's listing photo (12/07) shows the south window clearly smaller than modeled, and the listing floor plan (CubiCasa) scales to about 65 in south (centred about x 256) and about 97 in west. The 3D model takes the listing-plan sizes (owner, 12/07: 3D model only). The owner sheets, the plan viewer and any curtain or escape-window planning still use the 10/01 sizes until measured.",
+   "settles": "Field-measure both windows: width, sill height, head height and distance from the nearest corner (worksheet rows L-31, L-32)"
   }
  ]
 }

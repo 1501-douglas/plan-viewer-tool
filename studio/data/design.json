@@ -316,8 +316,20 @@
      "name": "Family room (as planned)",
      "color": "#c9c2b8"
     },
+    "lshape": {
+     "name": "L: L-sectional facing a TV on the brick, queen bed at the east end (hypothetical 12/07)",
+     "color": "#a99a86"
+    },
+    "lbrick": {
+     "name": "L2: L-sectional centred on a TV on the brick, queen bed behind a slat screen, wardrobe and chest (hypothetical 12/07)",
+     "color": "#b39c7c"
+    },
+    "ushape": {
+     "name": "U: U-sectional dividing off the bed, best fit (hypothetical 12/07)",
+     "color": "#9c8f9e"
+    },
     "studio": {
-     "name": "Future guest-studio concept (not a sleeping room until an escape window is installed)",
+     "name": "C: queen wall bed on the east wall (earlier guest-studio concept)",
      "color": "#8fa3b5"
     }
    }
@@ -662,6 +674,19 @@
     "slats": {
      "name": "B: light oak slats on the north wall",
      "color": "#c9a77c"
+    }
+   }
+  },
+  "ltwall": {
+   "label": "Living room TV wall (owner 12/03 preview)",
+   "items": {
+    "lime": {
+     "name": "Warm limewash, charcoal fireplace surround, tall plant (12/03 preview)",
+     "color": "#e6dfd4"
+    },
+    "paint": {
+     "name": "Painted flat wall (11/30, comparison)",
+     "color": "#f2efe9"
     }
    }
   }
@@ -1100,6 +1125,28 @@
    "yaw": -0.49,
    "pitch": -0.04,
    "fov": 60
+  },
+  {
+   "id": "fam-island",
+   "name": "33. Family room: the freestanding island at the wet bar",
+   "level": "lower",
+   "x": 150,
+   "y": 352,
+   "eye": 62,
+   "yaw": 0.33,
+   "pitch": -0.14,
+   "fov": 66
+  },
+  {
+   "id": "fam-island-bar",
+   "name": "34. Family room: the island storage, from the wet bar",
+   "level": "lower",
+   "x": 156,
+   "y": 194,
+   "eye": 64,
+   "yaw": 2.29,
+   "pitch": -0.38,
+   "fov": 74
   }
  ],
  "features": {
@@ -1268,6 +1315,24 @@
    },
    "famuse": {
     "studio": [
+     "75\" TV",
+     "low linear electric fireplace",
+     "sofa 90 x 38",
+     "coffee table (family room)"
+    ],
+    "lshape": [
+     "75\" TV",
+     "low linear electric fireplace",
+     "sofa 90 x 38",
+     "coffee table (family room)"
+    ],
+    "ushape": [
+     "75\" TV",
+     "low linear electric fireplace",
+     "sofa 90 x 38",
+     "coffee table (family room)"
+    ],
+    "lbrick": [
      "75\" TV",
      "low linear electric fireplace",
      "sofa 90 x 38",
@@ -1448,12 +1513,419 @@
      "h": 80,
      "label": "Hall door: conceptual only, not approved construction (a new partition and door would need the architect)"
     }
+   ],
+   "lshape": [
+    {
+     "type": "furn",
+     "label": "L-sectional, long run about 96 in along the south wall, facing the TV on the brick (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 154,
+       "y": 327,
+       "w": 96,
+       "d": 36,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "S",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "L-sectional return about 72 in, its back to the bed (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 214,
+       "y": 255,
+       "w": 36,
+       "d": 72,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "E",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Coffee table (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 168,
+       "y": 278,
+       "w": 40,
+       "d": 22,
+       "h": 16,
+       "z": 0,
+       "kind": "table",
+       "label": "coffee table"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Queen bed 60 x 80, head on the east (feature) wall (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 277,
+       "y": 250,
+       "w": 80,
+       "d": 60,
+       "h": 22,
+       "z": 0,
+       "kind": "bed",
+       "label": "bed"
+      },
+      {
+       "x": 356,
+       "y": 250,
+       "w": 1,
+       "d": 60,
+       "h": 40,
+       "z": 0,
+       "kind": "head",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Nightstand, north (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 339,
+       "y": 230,
+       "w": 18,
+       "d": 18,
+       "h": 24,
+       "z": 0,
+       "kind": "wood",
+       "label": "nightstand"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Nightstand, south (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 339,
+       "y": 312,
+       "w": 18,
+       "d": 18,
+       "h": 24,
+       "z": 0,
+       "kind": "wood",
+       "label": "nightstand"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 201,
+     "y": 201,
+     "w": 48,
+     "d": 2,
+     "z": 38,
+     "h": 28,
+     "mat": "black",
+     "label": "55 in TV on the brick (north) wall, surface-mounted (hypothetical 12/07)"
+    }
+   ],
+   "ushape": [
+    {
+     "type": "furn",
+     "label": "U-sectional back run about 108 in (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 142,
+       "y": 327,
+       "w": 108,
+       "d": 36,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "S",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "U-sectional west arm, about 6 in from the island (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 142,
+       "y": 255,
+       "w": 36,
+       "d": 72,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "W",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "U-sectional east arm, its back to the bed (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 214,
+       "y": 255,
+       "w": 36,
+       "d": 72,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "E",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Coffee table (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 186,
+       "y": 272,
+       "w": 20,
+       "d": 40,
+       "h": 16,
+       "z": 0,
+       "kind": "table",
+       "label": "coffee table"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Queen bed 60 x 80, head on the east (feature) wall (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 277,
+       "y": 250,
+       "w": 80,
+       "d": 60,
+       "h": 22,
+       "z": 0,
+       "kind": "bed",
+       "label": "bed"
+      },
+      {
+       "x": 356,
+       "y": 250,
+       "w": 1,
+       "d": 60,
+       "h": 40,
+       "z": 0,
+       "kind": "head",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Nightstand, north (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 339,
+       "y": 230,
+       "w": 18,
+       "d": 18,
+       "h": 24,
+       "z": 0,
+       "kind": "wood",
+       "label": "nightstand"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Nightstand, south (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 339,
+       "y": 312,
+       "w": 18,
+       "d": 18,
+       "h": 24,
+       "z": 0,
+       "kind": "wood",
+       "label": "nightstand"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 201,
+     "y": 201,
+     "w": 48,
+     "d": 2,
+     "z": 38,
+     "h": 28,
+     "mat": "black",
+     "label": "55 in TV on the brick (north) wall, surface-mounted (hypothetical 12/07)"
+    }
+   ],
+   "lbrick": [
+    {
+     "type": "furn",
+     "label": "L-sectional, long run about 84 in along the south wall, centred on the TV (hypothetical 12/07, refined)",
+     "parts": [
+      {
+       "x": 188.0,
+       "y": 327,
+       "w": 84,
+       "d": 36,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "S",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "L-sectional return about 72 in, its back to the bed (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 236.0,
+       "y": 255,
+       "w": 36,
+       "d": 72,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "E",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Coffee table (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 212.0,
+       "y": 290,
+       "w": 36,
+       "d": 20,
+       "h": 16,
+       "z": 0,
+       "kind": "table",
+       "label": "coffee table"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Queen bed 60 x 80 facing the brick wall, head on the south wall, against the east wall (hypothetical 12/07, refined)",
+     "parts": [
+      {
+       "x": 297,
+       "y": 283.5,
+       "w": 60,
+       "d": 80,
+       "h": 22,
+       "z": 0,
+       "kind": "bed",
+       "label": "bed"
+      },
+      {
+       "x": 297,
+       "y": 362.5,
+       "w": 60,
+       "d": 1,
+       "h": 40,
+       "z": 0,
+       "kind": "head",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 206,
+     "y": 201,
+     "w": 48,
+     "d": 2,
+     "z": 40,
+     "h": 28,
+     "mat": "black",
+     "label": "55 in TV on the brick (north) wall, centred on the sofa, surface-mounted (hypothetical 12/07, refined)"
+    },
+    {
+     "type": "furn",
+     "label": "Oak slat screen about 48 in high, 1.5 in deep, about 92 in long, behind the sofa return: hides the bed from the hall door (hypothetical 12/07, refined)",
+     "parts": [
+      {
+       "x": 272.0,
+       "y": 235,
+       "w": 1.5,
+       "d": 92,
+       "h": 48,
+       "z": 0,
+       "kind": "wood",
+       "label": "slat screen"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 333,
+     "y": 222,
+     "w": 24,
+     "d": 40,
+     "z": 0,
+     "h": 80,
+     "mat": "cab",
+     "label": "Freestanding wardrobe about 40 x 24 x 80 in on the east wall, between the bed foot and the brick, doors facing west (hypothetical 12/07)"
+    },
+    {
+     "type": "furn",
+     "label": "Folding luggage rack about 26 x 16 in, beside the wardrobe (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 341,
+       "y": 202,
+       "w": 16,
+       "d": 18,
+       "h": 20,
+       "z": 0,
+       "kind": "wood",
+       "label": "luggage rack"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Low chest of drawers about 40 x 18 x 30 in at the foot of the bed, drawers facing the brick (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 293,
+       "y": 265,
+       "w": 40,
+       "d": 18,
+       "h": 30,
+       "z": 0,
+       "kind": "wood",
+       "label": "chest of drawers"
+      }
+     ]
+    }
    ]
   },
   "infoBy": {
    "famuse": {
     "status": "assumed",
-    "why": "Hypothetical layout (Claude, 11/19), kept for future reference; not an owner decision and not a current use. Governing rule, owner decision W8 (11/07): the family room is not a sleeping room until an escape window is installed. The layout uses the W7b and W8 provisions (wall-bed blocking, switched outlets, capped TV box). It stays part of the house with no cooking appliance: R-1-B allows one accessory apartment per lot, and the ADU is it. The hall door is conceptual only, not approved construction.",
+    "why": "Hypothetical layouts, not owner decisions. C (wall bed, Claude 11/19) and L and U (owner brainstorm 12/07; the owner set egress aside for the brainstorm only). Governing rule, owner decision W8 (11/07): the family room is not a sleeping room until an escape window is installed. The bed walls back onto the ADU: the brick carries the ADU living TV on its other face, and the east wall backs the ADU office. The wall-bed layout uses the W7b and W8 provisions (wall-bed blocking, switched outlets, capped TV box). It stays part of the house with no cooking appliance: R-1-B allows one accessory apartment per lot, and the ADU is it. The hall door is conceptual only, not approved construction.",
     "source": "Owner decisions W7, W7b, W8 (11/07); DC zoning Subtitle U 253 (one accessory apartment); IRC R310 (escape openings)",
     "fix": "Only if the owner pursues it: escape window and well (architect), a door to the common hall, wall bed product and its open depth."
    },
@@ -1992,9 +2464,9 @@
     {
      "type": "box",
      "x": 7.5,
-     "y": 220.0,
+     "y": 201.0,
      "w": 1.0,
-     "d": 92.0,
+     "d": 111.0,
      "z": 89.5,
      "h": 1.0,
      "mat": "black",
@@ -2003,7 +2475,7 @@
     {
      "type": "box",
      "x": 6.5,
-     "y": 222.0,
+     "y": 201.0,
      "w": 3.5,
      "d": 12.0,
      "z": 1.0,
@@ -2013,9 +2485,9 @@
     },
     {
      "type": "box",
-     "x": 192.0,
+     "x": 209.5,
      "y": 360.5,
-     "w": 137.5,
+     "w": 93.0,
      "d": 1.0,
      "z": 89.5,
      "h": 1.0,
@@ -2024,7 +2496,7 @@
     },
     {
      "type": "box",
-     "x": 194.0,
+     "x": 211.5,
      "y": 356.5,
      "w": 12.0,
      "d": 3.5,
@@ -2035,7 +2507,7 @@
     },
     {
      "type": "box",
-     "x": 315.5,
+     "x": 288.5,
      "y": 356.5,
      "w": 12.0,
      "d": 3.5,
@@ -15638,6 +16110,9 @@
   },
   "ccwall": {
    "limewash": []
+  },
+  "ltwall": {
+   "lime": []
   }
  },
  "people": {
@@ -15694,13 +16169,13 @@
    },
    {
     "level": "lower",
-    "x": 184,
-    "y": 258,
-    "yaw": -1.5707963267948966,
+    "x": 102,
+    "y": 268.1,
+    "yaw": 0.0,
     "pose": "seat",
     "seat": 26,
     "h": 64,
-    "label": "Person at the family room counter stool"
+    "label": "Person at the family room island"
    },
    {
     "level": "first",
