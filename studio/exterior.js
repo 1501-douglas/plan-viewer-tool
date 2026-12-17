@@ -1,4 +1,5 @@
-// 1501 Douglas Design Studio: exterior (build 12/15h). Built by build_exterior_js.py from the 12/17 exterior concept page.
+// 1501 Douglas Design Studio: exterior (build 12/15i). Built by build_exterior_js.py from the 12/17 exterior concept page (15h);
+// from 15i this file is the source and is changed by asserted patches (patch_1215i.py).
 // Status: owner concept on assumed heights; not measured, not approved. The interior model is unchanged.
 while(!window.__ext3)await new Promise(r=>setTimeout(r,50));
 const THREE=window.__ext3.THREE;
@@ -15,6 +16,11 @@ const THREE=window.__ext3.THREE;
 .xtg{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer;font-size:13.5px}.xtg input{margin-top:3px;width:16px;height:16px}
 .xtg small{display:block;color:#777;font-size:12px}
 body.extOn #bTop,body.extOn #bWalk,body.extOn #bWalk2,body.extOn #navPanel,body.extOn #navTab{display:none!important}
+body.xWalk #xSide,body.xWalk #xSheet,body.xWalk #xTour,body.xWalk #mini,body.xWalk #wHudMap{display:none!important}
+#xGo{display:flex;flex-wrap:wrap;gap:5px}#xGo button{border:1px solid #1f4e79;background:#1f4e79;color:#fff;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:34px}
+#xTour{display:none;position:fixed;left:10px;bottom:70px;width:min(360px,calc(100% - 20px));background:#fff;border:1px solid #bbb;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.4;z-index:22;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#xTour p{margin:6px 0 8px}#xTour .xtn{font-size:12px;color:#777;margin-bottom:2px}#xTour .xtb{display:flex;gap:6px;flex-wrap:wrap}#xTour .xtb button{border:1px solid #bbb;background:#fff;border-radius:14px;padding:6px 12px;font-size:13px;min-height:34px}#xTour .xtb button#xTn{background:#1f4e79;color:#fff;border-color:#1f4e79}
+@media (max-width:700px),(max-height:500px){#xTour{left:8px;right:8px;width:auto;bottom:8px;max-height:46%;overflow:auto}}
 #xSheet{display:none;position:fixed;right:10px;bottom:12px;z-index:21;background:#1f4e79;color:#fff;border:0;border-radius:18px;padding:9px 14px;font-size:14px}
 #xAsm{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:40;padding:14px}
 #xAsm>div{background:#fff;border-radius:10px;max-width:680px;max-height:85%;overflow:auto;padding:14px 16px;font-size:13.5px}
@@ -26,7 +32,7 @@ const d=document.createElement('div');d.innerHTML=`<div id="xSide" style="displa
 <h4>Outside: exterior concept</h4><p class="xw">Heights, grade, roof pitch and the ADU stair are assumed, not measured. Nothing here is approved.</p>
 <div id="xConcepts" role="group" aria-label="Exterior concept"></div><p id="xCdesc"></p>
 <h4>Show</h4>${T('light','Proposed lighting, numbers, mail','',1)}${T('elec','Exterior electrical','outlets, cameras, floodlights, Tesla charger',1)}${T('wells','ADU escape window and well','required for the ADU bedroom',1)}${T('dusk','Dusk view','approximate; fixtures not chosen',0)}${T('frames','Black window frames','preview only, not selected',0)}${T('num2','Second numbers at driveway','optional',0)}${T('fence','Fence',' ',1)}${T('plant','Trees and shrubs (generic)','',1)}
-<h4>Views</h4><div id="xViews"></div>
+<h4>Explore</h4><div id="xGo"><button id="xWalk">Walk outside</button><button id="xTourBtn">Outside tour</button></div><p style="font-size:12px;color:#777;margin:6px 0 0">Walk in through the front door, the side door or the ADU door; walk out the same way from inside.</p><h4>Views</h4><div id="xViews"></div>
 <h4>Record</h4><button id="xAsmbtn">What is assumed</button><p style="font-size:12px;color:#777;margin:6px 0 0">Tap any part of the house for its source. Exterior finish record, 12/17/2026. Back inside: First floor or Lower level.</p>
 </div><button id="xSheet">Outside options</button>
 <div id="xAsm" role="dialog" aria-modal="true"><div><button id="xAsmx" style="float:right;border:1px solid #bbb;background:#fff;border-radius:14px;padding:4px 10px">Close</button><h3 style="margin:0 0 8px">What is assumed (exterior)</h3><table id="xAsmt"></table></div></div>`;
@@ -63,8 +69,8 @@ const INFO={
  rail:['Stoop railings','photo','Black metal railings in photos.','Kept black in every concept.','None.'],
  awning:['Striped awning','photo','Existing, from photos.','Concepts 1 to 3 remove it.','Owner choice after the permit.'],
  adustair:['ADU basement entrance','assumed','Survey shows a basement entrance and a concrete stoop on the east side; the 2020 photo shows a railed opening below the side stoop; the plans put the lower vestibule door here.','Layout assumed: 4 ft areaway, 9 risers down northward from grade to a landing under the side stoop, lower floor about 5.1 ft below grade (the studio\'s assumed 103 in floor to floor).','Measure the existing stair.'],
- sidestoop:['Side stoop (raised)','photo','2020 photo: raised concrete stoop with a railing; survey labels a concrete stoop here.','About 2.3 ft high with 4 risers down to the patio (listing photo shows 3 or 4). Sizes assumed.','Measure.'],
- sidedoor:['First-floor side door','plan','Plans: exterior door at the top of the stair, beside the kitchen; seen in the 2020 photo.','Size, landing height and color assumed.','Measure.'],
+ sidestoop:['Side stoop (raised)','photo','2020 photo: raised concrete stoop with a railing over a railed opening (the ADU areaway); survey labels a concrete stoop here.','About 2.3 ft high with 4 risers down to the patio (listing photo shows 3 or 4). From 15i it sits at the plan door opening, over the areaway landing (headroom about 6.9 ft). Sizes assumed.','Measure.'],
+ sidedoor:['First-floor side door','plan','Plans: exterior door at the top of the stair, beside the kitchen; seen in the 2020 photo. 15i: lined up with the plan opening (the 15h page drew it about 4 ft toward the garage, under the kitchen window).','Size and color assumed. Sill height is open: the photo puts it about 2.3 ft above the patio, but the model\'s assumed stair lands at first-floor level (3.5 ft), so walking in you step up about 14 in. The real landing is probably a few risers lower (register D6).','Measure the sill and the stair.'],
  lside:['Side door light','concept','Existing decision 10/07: an exterior light at each door, switched inside.','Fixture not chosen; shown as the same black sconce.','Electrician.'],
  meter:['Electric meter','photo','2020 photo: meter with conduit near the Channing end of this wall.','A meter-main or outdoor main disconnect is planned here (bid item 45); keep working clearance and the vents 3 ft from openings.','Electrician / Pepco.'],
  cond:['Old AC condensers','photo','Two units on the ground in the 2020 photo. Shown in the Existing view only.','The new heat pump outdoor units are not drawn: their locations are not decided (engineer).','Engineer / owner.'],
@@ -91,7 +97,7 @@ const INFO={
  ground:['Ground','assumed','Drawn flat at grade 0.','Photos suggest grade falls toward the garage at the north end; not modelled.','Grade survey or spot elevations.'],
  gutter:['Fascia, gutters and downspouts','concept','Black in concepts 1 to 3; white existing.','Downspout positions assumed.','None.']
 };
-const ASM=[['First floor','3.5 ft above grade (about 6 stoop risers)'],['Eave','about 12 ft above grade (first floor + 8 ft ceiling and framing, A001)'],['Roof','hip, 4/12 pitch, 1.5 ft overhang; ridge about '+RIDGE.toFixed(1)+' ft'],['Lower level floor','about 5.1 ft below grade (the studio\'s assumed 103 in floor to floor)'],['Grade','flat at 0 everywhere; real grade is unmeasured and appears to fall toward the north end'],['Window heights','first floor sill about 2.8 ft above the floor; lower-level windows sill 0.4 ft and head 1.9 ft above grade; no wells drawn'],['Garage','about 16.5 x 19.3 ft from the survey, eave 9 ft, door 9 x 7 ft'],['ADU entry and side stoop','4 ft areaway with 9 risers down to a landing under a raised side stoop (about 2.3 ft high, 4 risers down to the patio); from survey labels, plans and photos'],['Escape windows','about 3.5 x 2.85 ft, sill about 44 in above the floor; wells about 4.7 x 3.2 ft and 32 in deep; ADU bedroom only (its plan-east window, on the Channing face)'],['Exterior electrical','outlets, Tesla connector and door lights are decided items at assumed positions; cameras and floodlights are suggested positions'],['Patio','bluestone from the side stoop to the garage end, wall to fence, with a gate at the north end'],['Old condensers','shown in the Existing view only; new outdoor unit locations not decided, not drawn'],['Stoop','landing about 4.5 x 5 ft, 6 risers'],['Chimney','plan chase position; top about 2 ft above the ridge'],['Site','streets, sidewalks, driveway and fence simplified from the survey; trees and shrubs generic'],['Lighting at dusk','approximate glow only; no fixture is chosen'],['Materials','generic brick, limewash and paint textures; no product is depicted']];
+const ASM=[['First floor','3.5 ft above grade (about 6 stoop risers)'],['Eave','about 12 ft above grade (first floor + 8 ft ceiling and framing, A001)'],['Roof','hip, 4/12 pitch, 1.5 ft overhang; ridge about '+RIDGE.toFixed(1)+' ft'],['Lower level floor','about 5.1 ft below grade (the studio\'s assumed 103 in floor to floor)'],['Grade','flat at 0 everywhere; real grade is unmeasured and appears to fall toward the north end'],['Window heights','first floor sill about 2.8 ft above the floor; lower-level windows sill 0.4 ft and head 1.9 ft above grade; no wells drawn'],['Garage','about 16.5 x 19.3 ft from the survey, eave 9 ft, door 9 x 7 ft'],['ADU entry and side stoop','4 ft areaway with 9 risers down to a landing under a raised side stoop (about 2.3 ft high, 4 risers down to the patio); from survey labels, plans and photos'],['Escape windows','about 3.5 x 2.85 ft, sill about 44 in above the floor; wells about 4.7 x 3.2 ft and 32 in deep; ADU bedroom only (its plan-east window, on the Channing face)'],['Exterior electrical','outlets, Tesla connector and door lights are decided items at assumed positions; cameras and floodlights are suggested positions'],['Patio','bluestone from the side stoop to the garage end, wall to fence, with a gate at the north end'],['Old condensers','shown in the Existing view only; new outdoor unit locations not decided, not drawn'],['Stoop','landing about 4.5 x 5 ft, 6 risers'],['Chimney','plan chase position; top about 2 ft above the ridge'],['Site','streets, sidewalks, driveway and fence simplified from the survey; trees and shrubs generic'],['Lighting at dusk','approximate glow only; no fixture is chosen'],['Materials','generic brick, limewash and paint textures; no product is depicted'],['Walking outside','ground drawn flat at grade; stoops, steps and the areaway at the heights above; walls, fence, bins and equipment stop you; the front, side and ADU doors lead into the interior model (walls about ±4 in)']];
 
 const CONC={
  pro:{n:'Recommended',d:'The rental package (owner direction 12/17, not final): red brick kept; the three new exterior doors in factory black; black fascia, gutters and downspouts; garage door in charcoal; black full-cutoff door and garage lights; numbers and a locking mailbox; side-yard equipment screen with the bins; front bed cleanup and path lights; optional flat black canopy last. Windows stay white. Fence shown in black vinyl-coated chain-link as a further suggestion. Fair assumptions throughout; nothing approved.',brick:'red',trim:'#17181a',awning:false,base:false,props:true,pro:true},
@@ -269,13 +275,13 @@ box(38,38.5,26,35.8,LOW-0.5,0.35,M.conc,'adustair');
 box(33.94,34.02,26,35.8,LOW,0,M.found,'found');
 onFace('E',32.8,35.6,LOW,LOW+6.8,0.2,M.black,'adudoor',0.06);
 // side stoop (C/S) and first-floor side door, from the 2020 photo and the plans (stair-landing door)
-const SL=2.3;box(34,38,35.8,40.2,LOW-0.5,SL,M.conc,'sidestoop');
-for(let i=0;i<4;i++)box(34.3,37.6,40.2+i,41.2+i,0,SL-(i+1)*SL/4,M.conc,'sidestoop');
-onFace('E',36.6,39.4,SL,SL+6.8,0.2,M.black,'sidedoor',0.05);onFace('E',36.4,39.6,SL+6.8,SL+7.05,0.3,M.frame,'sidedoor',0.1);
+const SL=2.3;box(34,38,32.0,36.0,SL-0.5,SL,M.conc,'sidestoop');   // 15i: over the areaway landing, at the plan door opening
+for(let i=0;i<4;i++)box(34.3,37.6,36.0+i,37.0+i,0,SL-(i+1)*SL/4,M.conc,'sidestoop');
+onFace('E',32.3,34.75,SL,SL+6.8,0.2,M.black,'sidedoor',0.05);onFace('E',32.1,34.95,SL+6.8,SL+7.05,0.3,M.frame,'sidedoor',0.1);
 {const g=new THREE.Group();const ln=(a,b)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);const m=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,A.distanceTo(B)),M.black);m.position.copy(A).add(B).multiplyScalar(.5);m.lookAt(B);g.add(m)};
  ln([38.25,3.4,-26],[38.25,3.4,-35.8]);for(let y=26;y<=35.9;y+=2.45)ln([38.25,0.35,-y],[38.25,3.4,-y]);
- ln([37.85,SL+3,-35.9],[37.85,SL+3,-40.2]);ln([34.1,SL+3,-35.9],[37.85,SL+3,-35.9]);for(const p of [[37.85,35.9],[37.85,40.2],[34.1,35.9],[36,35.9]])ln([p[0],SL,-p[1]],[p[0],SL+3,-p[1]]);
- ln([37.75,SL+3,-40.2],[37.75,0.6+3,-44.2]);ln([37.75,0.2,-44.2],[37.75,3.6,-44.2]);
+ ln([37.85,SL+3,-32.0],[37.85,SL+3,-36.0]);ln([34.1,SL+3,-32.0],[37.85,SL+3,-32.0]);for(const p of [[37.85,32.0],[37.85,36.0],[34.1,32.0],[36,32.0]])ln([p[0],SL,-p[1]],[p[0],SL+3,-p[1]]);
+ ln([37.75,SL+3,-36.0],[37.75,0.6+3,-40.0]);ln([37.75,0.2,-40.0],[37.75,3.6,-40.0]);
  S.add(g);tag(g,'rail')}
 // electric meter (existing, photo) and old condensers (Existing view only)
 box(34,34.5,3.4,4.8,3.3,5.1,M.found,'meter');box(34.05,34.25,3.95,4.25,5.1,EAVE-0.6,M.found,'meter');
@@ -328,7 +334,7 @@ function sconce(f,a,h,k){const F=FACE[f];const g=new THREE.Group();
  if(F.ax==='x')tg.position.x+=F.o*1.6;else tg.position.z-=F.o*1.6;S.add(sp,tg);sp.target=tg;groups.spots.push(sp)}
 sconce('W3',16.75,LAND+5.5,'lfront');sconce('W3',20.75,LAND+5.5,'lfront');
 sconce('GN',20.2,7.6,'lgar');sconce('GN',30.8,7.6,'lgar');
-sconce('E',32.3,LOW+5.6,'ladu');sconce('E',21.9,5.0,'ltop');sconce('E',40.0,SL+5.5,'lside');
+sconce('E',32.3,LOW+5.6,'ladu');sconce('E',21.9,5.0,'ltop');sconce('E',35.3,SL+5.5,'lside');
 for(const y of [5,13,19]){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,2,10),M.black);p.position.y=1;const l=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.18,10),M.lens);l.position.y=1.85;g.add(p,l);groups.lenses.push(l);g.position.set(38.3,0,-y);S.add(g);tag(g,'lpath');groups.props.push(g);
  const pl=new THREE.PointLight('#ffd9a0',0,9,1.8);pl.position.set(38.3,1.7,-y);S.add(pl);groups.spots.push(pl)}
 groups.props.push(onFace('W3',21.35,23.25,LAND+5.1,LAND+5.85,0.08,M.plate,'num',0.08));
@@ -390,7 +396,7 @@ function apply(){
  groups.spots.forEach(s=>s.intensity=lit?(s.isSpotLight?LK.spot:LK.point):0);
  groups.fspots.forEach(s=>s.intensity=st.dusk&&prop&&st.elec?LK.flood:0);
  const glow=st.dusk&&prop&&(st.light||st.elec);M.lens.emissive.set(glow?'#ffe2a8':'#000000');M.lens.emissiveIntensity=glow?2:0;
- if(on)lightsFor();
+ if(on)lightsFor();if(window.__xw)window.__xw.cache();
  document.querySelectorAll('#xConcepts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.c));
  document.getElementById('xCdesc').textContent=c.d+(c.props?'':' Proposed lighting, numbers and mail show with concepts 1 to 3.');
  draw();
@@ -421,7 +427,7 @@ function show(k){const d=INFO[k];if(!d)return;const t=ST[d[1]];
  pickEl.innerHTML=`<b>${esc(d[0])}</b> <span class="chip" style="background:${t[1]};color:#fff">${esc(t[0])}</span><br>${esc(d[2])}<br>${esc(d[3])}<br><b>Would settle it:</b> ${esc(d[4])}<br><span class="muted">Exterior concept: heights, grade and roof pitch assumed.</span>`;pickEl.style.display='block'}
 const CV=H.renderer.domElement;
 CV.addEventListener('pointerdown',e=>{down=on?[e.clientX,e.clientY]:null});
-CV.addEventListener('pointerup',e=>{if(!on||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+CV.addEventListener('pointerup',e=>{if(!on||H.getMode()==='walk'||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
  mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mv,cam);
  const vis=o=>{while(o){if(!o.visible)return false;o=o.parent}return true};
  const hit=ray.intersectObjects(S.children,true).find(h=>vis(h.object)&&h.object.userData.k&&h.object.material!==M.fence);
@@ -431,18 +437,19 @@ const LK={spot:28,point:9,flood:20};   // dusk intensities for the studio's phys
 let on=false,saved=null;
 const bOut=document.getElementById('bOut'),side=document.getElementById('xSide'),sheet=document.getElementById('xSheet');
 function lightsFor(){H.hemi.intensity=st.dusk?0.34:1.15;H.hemi.color.set(st.dusk?'#7d8fc4':'#ffffff');H.sun.intensity=st.dusk?0.12:1.9;H.sun.color.set(st.dusk?'#9fb0e6':'#fff4e2');H.scene.background.set(st.dusk?'#1b2340':'#bcd3ea')}
-function setOn(v){v=!!v;if(v===on)return;on=v;window.__extOn=v;
+function aim(){S.updateMatrixWorld(true);H.sun.position.copy(S.localToWorld(new THREE.Vector3(-55,70,40)));H.sun.target.position.copy(S.localToWorld(new THREE.Vector3(17,0,-30)))}
+function setOn(v,keep){v=!!v;if(v===on)return;on=v;window.__extOn=v;if(!v&&tour)tourEnd(true);
  if(v){const sc=H.sun.shadow.camera;saved={hemi:[H.hemi.intensity,H.hemi.color.getHex()],sun:[H.sun.intensity,H.sun.color.getHex()],cam:{left:sc.left,right:sc.right,top:sc.top,bottom:sc.bottom,near:sc.near,far:sc.far},maxD:ctl.maxDistance,far:cam.far,env:H.scene.environment};
-  H.setMode('doll');S.visible=true;H.ground.visible=false;H.scene.environment=null;
-  S.updateMatrixWorld(true);H.sun.position.copy(S.localToWorld(new THREE.Vector3(-55,70,40)));H.sun.target.position.copy(S.localToWorld(new THREE.Vector3(17,0,-30)));
+  if(!keep)H.setMode('doll');S.visible=true;H.ground.visible=false;H.scene.environment=null;
+  aim();
   Object.assign(sc,{left:-26,right:26,top:26,bottom:-26,near:1,far:90});sc.updateProjectionMatrix();
   ctl.maxDistance=Math.max(ctl.maxDistance||0,140);cam.far=Math.max(cam.far,300);cam.updateProjectionMatrix();
-  H.refresh();pickEl.style.display='none';go(phone?'air':'corner');apply();
+  H.refresh();pickEl.style.display='none';if(!keep)go(phone?'air':'corner');apply();
  }else{S.visible=false;H.ground.visible=true;const sc=H.sun.shadow.camera;Object.assign(sc,saved.cam);sc.updateProjectionMatrix();
   H.hemi.intensity=saved.hemi[0];H.hemi.color.setHex(saved.hemi[1]);H.sun.intensity=saved.sun[0];H.sun.color.setHex(saved.sun[1]);H.scene.environment=saved.env;
   ctl.maxDistance=saved.maxD;cam.far=saved.far;cam.updateProjectionMatrix();
   groups.spots.concat(groups.fspots).forEach(l=>l.intensity=0);
-  pickEl.style.display='none';H.setMode('doll');H.refresh();}
+  pickEl.style.display='none';if(!keep)H.setMode('doll');H.refresh();}
  document.body.classList.toggle('extOn',v);side.style.display=v?'':'none';if(!v){side.classList.remove('open');sheet.textContent='Outside options'}bOut.classList.toggle('on',v);
  for(const id of ['bL1','bL0'])document.getElementById(id).classList.toggle('on',!v&&document.getElementById(id).classList.contains('on'));
  if(!v)H.refresh();
@@ -450,5 +457,121 @@ function setOn(v){v=!!v;if(v===on)return;on=v;window.__extOn=v;
 bOut.addEventListener('click',()=>setOn(!on));
 for(const id of ['bL1','bL0'])document.getElementById(id).addEventListener('click',()=>{if(on)setOn(false)},true);
 window.__extOff=()=>setOn(false);
+// ---------- 15i: walking outside, the three exterior doors, and the Outside tour ----------
+// The outside walk uses the studio's own walker, keys, thumb ring and third-person camera, in the first-floor plan frame
+// (inches). Here, in survey feet: the house and garage walls stop you, a step of up to about 15 in is taken, larger drops and
+// rises stop you, and the front door, the side door and the ADU door lead into the interior model. Ground is drawn flat at
+// grade; stoop, step and areaway heights are assumed (see What is assumed).
+const XS=H.S,XEYE=H.EYE||63,XR=(H.RAD||9)/12,TOL=1.3,XDX=H.dx||4.5;
+const toS=(px,py)=>[34-py/12,(615-px)/12],toP=(sx,sy)=>[615-12*sy,12*(34-sx)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function pip(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const segD=(x,y,a,b)=>{const ex=b[0]-a[0],ey=b[1]-a[1],L2=ex*ex+ey*ey;let t=L2?((x-a[0])*ex+(y-a[1])*ey)/L2:0;t=t<0?0:t>1?1:t;return Math.hypot(a[0]+t*ex-x,a[1]+t*ey-y)};
+function polyHit(poly,x,y,r){if(pip(poly,x,y))return true;for(let i=0;i<poly.length;i++)if(segD(x,y,poly[i],poly[(i+1)%poly.length])<r)return true;return false}
+// fence as segments: the gate at the garage corner and an opening where the front walk meets the Douglas fence (no gate drawn)
+const FEN=[];{const pts=arc(RD,131,166.6,14);for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(Math.hypot(m[0]+19.3,m[1]-23.5)>4)FEN.push([a,b])}
+ const L=[[-33,-15],[42,-15],[42,30],[42,65.4],[37.4,65.4]];for(let i=0;i<L.length-1;i++)FEN.push([L[i],L[i+1]])}
+// surfaces you can stand on (tops of stoops, steps and the areaway) and obstacles, from the visible meshes
+const SURFK=new Set(['stoop','sidestoop','adustair']);
+const SKIPK=new Set(['walls','garage','ground','street','drive','patio','fence','base','rail','fdoor','sidedoor','adudoor']);
+let SURF=[],OBST=[];
+function cache(){SURF=[];OBST=[];S.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(S.matrixWorld).invert(),mm=new THREE.Matrix4(),bb=new THREE.Box3();
+ const vis=o=>{while(o&&o!==S){if(!o.visible)return false;o=o.parent}return true};
+ S.traverse(m=>{if(!m.isMesh||!m.userData.k||!m.geometry)return;const k=m.userData.k;if(SKIPK.has(k)||!vis(m))return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();mm.multiplyMatrices(inv,m.matrixWorld);bb.copy(m.geometry.boundingBox).applyMatrix4(mm);
+  const r=[bb.min.x,bb.max.x,-bb.max.z,-bb.min.z,bb.min.y,bb.max.y];
+  if(SURFK.has(k)&&r[1]-r[0]<0.6&&r[5]>0.3){r[5]=2.0;OBST.push(r)}   // the areaway curb carries the guard rail: a wall at grade and in the areaway, not a step
+  else if(SURFK.has(k)){if(r[5]-r[4]>0.01)SURF.push(r)}else if(r[5]-r[4]>0.05&&r[4]<12)OBST.push(r)})}
+const wellOpen=()=>groups.adu.length&&groups.adu[0].visible;
+function cands(x,y){let ground=!((x>34&&x<38&&y>26&&y<35.8)||(wellOpen()&&x>5.1&&x<10&&y>-3.3&&y<0));const c=[];
+ for(const r of SURF)if(x>=r[0]&&x<=r[1]&&y>=r[2]&&y<=r[3]){c.push(r[5]);if(r[4]<=0.05)ground=false}   // a stoop or step sitting on the ground covers it
+ if(ground)c.push(0);return c}
+function hAt(x,y,h,any){let best=null,bd=1e9;for(const c of cands(x,y)){const d=Math.abs(c-h);if((any||d<=TOL)&&d<bd){bd=d;best=c}}return best}
+const rectD=(x,y,r)=>{const qx=x<r[0]?r[0]:x>r[1]?r[1]:x,qy=y<r[2]?r[2]:y>r[3]?r[3]:y;return Math.hypot(x-qx,y-qy)};
+// doors: where the walker can pass the wall line; centre ranges keep the 18 in walker clear of the interior jambs
+const DOORS={front:{y0:(615-397)/12,y1:(615-381)/12},side:{y0:(615-218.5)/12,y1:(615-207)/12},adu:{y0:(615-219.5)/12,y1:(615-206)/12}};
+const portal=(x,y)=>(x>2.2&&x<4&&y>17.5&&y<20)||(x>33&&x<35&&y>32.6&&y<34.5);
+const X={on:false,h:0,hs:0,msg:'',msgT:0};
+function blockedAt(x,y,r,h,surf){
+ if(x<-120||x>160||y<-120||y>160)return true;
+ const pt=portal(x,y);
+ if(!pt&&(polyHit(MAIN,x,y,r)||polyHit(GAR,x,y,r)))return true;
+ if(st.fence)for(const [a,b] of FEN)if(segD(x,y,a,b)<r*0.8)return true;
+ if(!pt)for(const o of OBST)if(o[4]<h+2.5&&o[5]>h+TOL&&rectD(x,y,o)<r)return true;   // things at leg and hip height; wall lights and cameras higher up are passed
+ for(const o of SURF)if(o[4]<h+2.5&&o[5]>h+TOL&&rectD(x,y,o)<r*0.5)return true;
+ if(surf&&hAt(x,y,h)===null)return true;
+ return false}
+function hit(px,py){const [x,y]=toS(px,py);return blockedAt(x,y,XR,X.h,true)}
+function wallHit(px,py,rIn){const [x,y]=toS(px,py),r=(rIn||4)/12;return polyHit(MAIN,x,y,r)||polyHit(GAR,x,y,r)}
+const rayObjs=()=>S.children.filter(m=>m.userData.k==='walls'||m.userData.k==='garage');
+// note and fade
+const xNote=document.createElement('div');xNote.id='xNote';xNote.style.cssText='position:fixed;left:50%;bottom:64px;transform:translateX(-50%);max-width:min(92vw,560px);background:rgba(30,30,30,.84);color:#fff;font:13px/1.35 system-ui,sans-serif;padding:7px 11px;border-radius:8px;display:none;z-index:30;pointer-events:none';document.body.appendChild(xNote);
+const xFade=document.createElement('div');xFade.style.cssText='position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:35;transition:opacity .35s ease-out';document.body.appendChild(xFade);
+function fade(){xFade.style.transition='none';xFade.style.opacity='0.85';void xFade.offsetWidth;xFade.style.transition='opacity .35s ease-out';xFade.style.opacity='0'}
+const xw=v=>document.body.classList.toggle('xWalk',!!v);
+function say(t,secs){X.msg=t;X.msgT=secs||0;xNote.textContent=t;xNote.style.display=t?'block':'none'}
+const N_FRONT='Front stoop: about 6 risers, from photos; landing and step sizes assumed. Walk on through the front door to go inside.';
+const N_SIDE='Side stoop and the door at the top of the interior stair. The photo puts this stoop about 2.3 ft above the patio; the model\'s assumed stair lands at first-floor level (3.5 ft), so you step up about 14 in at the door. The real landing is probably a few risers lower (register D6).';
+const N_ADU='ADU entrance: 9 risers down an areaway to the vestibule door, under the side stoop (headroom about 6.9 ft). Layout, depth and headroom are assumed.';
+function where(x,y,h){if(x>-6&&x<3.4&&y>16.3&&y<21.3&&h>0.3)return N_FRONT;if(x>34&&x<38.5&&y>32&&y<40.2&&h>0.3)return N_SIDE;if(x>34&&x<38.5&&y>26&&y<35.8&&h<-0.3)return N_ADU;return ''}
+function camAt(){const w=H.walker;w.fz=(X.hs-FF)*12;H.camera.position.set(w.x*XS,(w.fz+(w.eye||XEYE))*XS,w.y*XS);H.camera.rotation.set(w.pitch,w.yaw,0,'YXZ')}
+function place(dt){const w=H.walker,[x,y]=toS(w.x,w.y);
+ let t=hAt(x,y,X.h);if(t===null)t=hAt(x,y,X.h,true);if(t!==null)X.h=t;X.hs+=(X.h-X.hs)*Math.min(1,dt*10);
+ // in through a door: reaching the wall line inside a door's range
+ if(x>=3.3&&x<4&&y>=DOORS.front.y0&&y<=DOORS.front.y1&&X.h>FF-1)return goIn('front',x,y);
+ if(x<=34.1&&x>33&&X.h<LOW+1.5&&y>=DOORS.adu.y0&&y<=DOORS.adu.y1)return goIn('adu',x,y);
+ if(x<=34.1&&x>33&&X.h>SL-1&&y>=DOORS.side.y0&&y<=DOORS.side.y1)return goIn('side',x,y);
+ camAt();
+ if(X.msgT>0){X.msgT-=dt;if(X.msgT<=0)say('')}else{const m=where(x,y,X.h);if(m!==X.msg)say(m)}}
+function goIn(which,x,y){const w=H.walker;fade();say('');X.on=false;xw(false);H.stairReset();
+ if(which==='adu'){H.setCur('lower');w.x=clamp(615-12*y+XDX,210.5,224);w.y=5;w.fz=(X.hs-LOW)*12}
+ else if(which==='side'){H.setCur('first');w.x=clamp(615-12*y,207,218.5);w.y=5;w.fz=(X.hs-FF)*12}
+ else{H.setCur('first');w.x=clamp(615-12*y,381,397);w.y=358;w.fz=(X.hs-FF)*12}
+ w.cd=0;setOn(false,true);H.lamp.intensity=6;H.refresh();return true}
+function goOut(which,px,fz){const w=H.walker;fade();
+ const lower=which==='adu',x=which==='front'?2.8:34.6,y=(615-(lower?px-XDX:px))/12;
+ X.h=X.hs=(lower?LOW:FF)+(fz||0)/12;H.stairReset();H.setCur('first');
+ X.on=true;xw(true);setOn(true,true);H.lamp.intensity=0;cache();
+ const [nx,ny]=toP(x,y);w.x=nx;w.y=ny;w.cd=0;const t=hAt(x,y,X.h);if(t!==null)X.h=t;
+ camAt();H.refresh();return true}
+// called by the studio while walking inside: out through an exterior door
+function door(){if(X.on||!H.walker)return false;const w=H.walker,lv=H.getCur();
+ if(lv==='first'&&w.y>369.5&&w.x>372&&w.x<406)return goOut('front',w.x,w.fz||0);
+ if(lv==='first'&&w.y<-1&&w.x>198&&w.x<227.5)return goOut('side',w.x,w.fz||0);
+ if(lv==='lower'&&w.y<-1&&w.x>201.5&&w.x<233)return goOut('adu',w.x,w.fz||0);
+ return false}
+function start(){if(tour)tourEnd(true);if(!on)setOn(true,true);
+ H.setMode('walk');X.on=true;xw(true);H.stairReset();H.setCur('first');cache();
+ const sx=-15,sy=21.5,[px,py]=toP(sx,sy),[dx,dy]=toP(3.4,18.75);const w=H.walker;
+ Object.assign(w,{x:px,y:py,yaw:Math.atan2(-(dx-px),-(dy-py)),pitch:0,cd:0});X.h=X.hs=0;H.lamp.intensity=0;
+ side.classList.remove('open');sheet.textContent='Outside options';
+ camAt();H.refresh();H.walkPrompt(true);
+ say('Walking outside (concept): ground drawn flat at grade; stoop, step and areaway heights assumed. Walk in through the front door, the side door or the ADU door.',7)}
+function exit(ext){X.on=false;xw(false);say('');if(ext&&!on)setOn(true,true);if(!ext&&on)setOn(false,true)}
+// ---------- Outside tour: separate from the interior tour; each stop says what is decided and what is open ----------
+const TOUR=[
+ {t:'Douglas front',s:['concept'],x:'The rental package on the front: red brick kept; black door, canopy and trim; a pair of door sconces and 4 in house numbers. Owner direction 12/17, not final. Windows stay white.',v:[[-34,6.5,-22],[8,5,-24]]},
+ {t:'Front door and stoop',s:['photo','assumed'],x:'About 6 risers up to the landing (from photos; sizes assumed). The flat black canopy replacing the striped awning is a suggestion. In Walk outside you can go in through this door.',v:[[-13,6.2,-19.5],[3.4,6,-18.75]]},
+ {t:'Channing side: ADU escape window',s:['assumed','open'],x:'The ADU bedroom needs an escape window and well (IRC R310). Its size and depth are not measured, and the well faces the 15 ft building restriction line along Channing: open with the architect and DDOT.',v:[[7.5,6.5,13],[7.5,0.5,1.5]]},
+ {t:'East side yard and ADU entry',s:['assumed'],x:'Nine risers down an areaway to the ADU vestibule door, under the side stoop to the door at the top of the interior stair. Layout, depth and headroom are assumed. The side door now lines up with the plan opening; its sill height is open (register D6).',v:[[45,7.5,-24],[34.5,0,-33]]},
+ {t:'Patio and garage end',s:['photo','concept'],x:'Bluestone patio from the listing photos (extent assumed); the suggestion is to reset and re-joint it. The gate at the garage corner leads to the driveway.',v:[[39,6.5,-64],[36,2,-40]]},
+ {t:'Driveway, garage and charger',s:['concept'],x:'Garage door in charcoal with a sconce each side, and the Tesla Wall Connector by the driveway (decided 10/13; exact position assumed).',v:[[16,7,-98],[25,4,-58]]},
+ {t:'Dusk',s:['concept'],x:'Approximate glow from the proposed fixtures. Fixtures, lamps and switching are not chosen, so this is not a lighting design.',v:[[-42,7,40],[15,6,-24]],dusk:true}];
+let tour=null;
+const tc=document.createElement('div');tc.id='xTour';tc.setAttribute('role','dialog');tc.setAttribute('aria-label','Outside tour');document.body.appendChild(tc);
+function tourShow(i){tour.i=i;const p=TOUR[i];
+ st.dusk=!!p.dusk;const dk=document.getElementById('xo_dusk');if(dk)dk.checked=st.dusk;apply();
+ S.updateMatrixWorld(true);cam.position.copy(S.localToWorld(new THREE.Vector3(...p.v[0])));ctl.target.copy(S.localToWorld(new THREE.Vector3(...p.v[1])));ctl.update();
+ tc.innerHTML=`<div class="xtn">Outside tour · ${i+1} of ${TOUR.length}</div><b>${esc(p.t)}</b> ${p.s.map(k=>`<span class="chip" style="background:${ST[k][1]};color:#fff">${esc(ST[k][0])}</span>`).join(' ')}<p>${esc(p.x)}</p><div class="xtb"><button id="xTb"${i?'':' disabled'}>Back</button><button id="xTn">${i<TOUR.length-1?'Next':'Finish'}</button><button id="xTx">Exit tour</button></div>`;
+ tc.style.display='block';document.getElementById('xTb').onclick=()=>tourShow(Math.max(0,tour.i-1));
+ document.getElementById('xTn').onclick=()=>tour.i<TOUR.length-1?tourShow(tour.i+1):tourEnd();document.getElementById('xTx').onclick=()=>tourEnd()}
+function tourStart(){if(!on)setOn(true);if(H.getMode()!=='doll')H.setMode('doll');side.classList.remove('open');sheet.textContent='Outside options';
+ tour={i:0,c:st.c,dusk:st.dusk};st.c='pro';tourShow(0)}
+function tourEnd(quiet){if(!tour)return;const t=tour;tour=null;tc.style.display='none';st.c=t.c;st.dusk=t.dusk;const dk=document.getElementById('xo_dusk');if(dk)dk.checked=st.dusk;if(!quiet||on)apply()}
+document.getElementById('xWalk').addEventListener('click',start);
+document.getElementById('xTourBtn').addEventListener('click',tourStart);
+cache();
+window.__xw={get on(){return X.on},set on(v){X.on=!!v;xw(X.on);if(!v)say('')},hit,wallHit,rayObjs,place,door,start,exit,cache,tourStart,tourEnd,tour:()=>tour&&{i:tour.i,n:TOUR.length},state:()=>{const w=H.walker,[x,y]=toS(w.x,w.y);return {on:X.on,sx:+x.toFixed(2),sy:+y.toFixed(2),h:+X.h.toFixed(2),lvl:H.getCur(),msg:X.msg}},hAt,blockedAt};
+window.__xaim=()=>{if(on)aim()};
 window.__ext={st,apply,go,show,setOn,on:()=>on,views:Object.keys(VIEWS),group:S,LK};
 }

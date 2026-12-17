@@ -109,7 +109,7 @@
 <div id="legend" style="position:fixed;left:10px;top:58px;background:rgba(255,255,255,.95);border:1px solid #bbb;border-radius:8px;padding:8px 10px;font-size:12px;display:none;max-width:280px;line-height:1.45"></div>
 <div id="warn">This page needs WebGL, which this browser did not provide.</div>
 <div id="note"><button class="x" id="noteX" aria-label="Hide note">×</button>
-  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15h. Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
+  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15i (Outside: walk around the house and in through its doors; the exterior is a concept on assumed heights). Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
 </div>
 
 <script type="importmap">
@@ -130,7 +130,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const [M, EL, DS] = await Promise.all(['data/model.json', 'data/elements.json', 'data/design.json'].map(u =>
-  fetch(u + '?v=2026-12-15h').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
+  fetch(u + '?v=2026-12-15i').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
   const w = document.getElementById('warn'); w.textContent = 'Could not load the model data (' + e.message + ').'; w.style.display = 'block'; throw e; });
 const S = 0.0254, EYE = 63, RAD = 9;
 
@@ -816,9 +816,10 @@ function refresh() {
   ui('bWalk').textContent = cur.L.starts.length > 1 ? 'Walk ' + cur.L.starts[0].name.toLowerCase() : 'Walk';
   if (window.__walkUi) window.__walkUi();
 }
-function walkMark() { if (mode !== 'walk') walkPrev = { mode, level: cur.L.id, c: camera.position.toArray(), t: controls.target.toArray(), fov: camera.fov }; }   // walk release 1b: remember the view before a walk
+function walkMark() { if (mode !== 'walk') walkPrev = { mode, ext: !!window.__extOn, level: cur.L.id, c: camera.position.toArray(), t: controls.target.toArray(), fov: camera.fov }; }   // walk release 1b: remember the view before a walk
 function setMode(m, startIdx = 0) {
   if (m === 'walk') { if (mode !== 'walk' && !walkPrev) walkMark(); } else walkPrev = null;
+  if (m !== 'walk' && window.__xw) window.__xw.on = false;   // 15i
   mode = m; stairReset(); glide = null;
   for (const [id, k] of [['bDoll', 'doll'], ['bTop', 'top']]) ui(id).classList.toggle('on', k === m);
   ui('bWalk').classList.toggle('on', m === 'walk' && startIdx === 0); ui('bWalk2').classList.toggle('on', m === 'walk' && startIdx === 1);
@@ -836,6 +837,7 @@ function setMode(m, startIdx = 0) {
   } else hint.style.display = 'none';
   fitView(m);
   camera.updateProjectionMatrix(); controls.update(); refresh();
+  if (window.__extOn && window.__xaim) window.__xaim();   // 15i: keep the site sun while Outside is on
 }
 ui('bL1').onclick = () => { cur = LEVELS[0]; setMode(mode === 'walk' ? 'doll' : mode); applyAssume(); };
 ui('bL0').onclick = () => { cur = LEVELS[1]; setMode(mode === 'walk' ? 'doll' : mode); applyAssume(); };
@@ -868,7 +870,7 @@ function applyAssume() {
   } else lg.style.display = 'none';
 }
 ui('bAs').onclick = () => { assume = !assume; applyAssume(); };
-const V_NOTE = '2026-12-15h';   // 12/01o: build id the note's close is remembered for
+const V_NOTE = '2026-12-15i';   // 12/01o: build id the note's close is remembered for
 ui('noteX').onclick = () => { ui('note').style.display = 'none'; try { localStorage.setItem('douglas.studio.noteHidden', V_NOTE); } catch (e) {} };
 try { if (localStorage.getItem('douglas.studio.noteHidden') === V_NOTE) ui('note').style.display = 'none'; } catch (e) {}   // 12/01o: closing the note is remembered for this build
 
@@ -909,7 +911,8 @@ function hitAt(lv, x, y, r = RAD) {
   for (const [x1, y1, x2, y2] of lv.segs) { const ex = x2 - x1, ey = y2 - y1, L2 = ex * ex + ey * ey; let t = L2 ? ((x - x1) * ex + (y - y1) * ey) / L2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; const px = x1 + t * ex - x, py = y1 + t * ey - y; if (px * px + py * py < r * r) return true; }
   return false;
 }
-const blocked = (x, y) => hitAt(cur, x, y);
+function XWON() { return !!(window.__xw && window.__xw.on); }   // 15i: walking outside (collision and height from exterior.js)
+const blocked = (x, y) => (XWON() ? window.__xw.hit(x, y) : hitAt(cur, x, y));
 function wallDist(lv, x, y) {   // 21e: distance to the nearest wall, chase or angled wall (no furniture)
   let m = Infinity;
   for (const w of [...lv.L.walls, ...lv.L.fixed]) { const qx = x < w.x ? w.x : x > w.x + w.w ? w.x + w.w : x, qy = y < w.y ? w.y : y > w.y + w.d ? w.y + w.d : y; m = Math.min(m, Math.hypot(x - qx, y - qy)); }
@@ -920,7 +923,7 @@ const hitWalls = (lv, x, y, r = RAD) => wallDist(lv, x, y) < r;
 const stepOut = (lv, x, y, nx, ny) => { const d1 = wallDist(lv, nx, ny); return d1 >= RAD || d1 > wallDist(lv, x, y) + 0.01; };   // out of furniture: not into a wall, or at least away from one
 function moveAxis(ax, d) {   // try the move; if blocked, slide sideways around a corner or door jamb within WALK.nudge in
   const [x, y] = [walker.x, walker.y], nx = ax === 'x' ? x + d : x, ny = ax === 'y' ? y + d : y;
-  if (!blocked(nx, ny) || (blocked(x, y) && stepOut(cur, x, y, nx, ny))) { walker.x = nx; walker.y = ny; return true; }   // 21e: standing inside furniture (some shots start there), you can step out, never into a wall
+  if (!blocked(nx, ny) || (blocked(x, y) && !XWON() && stepOut(cur, x, y, nx, ny))) { walker.x = nx; walker.y = ny; return true; }   // 21e: standing inside furniture (some shots start there), you can step out, never into a wall
   for (let k = 1; k <= WALK.nudge; k++) for (const sg of [1, -1]) {
     const ox = ax === 'y' ? sg * k : 0, oy = ax === 'x' ? sg * k : 0;
     if (!blocked(nx + ox, ny + oy)) { const st = Math.min(k, Math.abs(d)); const sx = ax === 'y' ? sg * st : 0, sy = ax === 'x' ? sg * st : 0; if (!blocked(x + sx, y + sy)) { walker.x = x + sx; walker.y = y + sy; return true; } return false; }
@@ -948,6 +951,8 @@ function stepWalk(dt) {
   let okx = true, oky = true;
   for (let i = 0; i < n; i++) { if (dx) okx = moveAxis('x', dx / n) && okx; if (dy) oky = moveAxis('y', dy / n) && oky; }
   if (!okx) vel.x *= 0.5; if (!oky) vel.y *= 0.5;   // pressing into a wall bleeds speed instead of storing it
+  if (XWON()) { window.__xw.place(dt); return; }   // 15i: outside
+  if (window.__xw && window.__xw.door()) return;   // 15i: out through the front, side or ADU door
   if (stairStep(dt)) return;
   camera.position.set(walker.x * S, (walker.eye || EYE) * S, walker.y * S);
   camera.rotation.set(walker.pitch, walker.yaw, 0, 'YXZ');
@@ -3124,6 +3129,7 @@ wPrompt.addEventListener('click', e => { if (e.target === wPrompt) walkPrompt(fa
 function exitWalk() {   // back to the camera, level and view mode from before the walk; finishes, layers, assumptions and furniture are untouched
   if (mode !== 'walk') { walkPrompt(false); return false; }
   const p = walkPrev || { mode: 'doll', level: cur.L.id };
+  if (window.__xw) window.__xw.exit(!!p.ext);   // 15i: back outside or inside, as before the walk
   promptOn = false; wPrompt.style.display = 'none';
   if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock();
   for (const k in keys) keys[k] = false; moveVec = { x: 0, y: 0 }; touches.clear(); vel.x = vel.y = 0; ringEnd();
@@ -3142,7 +3148,7 @@ for (const id of ['bWalk', 'bWalk2']) ui(id).addEventListener('click', () => wal
 function walkUi() {
   const on = mode === 'walk';
   wHud.style.display = on ? 'flex' : 'none';
-  if (on) ui('wHudLbl').textContent = 'Walking · ' + cur.L.name;
+  if (on) ui('wHudLbl').textContent = 'Walking · ' + (window.__xw && window.__xw.on ? 'Outside (concept)' : cur.L.name);
   if (!on && promptOn) { promptOn = false; wPrompt.style.display = 'none'; }
   if (!on && ring.active) ringEnd();
   layoutWalk();
@@ -3239,9 +3245,9 @@ function fromImg(id, px, py) {
   const z = d.zones[0]; return [(px - z.bx) / z.ax, (py - z.by) / z.ay];
 }
 
-Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15h').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
+Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15i').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
   .then(([d, P]) => Promise.all(Object.entries(d.levels).map(([id, l]) => new Promise((res, rej) => {
-    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15h';
+    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15i';
   }))).then(() => {
     mini.data = d; mini.places = Object.entries(P.places).map(([id, p]) => ({ id, ...p })).filter(p => p.at && lvById(p.level));
     const sel = ui('miniGo');
@@ -3690,9 +3696,9 @@ function tpApply(dt) {
   const pv = [walker.x, walker.y, eye - 4];
   const arm = side => {   // how far out along an arm the camera can sit: walls, chases, angled walls, tall pieces, outside the floors, then a 3D ray for headers
     const o = [-fx * TP.dist * Math.cos(pitch) + rx * side, -fy * TP.dist * Math.cos(pitch) + ry * side, TP.up - TP.dist * Math.sin(pitch)], L = Math.hypot(o[0], o[1], o[2]);
-    let t = 1; for (let k = 1; k <= 40; k++) { const q = k / 40; if (tpBlocked(cur, pv[0] + o[0] * q, pv[1] + o[1] * q)) { t = (k - 1) / 40; break; } }
+    let t = 1; for (let k = 1; k <= 40; k++) { const q = k / 40; if (XWON() ? window.__xw.wallHit(pv[0] + o[0] * q, pv[1] + o[1] * q, 4) : tpBlocked(cur, pv[0] + o[0] * q, pv[1] + o[1] * q)) { t = (k - 1) / 40; break; } }
     tpRay.set(new THREE.Vector3(pv[0] * S, pv[2] * S, pv[1] * S), new THREE.Vector3(o[0], o[2], o[1]).normalize()); tpRay.far = L * S;
-    const h = tpRay.intersectObjects(cur.walls.children, true)[0]; if (h) t = Math.min(t, Math.max(0, (h.distance / S - 6) / L));
+    const h = tpRay.intersectObjects(XWON() ? window.__xw.rayObjs() : cur.walls.children, true)[0]; if (h) t = Math.min(t, Math.max(0, (h.distance / S - 6) / L));
     return { o, L, t, h, reach: t * L };
   };
   // over the right shoulder where there is room; where the shoulder side is blocked (narrow halls, the stairwell) slide in behind, as games do
@@ -3703,12 +3709,12 @@ function tpApply(dt) {
   const off = S0.o, len = S0.L, h = S0.h; let t = S0.t;
   if (t < TP.t) {   // pull in fast but smoothly (about 0.15 s); snap only if the smoothed spot would be in or behind a wall
     const ts = TP.t + (t - TP.t) * Math.min(1, dt * 12), sx = pv[0] + off[0] * ts, sy = pv[1] + off[1] * ts;
-    const clear = inFloor(cur, sx, sy) && wallDist(cur, sx, sy) >= 5 && !(h && h.distance / S - 2 < ts * len);
+    const clear = (XWON() ? !window.__xw.wallHit(sx, sy, 5) : inFloor(cur, sx, sy) && wallDist(cur, sx, sy) >= 5) && !(h && h.distance / S - 2 < ts * len);
     TP.t = clear ? ts : t;
   } else TP.t += (t - TP.t) * Math.min(1, dt * 3);   // ease back out
   const cx = pv[0] + off[0] * TP.t, cy = pv[1] + off[1] * TP.t;
   const onLow = toLowF(cur, cx, cy), sf = stairFloor(onLow[0], onLow[1]);
-  const ceilZ = sf !== null ? stairCeil(onLow[0], onLow[1]) - (cur === FIRSTL ? STR.ftf : 0) : cur.L.ceil;
+  const ceilZ = XWON() ? 1e5 : sf !== null ? stairCeil(onLow[0], onLow[1]) - (cur === FIRSTL ? STR.ftf : 0) : cur.L.ceil;
   const cz = Math.min(pv[2] + off[2] * TP.t, ceilZ - 5);
   TP.ceil = ceilZ; TP.cur = Math.hypot(cx - walker.x, cy - walker.y);
   camera.position.set(cx * S, cz * S, cy * S);
@@ -4185,7 +4191,8 @@ if (REFL.on) { try {
 } catch (e) { console.warn('reflections off:', e.message); } }
 window.__refl = REFL;
 // 15h: hook for the exterior (studio/exterior.js)
-window.__ext3 = { THREE, scene, camera, controls, renderer, S, sun, ground, hemi: hemiLight, refresh, setMode, getMode: () => mode };
+window.__ext3 = { THREE, scene, camera, controls, renderer, S, sun, ground, hemi: hemiLight, refresh, setMode, getMode: () => mode,
+  walker, vel, lamp, EYE, RAD, dx: STR.dx, getCur: () => cur.L.id, setCur: id => { cur = LEVELS.find(v => v.L.id === id) || cur; refresh(); }, stairReset, walkPrompt };   // 15i: walking outside
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);   // walk release 1: slow devices keep real walking speed (moves are sub-stepped)
   if (mode === 'walk') stepWalk(dt); else controls.update();
@@ -4196,8 +4203,8 @@ renderer.setAnimationLoop(() => {
   if (!cmp.on) updateLabels(); else hideLabels();
 });
 </script>
-<script type="module" src="present.js?v=2026-12-15h"></script>
-<script type="module" src="nav.js?v=2026-12-15h"></script>
-<script type="module" src="exterior.js?v=2026-12-15h"></script>
+<script type="module" src="present.js?v=2026-12-15i"></script>
+<script type="module" src="nav.js?v=2026-12-15i"></script>
+<script type="module" src="exterior.js?v=2026-12-15i"></script>
 </body>
 </html>
