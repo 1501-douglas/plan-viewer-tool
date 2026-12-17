@@ -190,9 +190,9 @@
      "feat": 0
     },
     {
-     "x": 533.5,
+     "x": 564.0,
      "y": 246.0,
-     "w": 81.5,
+     "w": 51.0,
      "d": 5.0,
      "feat": 0
     },
@@ -843,7 +843,7 @@
     {
      "x": 501.0,
      "y": 246.0,
-     "w": 8.0,
+     "w": 35.0,
      "d": 4.5,
      "feat": 0
     },
@@ -1128,10 +1128,12 @@
      "sw": "SW"
     },
     {
-     "x": 534.0,
+     "x": 536.0,
      "y": 246.0,
-     "leaf": 25.5,
-     "sw": "NW"
+     "leaf": 28.0,
+     "sw": "NE",
+     "pocket": "W",
+     "label": "Master bath pocket door, 28 in, slides west into the wall (owner 12/14; the 29 in pocket has no slack: measure the wall from the bath west wall to the linen before framing)"
     },
     {
      "x": 465.5,
@@ -1656,14 +1658,14 @@
      "op": 1
     },
     {
-     "x": 563.0,
+     "x": 565.1,
      "y": 250.5,
      "w": 43.8,
      "d": 1.6,
      "h": 32,
      "z": 46,
      "kind": "tv",
-     "label": "TV about 50 in, east of the bath door trim (owner 11/22)",
+     "label": "TV about 50 in, on the wall east of the pocket door (owner 11/22; moved 12/14)",
      "op": 1,
      "info": "design1122"
     },
@@ -1702,18 +1704,18 @@
     },
     {
      "x": 256.0,
-     "y": 281.5,
+     "y": 275.5,
      "w": 36.3,
      "d": 78.0,
      "h": 32,
      "z": 0,
      "kind": "sofa",
-     "label": "sofa 78 in, facing the TV wall (owner 11/24)",
+     "label": "sofa 78 in, facing the TV wall (owner 11/24); moved about 6 in north to clear the sheers (owner 12/14)",
      "op": 1
     },
     {
      "x": 292.3,
-     "y": 285.5,
+     "y": 279.5,
      "w": 14.0,
      "d": 70.0,
      "h": 30,
@@ -1949,7 +1951,7 @@
     },
     {
      "cx": 300.3,
-     "cy": 297.2,
+     "cy": 291.2,
      "r": 8.0,
      "h": 18,
      "z": 0,
@@ -1959,7 +1961,7 @@
     },
     {
      "cx": 300.3,
-     "cy": 320.5,
+     "cy": 314.5,
      "r": 8.0,
      "h": 18,
      "z": 0,
@@ -1969,7 +1971,7 @@
     },
     {
      "cx": 300.3,
-     "cy": 343.8,
+     "cy": 337.8,
      "r": 8.0,
      "h": 18,
      "z": 0,
@@ -1978,14 +1980,14 @@
      "label": "round boucle ottoman, about 16 in across and 18 in high, tucked under the console (owner 11/29 reference photo; product not selected)"
     },
     {
-     "x": 559.5,
+     "x": 565.0,
      "y": 250.5,
-     "w": 48.0,
+     "w": 44.0,
      "d": 18.0,
      "h": 30,
      "z": 0,
      "kind": "wood",
-     "label": "low media dresser about 48 x 18 in (about 30 in high), centred under the TV, replacing the floating shelf; closet B keeps its drawer unit (owner 11/30; product not selected)"
+     "label": "low media dresser about 44 x 18 in (about 30 in high), under the TV, east of the pocket door (12/14: was 48 in; 46 in of wall)"
     }
    ],
    "rooms": [
@@ -2895,13 +2897,13 @@
     },
     {
      "k": "outlet",
-     "x": 509.0,
-     "y": 248.5,
-     "label": "Outlet, general location",
+     "x": 568.0,
+     "y": 251.0,
+     "label": "Outlet, general location (12/14: moved east off the pocket wall, behind the media dresser)",
      "src": "LP-1 Rev 19",
      "z": 16,
-     "nx": 1,
-     "ny": 0,
+     "nx": 0,
+     "ny": 1,
      "snap": 4.1
     },
     {
@@ -3005,9 +3007,9 @@
     },
     {
      "k": "tv",
-     "x": 584.9,
+     "x": 587.0,
      "y": 251.0,
-     "label": "OI: master TV point about 17 in east, clear of the bath door trim (owner-intent 11/22; electrician confirms)",
+     "label": "Master TV point, centred on the wall east of the pocket door (12/14; TV placement otherwise still open)",
      "src": "L-1 Rev 17 / LP-1 Rev 23 (owner design review 11/22)",
      "z": 60,
      "nx": 0,
@@ -3219,13 +3221,13 @@
     },
     {
      "k": "switch",
-     "x": 505.5,
-     "y": 238.0,
-     "label": "Switch: zone 7, vanity light, bath fan [12/01g: moved from behind the open door (hinge side) to the latch side, on the west wall just inside the door]",
+     "x": 568.0,
+     "y": 245.5,
+     "label": "Switch: zone 7, vanity light, bath fan (12/14: inside the bath, east of the pocket door opening)",
      "src": "LP-1 Rev 19",
      "z": 48,
-     "nx": 1,
-     "ny": 0,
+     "nx": 0,
+     "ny": -1,
      "snap": 3.3
     },
     {
@@ -4736,7 +4738,9 @@
      "x": 195.5,
      "y": 14,
      "leaf": 29,
-     "sw": "SW"
+     "sw": "SW",
+     "rest": "closed",
+     "label": "Vestibule door to the common hall, on a closer, resting closed (owner 12/15); stop still required so it never touches the hall mirror; never locked (DOB condition)"
     },
     {
      "x": 241.0,
@@ -5475,17 +5479,6 @@
      "kind": "chair",
      "label": "backless counter stool, 24 to 26 in seat, tucked under the island west-end overhang (owner 12/02)",
      "info": "island1202"
-    },
-    {
-     "x": 602.5,
-     "y": 36.5,
-     "w": 15.0,
-     "d": 79.5,
-     "h": 1.5,
-     "z": 34.5,
-     "kind": "cab",
-     "label": "floating counter, 15 in deep, open below, top at about 36 in: the fridge landing (owner 11/23, replaces the base cabinet under the east window; brackets and wall fixing to confirm)",
-     "info": "design1122"
     },
     {
      "x": 497.0,

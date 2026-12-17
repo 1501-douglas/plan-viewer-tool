@@ -312,8 +312,12 @@
   "famuse": {
    "label": "Family room use (concept)",
    "items": {
+    "lclos": {
+     "name": "L3: closet divider between a loveseat and a queen bed facing the brick (hypothetical 12/07, shown by default)",
+     "color": "#8a7a66"
+    },
     "open": {
-     "name": "Family room (as planned)",
+     "name": "Family room as planned (no bed)",
      "color": "#c9c2b8"
     },
     "lshape": {
@@ -424,6 +428,23 @@
     "sheet": {
      "name": "Earlier 84 in sofa (before F5), for comparison",
      "color": "#c9c2b8"
+    }
+   }
+  },
+  "adukit": {
+   "label": "ADU kitchen east end (comparison, owner 12/13)",
+   "items": {
+    "a": {
+     "name": "A: current layout, laundry in the north-east corner (design on record)",
+     "color": "#c9c2b8"
+    },
+    "b24": {
+     "name": "B: corner pantry, laundry in the pantry wall, 24 in compact pair (comparison, not approved)",
+     "color": "#b9a789"
+    },
+    "b27": {
+     "name": "B: corner pantry, laundry in the pantry wall, 27 in full-size pair (comparison, not approved)",
+     "color": "#a08d70"
     }
    }
   },
@@ -689,6 +710,36 @@
      "color": "#f2efe9"
     }
    }
+  },
+  "ffopen": {
+   "label": "Living room wall: future dining opening (owner 12/13)",
+   "items": {
+    "off": {
+     "name": "Not shown",
+     "color": "#f2efe9"
+    },
+    "on": {
+     "name": "Show the reserved opening, framed and filled in, not cut (about 63 in)",
+     "color": "#c08a3e"
+    }
+   }
+  },
+  "ffpelmet": {
+   "label": "Living room window wall (owner 12/13)",
+   "items": {
+    "pelmet": {
+     "name": "Pelmet and floor-to-ceiling sheers, LED off, sconces removed (owner direction 12/13)",
+     "color": "#ddd3c2"
+    },
+    "led": {
+     "name": "Same, LED on behind the sheers (3000K, approximate)",
+     "color": "#f0dfba"
+    },
+    "before": {
+     "name": "Before 12/13: inside shade and window sconces, no pelmet (comparison)",
+     "color": "#efe8dc"
+    }
+   }
   }
  },
  "schemes": [
@@ -819,6 +870,17 @@
    "fov": 80
   },
   {
+   "id": "adu-kit-east",
+   "name": "4b. Kitchen east end (laundry options)",
+   "level": "lower",
+   "x": 492,
+   "y": 58,
+   "eye": 60,
+   "yaw": -1.72,
+   "pitch": -0.12,
+   "fov": 80
+  },
+  {
    "id": "adu-bedroom",
    "name": "5. Bedroom from the door",
    "level": "lower",
@@ -866,12 +928,13 @@
    "id": "ff-living",
    "name": "9. First floor: living room toward the feature wall",
    "level": "first",
-   "x": 360,
-   "y": 330,
+   "x": 350,
+   "y": 268,
    "eye": 60,
-   "yaw": 1.5708,
-   "pitch": -0.04,
-   "fov": 70
+   "yaw": 1.7889,
+   "pitch": -0.06,
+   "fov": 70,
+   "note": "Re-aimed 12/17: the 12/14 sofa move put the old camera over the console table."
   },
   {
    "id": "ff-kitchen",
@@ -1050,6 +1113,17 @@
    "fov": 68
   },
   {
+   "id": "ff-window",
+   "name": "Living room window wall (pelmet and sheers)",
+   "level": "first",
+   "x": 268,
+   "y": 228,
+   "eye": 60,
+   "yaw": 3.14159,
+   "pitch": 0.02,
+   "fov": 80
+  },
+  {
    "id": "ff-nook",
    "name": "24. Living room: dining nook (owner 11/30)",
    "level": "first",
@@ -1147,6 +1221,29 @@
    "yaw": 2.29,
    "pitch": -0.38,
    "fov": 74
+  },
+  {
+   "id": "ll-hallmirror",
+   "name": "35. Common hall: full-wall framed mirror on the north wall, from the family room door (owner 12/15)",
+   "level": "lower",
+   "x": 170,
+   "y": 150,
+   "eye": 62,
+   "yaw": 0.0,
+   "pitch": -0.03,
+   "fov": 70
+  },
+  {
+   "id": "adu-mirror",
+   "name": "36. ADU living: tall mirror on the west wall, from the kitchen (owner 12/15)",
+   "level": "lower",
+   "x": 428,
+   "y": 168,
+   "eye": 60,
+   "yaw": 1.62,
+   "pitch": -0.03,
+   "fov": 72,
+   "note": "Owner 12/15 (space pass): about 48 x 72 in, slim matte-black frame, facing east down the open living and kitchen. Furnishing; surface fixings on the 1-hour wall."
   }
  ],
  "features": {
@@ -1337,6 +1434,12 @@
      "low linear electric fireplace",
      "sofa 90 x 38",
      "coffee table (family room)"
+    ],
+    "lclos": [
+     "75\" TV",
+     "low linear electric fireplace",
+     "sofa 90 x 38",
+     "coffee table (family room)"
     ]
    },
    "aduwin": {
@@ -1364,6 +1467,16 @@
    "ffwin": {
     "decided": [
      "Linen roman shade on the living room window (staging)"
+    ]
+   },
+   "adukit": {
+    "b24": [
+     "washer/dryer behind one cabinet door hinged on the fridge side; washer door hinged left; deeper cabinet, provisional (depth capped about 29.5 to 32.5 in by the east window; final with the washer and dryer)",
+     "pantry, pull-out shelves (pantry 24 in deep, owner 11/22)"
+    ],
+    "b27": [
+     "washer/dryer behind one cabinet door hinged on the fridge side; washer door hinged left; deeper cabinet, provisional (depth capped about 29.5 to 32.5 in by the east window; final with the washer and dryer)",
+     "pantry, pull-out shelves (pantry 24 in deep, owner 11/22)"
     ]
    }
   },
@@ -1920,6 +2033,313 @@
       }
      ]
     }
+   ],
+   "lclos": [
+    {
+     "type": "furn",
+     "label": "Loveseat about 62 in, ending at the divider so no seat faces it (hypothetical 12/07, refined)",
+     "parts": [
+      {
+       "x": 186,
+       "y": 327,
+       "w": 62,
+       "d": 36,
+       "h": 32,
+       "z": 0,
+       "kind": "sofa",
+       "back": "S",
+       "label": "sofa"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Coffee table centred on the loveseat (hypothetical 12/07, refined)",
+     "parts": [
+      {
+       "x": 199,
+       "y": 288,
+       "w": 36,
+       "d": 20,
+       "h": 16,
+       "z": 0,
+       "kind": "table",
+       "label": "coffee table"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 201,
+     "y": 201,
+     "w": 44,
+     "d": 2,
+     "z": 40,
+     "h": 25,
+     "mat": "black",
+     "label": "50 in TV on the brick (north) wall, as far west as the hall doorway allows; centre about 6 in east of the loveseat centre (hypothetical 12/07, refined)"
+    },
+    {
+     "type": "furn",
+     "label": "Queen bed 60 x 80 facing the brick wall, head on the south wall, against the east wall (hypothetical 12/07, refined)",
+     "parts": [
+      {
+       "x": 297,
+       "y": 283.5,
+       "w": 60,
+       "d": 80,
+       "h": 22,
+       "z": 0,
+       "kind": "bed",
+       "label": "bed"
+      },
+      {
+       "x": 297,
+       "y": 362.5,
+       "w": 60,
+       "d": 1,
+       "h": 40,
+       "z": 0,
+       "kind": "head",
+       "label": ""
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "Folding luggage rack about 26 x 16 in, beside the wardrobe (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 341,
+       "y": 202,
+       "w": 16,
+       "d": 18,
+       "h": 20,
+       "z": 0,
+       "kind": "wood",
+       "label": "luggage rack"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 248,
+     "y": 235,
+     "w": 24,
+     "d": 92,
+     "z": 0,
+     "h": 30,
+     "mat": "cab",
+     "label": "Closet divider: base cabinet with drawers on both sides, about 92 x 24 x 30 in (hypothetical 12/07)"
+    },
+    {
+     "type": "furn",
+     "label": "Closet divider, about 92 in long, 24 in deep, 84 in high: hanging section open to the bed, oak fins toward the sofa (hypothetical 12/07)",
+     "parts": [
+      {
+       "x": 248.5,
+       "y": 235,
+       "w": 1.5,
+       "d": 92,
+       "h": 30,
+       "z": 0,
+       "kind": "wood",
+       "label": "divider base"
+      },
+      {
+       "x": 270,
+       "y": 235,
+       "w": 1.5,
+       "d": 92,
+       "h": 30,
+       "z": 0,
+       "kind": "wood",
+       "label": "divider base"
+      },
+      {
+       "x": 248,
+       "y": 235,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider"
+      },
+      {
+       "x": 248,
+       "y": 281.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider"
+      },
+      {
+       "x": 248,
+       "y": 236.5,
+       "w": 1.5,
+       "d": 45,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider back, finished toward the sofa"
+      },
+      {
+       "x": 248,
+       "y": 236.5,
+       "w": 24,
+       "d": 45,
+       "h": 2,
+       "z": 82,
+       "kind": "wood",
+       "label": "divider"
+      },
+      {
+       "x": 248,
+       "y": 284.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 288.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 292.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 296.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 300.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 304.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 308.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 312.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 316.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 320.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 324.5,
+       "w": 24,
+       "d": 1.5,
+       "h": 54,
+       "z": 30,
+       "kind": "wood",
+       "label": "divider fin"
+      },
+      {
+       "x": 248,
+       "y": 283,
+       "w": 24,
+       "d": 44,
+       "h": 2,
+       "z": 82,
+       "kind": "wood",
+       "label": "divider cap"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 260,
+     "y": 237.5,
+     "w": 0.8,
+     "d": 43,
+     "z": 74,
+     "h": 0.8,
+     "mat": "black",
+     "label": "Closet divider: hanging rod, bed side (hypothetical 12/07)"
+    },
+    {
+     "type": "box",
+     "x": 255,
+     "y": 240,
+     "w": 10,
+     "d": 38,
+     "z": 40,
+     "h": 33,
+     "mat": "curtain",
+     "label": "Clothes on the rod, about 4 ft of hanging (hypothetical 12/07)"
+    }
    ]
   },
   "infoBy": {
@@ -1988,6 +2408,24 @@
     "why": "Owner 11/30: a switchable colour block behind the dining banquette, to judge whether it should read as a booth. Off by default. Screen colours only; no paint is selected, and the room palette (SW City Loft walls) is unchanged.",
     "source": "Owner 11/30",
     "fix": "Owner choice; paint sample on the wall if kept"
+   },
+   "adukit": {
+    "status": "assumed",
+    "why": "Owner 12/13: a second ADU kitchen option for comparison only, not approved for construction and not in the bidder scope, owner sheets or records. Option B moves the tall pantry to the north-east corner (flush with the run, clear of the east window) and the laundry into the pantry wall's east bay, beside the bath wet wall. The laundry stays in the bay rather than tight in the south-east corner because the east window runs about 70.5 in on the drawing-derived geometry (y about 39.5 to 110), so a tall unit in the corner would cover its south end. Two appliance envelopes: a 24 in compact heat-pump pair (about 25 in deep, about 1 in proud, aisle about 60 in) and a 27 in full-size pair (about 32 in deep, about 8 in proud, aisle about 53 in). The east wall under the window is left open in every option (owner 12/13: the floating counter is removed). Sizes are generic envelopes, not products. Model figures about +/- 4 in: not for ordering.",
+    "source": "Owner 12/13 (chat review of the swap); ADU kitchen review 11/22 (Interior_Design_Review.md K1, K2, K6); HP2_Relocation_2026-11-05.md (stack location)",
+    "fix": "Measure the east window (rough opening, trim, sill; worksheet M6) and the pantry wall length after the bath is framed; the plumber confirms the stack, washer drain, trap, vent and slope; choose the washer and dryer (depth, door swing, condensate, electrical, service clearances); re-run the aisle and door checks from the finished faces."
+   },
+   "ffopen": {
+    "status": "owner concept",
+    "why": "Owner 12/13: keep the TV wall as designed (flat limewash build-out, TV and fireplace recessed about 28 in south of the wall centre) and reserve a future dining-room opening in the north part of the Bed 121 / living room wall, so a later owner can turn Bed 121 back into the dining room without touching the TV wall. Framed and filled in now, not cut. About 63 in shown (60 to 66 in reserved), about 9 in clear of the TV recess and of the wall's north end; 80 in high is a placeholder. The TV and fireplace recesses stay inside the living-room build-out; the sound wall behind them stays continuous. Bed 121 stays a private bedroom. The geometry draws a thinner 44 in segment of the old wall at about y 287.5 to 331.5, probably the old dining opening: directly behind the TV and fireplace, which is why the reserve goes north. Outline only, model figures about +/- 4 in.",
+    "source": "Owner 12/13 (chat); TV wall decisions 11/30 and 12/03; Douglas_Plan_Geometry_v1.json (old wall segments)",
+    "fix": "Engineer: is the wall load-bearing; header, posts and load path for the future opening, independent of the TV-wall framing. Architect: the old opening position (D001 or site); the sound-wall assembly behind the recesses. Electrician: no runs through the bay; the Bed 121 TV box fed from the ceiling."
+   },
+   "ffpelmet": {
+    "status": "owner concept",
+    "why": "Owner 12/13: the living room window wall gets a flat-face pelmet, wall to wall from the TV build-out to the east wall (about 199 in), about 8 in deep and 6 in down from the 96 in ceiling, painted the wall colour, with a manual ceiling-mounted ripplefold track inside and oatmeal linen-look sheers to the floor (about 1/2 in clear). The inside-mount shade stays. The two window sconces are removed and their boxes patched. A concealed LED strip at the back of the pelmet, behind the track, aimed down (3000K, CRI 90+), runs on the existing switch 9X as a dimmer, with its driver inside the pelmet. A one-wall exception to the 11/29 no-decorative-molding rule; replaces the 11/22 window decision. Found on the model: the sheers hang about 4.5 to 6.5 in off the wall and the sofa's south end (about 3.5 in off the wall) reaches into them; the sofa would move about 6 in north (it is not moved here). The owner M001 sketch puts both living room ceiling supplies about 2.5 in off this wall, inside the pelmet zone. The LED glow is approximate: the studio's fixtures are not light sources.",
+    "source": "Owner 12/13 (chat); 11/22 window decision; 11/29 trim rule; owner M001 sketch (register positions)",
+    "fix": "Mechanical engineer: relocate the two supplies outside the pelmet and curtain zone and confirm airflow and throw on the engineered layout. Pick the track first, then size the pelmet; confirm the LED channel position against the track and fabric (no hot streak), driver removal from below, and dimmer compatibility with switch 9X. Blocking for the track."
    }
   },
   "aduwin": {
@@ -16113,6 +16551,1101 @@
   },
   "ltwall": {
    "lime": []
+  },
+  "adukit": {
+   "a": [],
+   "b24": [
+    {
+     "type": "furn",
+     "label": "tall pantry in the north-east corner, pull-out shelves, about 28 x 24 in, flush with the run (option B, comparison 12/13, not approved)",
+     "parts": [
+      {
+       "x": 589.5,
+       "y": 6.9,
+       "w": 28,
+       "d": 24,
+       "h": 84,
+       "z": 0,
+       "kind": "tallcab",
+       "label": "tall pantry in the north-east corner, pull-out shelves, about 28 x 24 in, flush with the run (option B, comparison 12/13, not approved)"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "stacked 24 in compact heat-pump washer and dryer (no dryer vent) in the pantry wall east bay, cabinet about 26.5 x 25 in, about 1 in proud of the pantry face; drain and vent off the bath wet wall to be confirmed by the plumber (option B, comparison 12/13, not approved)",
+     "parts": [
+      {
+       "x": 576,
+       "y": 91.0,
+       "w": 26.5,
+       "d": 25,
+       "h": 76,
+       "z": 0,
+       "kind": "tallcab",
+       "label": "stacked 24 in compact heat-pump washer and dryer (no dryer vent) in the pantry wall east bay, cabinet about 26.5 x 25 in, about 1 in proud of the pantry face; drain and vent off the bath wet wall to be confirmed by the plumber (option B, comparison 12/13, not approved)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 39.5,
+     "w": 0.6,
+     "d": 0.6,
+     "z": 48,
+     "h": 36,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 109.4,
+     "w": 0.6,
+     "d": 0.6,
+     "z": 48,
+     "h": 36,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 39.5,
+     "w": 0.6,
+     "d": 70.5,
+     "z": 48,
+     "h": 0.6,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 39.5,
+     "w": 0.6,
+     "d": 70.5,
+     "z": 83.4,
+     "h": 0.6,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    }
+   ],
+   "b27": [
+    {
+     "type": "furn",
+     "label": "tall pantry in the north-east corner, pull-out shelves, about 28 x 24 in, flush with the run (option B, comparison 12/13, not approved)",
+     "parts": [
+      {
+       "x": 589.5,
+       "y": 6.9,
+       "w": 28,
+       "d": 24,
+       "h": 84,
+       "z": 0,
+       "kind": "tallcab",
+       "label": "tall pantry in the north-east corner, pull-out shelves, about 28 x 24 in, flush with the run (option B, comparison 12/13, not approved)"
+      }
+     ]
+    },
+    {
+     "type": "furn",
+     "label": "stacked 27 in full-size heat-pump washer and dryer in the pantry wall east bay, cabinet about 30 x 32 in, about 8 in proud of the pantry face (aisle about 53 in); drain and vent off the bath wet wall to be confirmed by the plumber (option B, comparison 12/13, not approved)",
+     "parts": [
+      {
+       "x": 576,
+       "y": 84.0,
+       "w": 30,
+       "d": 32,
+       "h": 78,
+       "z": 0,
+       "kind": "tallcab",
+       "label": "stacked 27 in full-size heat-pump washer and dryer in the pantry wall east bay, cabinet about 30 x 32 in, about 8 in proud of the pantry face (aisle about 53 in); drain and vent off the bath wet wall to be confirmed by the plumber (option B, comparison 12/13, not approved)"
+      }
+     ]
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 39.5,
+     "w": 0.6,
+     "d": 0.6,
+     "z": 48,
+     "h": 36,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 109.4,
+     "w": 0.6,
+     "d": 0.6,
+     "z": 48,
+     "h": 36,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 39.5,
+     "w": 0.6,
+     "d": 70.5,
+     "z": 48,
+     "h": 0.6,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    },
+    {
+     "type": "box",
+     "x": 616.8,
+     "y": 39.5,
+     "w": 0.6,
+     "d": 70.5,
+     "z": 83.4,
+     "h": 0.6,
+     "mat": "raceway",
+     "label": "East window opening, about 70.5 in (drawing-derived, about +/- 4 in); sill 48 and head 84 assumed; measure it (worksheet M6) before choosing"
+    }
+   ]
+  },
+  "ffopen": {
+   "off": [],
+   "on": [
+    {
+     "type": "box",
+     "x": 168.25,
+     "y": 208.0,
+     "w": 0.5,
+     "d": 0.5,
+     "z": 0,
+     "h": 80.0,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 168.25,
+     "y": 270.5,
+     "w": 0.5,
+     "d": 0.5,
+     "z": 0,
+     "h": 80.0,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 168.25,
+     "y": 208.0,
+     "w": 0.5,
+     "d": 63.0,
+     "z": 79.5,
+     "h": 0.5,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 168.25,
+     "y": 208.0,
+     "w": 0.5,
+     "d": 63.0,
+     "z": 0,
+     "h": 0.5,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 151.45,
+     "y": 208.0,
+     "w": 0.5,
+     "d": 0.5,
+     "z": 0,
+     "h": 80.0,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 151.45,
+     "y": 270.5,
+     "w": 0.5,
+     "d": 0.5,
+     "z": 0,
+     "h": 80.0,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 151.45,
+     "y": 208.0,
+     "w": 0.5,
+     "d": 63.0,
+     "z": 79.5,
+     "h": 0.5,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    },
+    {
+     "type": "box",
+     "x": 151.45,
+     "y": 208.0,
+     "w": 0.5,
+     "d": 63.0,
+     "z": 0,
+     "h": 0.5,
+     "mat": "raceway",
+     "level": "first",
+     "label": "Future dining-room opening, reserved: about 63 in wide at the north end of the Bed 121 wall, framed and filled in, not cut (owner direction 12/13; size, header and posts per the engineer; no services in this bay except the Bed 121 TV box, fed from the ceiling)"
+    }
+   ]
+  },
+  "ffpelmet": {
+   "pelmet": [
+    {
+     "type": "box",
+     "x": 168.2,
+     "y": 355.0,
+     "w": 198.8,
+     "d": 0.75,
+     "z": 90.0,
+     "h": 6.0,
+     "mat": "wallpaint",
+     "level": "first",
+     "label": "Pelmet, flat face, wall to wall (about 199 in), about 8 in deep and 6 in down from the ceiling, painted the wall colour; manual ripplefold track inside (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 168.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 174.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 180.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 186.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 192.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 198.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 204.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 210.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 216.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 222.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 228.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 234.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 240.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 246.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 252.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 258.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 264.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 270.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 276.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 282.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 288.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 294.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 300.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 306.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 312.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 318.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 324.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 330.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 336.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 342.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 348.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 354.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 360.7,
+     "y": 356.5,
+     "w": 5.8,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheer",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    }
+   ],
+   "led": [
+    {
+     "type": "box",
+     "x": 168.2,
+     "y": 355.0,
+     "w": 198.8,
+     "d": 0.75,
+     "z": 90.0,
+     "h": 6.0,
+     "mat": "wallpaint",
+     "level": "first",
+     "label": "Pelmet, flat face, wall to wall (about 199 in), about 8 in deep and 6 in down from the ceiling, painted the wall colour; manual ripplefold track inside (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 168.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 174.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 180.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 186.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 192.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 198.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 204.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 210.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 216.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 222.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 228.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 234.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 240.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 246.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 252.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 258.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 264.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 270.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 276.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 282.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 288.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 294.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 300.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 306.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 312.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 318.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 324.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 330.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 336.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 342.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 348.7,
+     "y": 356.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 354.7,
+     "y": 358.5,
+     "w": 6.0,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 360.7,
+     "y": 356.5,
+     "w": 5.8,
+     "d": 0.3,
+     "z": 0.5,
+     "h": 89.0,
+     "mat": "sheerlit",
+     "level": "first",
+     "label": "Sheers, oatmeal linen-look, ripplefold, ceiling to floor (shown drawn across); inside-mount shade kept behind them (owner direction 12/13)"
+    },
+    {
+     "type": "box",
+     "x": 168.7,
+     "y": 361.4,
+     "w": 197.8,
+     "d": 0.8,
+     "z": 94.6,
+     "h": 0.5,
+     "mat": "glow",
+     "level": "first",
+     "label": "LED strip in a channel with a diffuser at the back of the pelmet, behind the track, aimed down; 3000K, CRI 90+, on switch 9X as a dimmer; driver inside the pelmet (glow approximate) (owner direction 12/13)"
+    }
+   ],
+   "before": []
   }
  },
  "people": {
@@ -16180,7 +17713,7 @@
    {
     "level": "first",
     "x": 277.5,
-    "y": 300,
+    "y": 294,
     "yaw": 1.5707963267948966,
     "pose": "seat",
     "seat": 16,

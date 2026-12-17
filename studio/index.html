@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>1501 Douglas: 3D Design Studio v0.8</title>
 <style>
@@ -77,6 +77,7 @@
   <a id="bHub" href="../" style="pointer-events:auto;border:1px solid #bbb;background:rgba(255,255,255,.92);border-radius:18px;padding:7px 13px;font-size:14px;color:#1f4e79;text-decoration:none;flex:0 0 auto">&larr; Hub</a>
   <button id="bL1" class="on">First floor</button>
   <button id="bL0">Lower level</button>
+  <button id="bOut" title="The exterior concept around the house (assumed heights; not measured, not approved)">Outside</button>
   <span class="sep"></span>
   <button id="bDoll" class="on">Dollhouse</button>
   <button id="bTop">Top</button>
@@ -108,7 +109,7 @@
 <div id="legend" style="position:fixed;left:10px;top:58px;background:rgba(255,255,255,.95);border:1px solid #bbb;border-radius:8px;padding:8px 10px;font-size:12px;display:none;max-width:280px;line-height:1.45"></div>
 <div id="warn">This page needs WebGL, which this browser did not provide.</div>
 <div id="note"><button class="x" id="noteX" aria-label="Hide note">×</button>
-  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-07g. Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
+  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15h. Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
 </div>
 
 <script type="importmap">
@@ -126,9 +127,10 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const [M, EL, DS] = await Promise.all(['data/model.json', 'data/elements.json', 'data/design.json'].map(u =>
-  fetch(u + '?v=2026-12-07g').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
+  fetch(u + '?v=2026-12-15h').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
   const w = document.getElementById('warn'); w.textContent = 'Could not load the model data (' + e.message + ').'; w.style.display = 'block'; throw e; });
 const S = 0.0254, EYE = 63, RAD = 9;
 
@@ -559,6 +561,18 @@ function buildLevel(L) {
     const m = place(box(gh.w, C, gh.d, GHOST), gh.x, gh.y, gh.w, gh.d, 0, C); m.userData.label = gh.label; walls.add(m); tag(m, gh.info); m.userData.mat0 = GHOST;
   }
   for (const d of L.doors) {
+    if (d.pocket) {   // 12/14a: pocket door on an east-west wall; opening d.x to d.x + leaf, the leaf slides west into the wall
+      const host = L.walls.find(w => w.w > w.d && Math.abs(w.y - d.y) < 2.5 && Math.abs(w.x + w.w - d.x) < 2.5); if (!host) continue;
+      const g = new THREE.Group(), trim = new THREE.Group(), DH = 80, x0 = d.x, x1 = d.x + d.leaf, y0 = host.y, t = host.d, ym = y0 + t / 2;
+      g.add(place(box(x1 - x0, C - DH, t, MAT.wall), x0, y0, x1 - x0, t, DH, C - DH));
+      const leaf = place(box(d.leaf, DH - 1, 1.4, DOORM), x0 - d.leaf + 3, ym - 0.7, d.leaf, 1.4, 0.5, DH - 1); leaf.userData.label = d.label || 'Pocket door'; g.add(leaf);
+      g.add(place(box(0.8, 6, 2.4, HANDLE), x0 + 2.6, ym - 1.2, 0.8, 2.4, 36, 6));   // edge pull
+      leaves.push([x0, ym - 0.7, x0 + 3, ym + 0.7]);
+      for (const xx of [x0 - 3, x1]) trim.add(place(box(3, DH + 1, t + 1.5, TRIM), xx, y0 - 0.75, 3, t + 1.5, 0, DH + 1));
+      trim.add(place(box(x1 - x0 + 6, 3, t + 1.5, TRIM), x0 - 3, y0 - 0.75, x1 - x0 + 6, t + 1.5, DH, 3));
+      g.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); trim.traverse(o => { if (o.isMesh) o.castShadow = true; });
+      walls.add(g, trim); tag(g, 'door'); tag(trim, 'trim'); continue;
+    }
     const sx = d.sw.includes('E') ? 1 : -1, sy = d.sw.includes('S') ? 1 : -1, pts = [];
     for (let t = 0; t <= 20; t++) { const a = t * Math.PI / 40; pts.push(new THREE.Vector3((d.x + sx * d.leaf * Math.cos(a)) * S, 0.012, (d.y + sy * d.leaf * Math.sin(a)) * S)); }
     root.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), swingMat));
@@ -580,10 +594,18 @@ function buildLevel(L) {
     } else {     // wall runs north-south
       const y0 = Math.min(d.y, d.y + sy * d.leaf), y1 = Math.max(d.y, d.y + sy * d.leaf), x0 = host.x, t = host.w;
       g.add(place(box(t, C - DH, y1 - y0, MAT.wall), x0, y0, t, y1 - y0, DH, C - DH));
+      if (d.rest === 'closed') {   // 15d: door on a closer, drawn resting closed in the wall; closer arm on the swing side
+        const lx = x0 + t / 2 - 0.7, side = sx > 0 ? x0 + t : x0 - 1.6, lat = sy > 0 ? y1 - 4 : y0 + 4;
+        const lf = place(box(1.4, DH - 1, y1 - y0, DOORM), lx, y0, 1.4, y1 - y0, 0.5, DH - 1); lf.userData.label = d.label || 'Door, resting closed'; g.add(lf);
+        leaves.push([lx, y0, lx + 1.4, y1]);
+        g.add(place(box(1.6, 1, 3.2, HANDLE), side, lat - 1.6, 1.6, 3.2, 36, 1));
+        const ca = place(box(1.6, 2.2, 11, HANDLE), side, sy > 0 ? y0 + 1.5 : y1 - 12.5, 1.6, 11, DH - 4.5, 2.2); ca.userData.label = 'Door closer (owner 12/15)'; g.add(ca);
+      } else {
       const fx = sx > 0 ? x0 + t : x0 - d.leaf;
       g.add(place(box(d.leaf, DH - 1, 1.4, DOORM), fx, sy > 0 ? d.y : d.y - 1.4, d.leaf, 1.4, 0.5, DH - 1));
       leaves.push([fx, sy > 0 ? d.y : d.y - 1.4, fx + d.leaf, (sy > 0 ? d.y : d.y - 1.4) + 1.4]);
       const hx = sx > 0 ? fx + d.leaf - 3 : fx + 3; g.add(place(box(1, 1, 3.2, HANDLE), hx, (sy > 0 ? d.y : d.y - 1.4) - 0.9, 1, 3.2, 36, 1));
+      }
       for (const yy of [y0 - 3, y1]) trim.add(place(box(t + 1.5, DH + 1, 3, TRIM), x0 - 0.75, yy, t + 1.5, 3, 0, DH + 1));
       trim.add(place(box(t + 1.5, 3, y1 - y0 + 6, TRIM), x0 - 0.75, y0 - 3, t + 1.5, y1 - y0 + 6, DH, 3));
     }
@@ -774,9 +796,9 @@ const walker = { x: 0, y: 0, yaw: 0, pitch: 0 };
 let fixOn = (() => { try { return localStorage.getItem('studio.fixtures') !== '0'; } catch (e) { return true; } })();   // 21f: fixtures on unless this browser turned them off
 function refresh() {
   for (const v of LEVELS) {
-    v.root.visible = v === cur; v.labs.visible = labelsOn && mode !== 'walk'; v.furn.visible = furnOn; v.ceil.visible = mode === 'walk'; for (const k in v.g) v.g[k].visible = LAY[k]; v.fix.visible = fixOn && !LAY.elec;
+    v.root.visible = v === cur && !window.__extOn;   // 15h: hidden while Outside is on v.labs.visible = labelsOn && mode !== 'walk'; v.furn.visible = furnOn; v.ceil.visible = mode === 'walk'; for (const k in v.g) v.g[k].visible = LAY[k]; v.fix.visible = fixOn && !LAY.elec;
   }
-  ui('bL1').classList.toggle('on', cur === LEVELS[0]); ui('bL0').classList.toggle('on', cur === LEVELS[1]);
+  ui('bL1').classList.toggle('on', cur === LEVELS[0] && !window.__extOn); ui('bL0').classList.toggle('on', cur === LEVELS[1] && !window.__extOn);
   ui('bWalk2').style.display = cur.L.starts.length > 1 ? '' : 'none'; if (cur.L.starts[1]) ui('bWalk2').textContent = cur.L.starts[1].label || 'Walk ' + cur.L.starts[1].name;
   ui('bEl').classList.toggle('on', anyLay());
   const eg = ui('elegend'), sw = c => `<i style="background:${c}"></i>`, tapw = matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Click';
@@ -846,7 +868,7 @@ function applyAssume() {
   } else lg.style.display = 'none';
 }
 ui('bAs').onclick = () => { assume = !assume; applyAssume(); };
-const V_NOTE = '2026-12-07g';   // 12/01o: build id the note's close is remembered for
+const V_NOTE = '2026-12-15h';   // 12/01o: build id the note's close is remembered for
 ui('noteX').onclick = () => { ui('note').style.display = 'none'; try { localStorage.setItem('douglas.studio.noteHidden', V_NOTE); } catch (e) {} };
 try { if (localStorage.getItem('douglas.studio.noteHidden') === V_NOTE) ui('note').style.display = 'none'; } catch (e) {}   // 12/01o: closing the note is remembered for this build
 
@@ -935,6 +957,7 @@ function stepWalk(dt) {
 const ray = new THREE.Raycaster(); let downAt = null;
 canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', e => {
+  if (window.__extOn) return;   // 15h: the exterior has its own taps
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) return;
   const locked = document.pointerLockElement === canvas;
   if (mode === 'walk' && !anyLay() && !assume && !regTaps) return;
@@ -968,7 +991,7 @@ let aoOn = true;
 const _v = new THREE.Vector3();
 function updateLabels() {
   for (const lv of LEVELS) for (const { el, p } of lv.labelEls) {
-    const show = lv === cur && labelsOn && mode !== 'walk';
+    const show = lv === cur && labelsOn && mode !== 'walk' && !window.__extOn;
     if (!show) { el.style.display = 'none'; continue; }
     _v.copy(p).project(camera);
     if (_v.z > 1 || Math.abs(_v.x) > 1.1 || Math.abs(_v.y) > 1.1) { el.style.display = 'none'; continue; }
@@ -1114,7 +1137,7 @@ function applyPick(p) {
 // 3b. concept feature sets (design.json "features"): pieces shown only when their option is picked
 const FEAT = {};
 if (DS.features) {
-  const fm = { walnut: FM.walnut, cab: FM.cabinet, fire: FM.fire, gap0: null, black: mat(0x232323, { roughness: 0.6 }), raceway: mat(0x8a4a3a, { roughness: 0.8 }), gap: mat(0x1a1a1a, { roughness: 1 }),
+  const fm = { wallpaint: MAT.wall, sheer: new THREE.MeshStandardMaterial({ color: 0xe9e0d0, roughness: 1, transparent: true, opacity: 0.62, side: THREE.DoubleSide, depthWrite: false }), sheerlit: new THREE.MeshStandardMaterial({ color: 0xece2d1, emissive: 0xffe9c8, emissiveIntensity: 0.32, roughness: 1, transparent: true, opacity: 0.66, side: THREE.DoubleSide, depthWrite: false }), walnut: FM.walnut, cab: FM.cabinet, fire: FM.fire, gap0: null, black: mat(0x232323, { roughness: 0.6 }), raceway: mat(0x8a4a3a, { roughness: 0.8 }), gap: mat(0x1a1a1a, { roughness: 1 }),
     shade: new THREE.MeshStandardMaterial({ color: 0xefe8dc, roughness: 0.97, transparent: true, opacity: 0.9 }), cassette: mat(0xf2efe8, { roughness: 0.5 }), curtain: mat(0xe6ddcf, { roughness: 1 }), nickel: mat(0xb9b9b4, { roughness: 0.35, metalness: 0.8 }), mirror: new THREE.MeshStandardMaterial({ color: 0xdfe6ea, roughness: 0.05, metalness: 0.9 }), film: new THREE.MeshStandardMaterial({ color: 0xf4f6f6, roughness: 0.4, transparent: true, opacity: 0.55 }), chkok: new THREE.MeshBasicMaterial({ color: 0x2e9e57 }), chkwarn: new THREE.MeshBasicMaterial({ color: 0xe0a100 }), chkbad: new THREE.MeshBasicMaterial({ color: 0xd2382f }),
     glow: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff0c8, emissiveIntensity: 2.5, roughness: 0.4 }), counter: FM.counter, nookClay: mat(0xb48a72, { roughness: 0.95 }), nookOlive: mat(0x928f6a, { roughness: 0.95 }) };   // 11/22a design layer; 30e nook colour block; 11/22b counter top for the 3b test
   for (const [cat, groups] of Object.entries(DS.features)) {
@@ -1137,6 +1160,29 @@ if (DS.features) {
   }
 }
 
+// 12/13a: the ADU kitchen option cabinets take the ADU finish materials and placeholder pulls, like the model's own cabinets
+if (FEAT.adukit) {
+  lowerLv.root.updateMatrixWorld(true);
+  for (const [key, grp] of Object.entries(FEAT.adukit)) {
+    grp.traverse(o => { if (!o.isMesh) return; const k = REMAP.get(o.material); if (k && centerIn(o)) swapMat(o, ZM[k]); });
+    for (const it of DS.features.adukit[key]) for (const f of (it.type === 'furn' ? it.parts : [])) {
+      if (!PULL.has(f.kind) || f.z !== 0 || f.h <= 60) continue;
+      const cx = f.x + f.w / 2, cy = f.y + f.d / 2, front = OPP[nearestWallSide(lowerLv.L, cx, cy)[0]], ns = front === 'N' || front === 'S', span = ns ? f.w : f.d;
+      const n = Math.max(1, Math.round(span / 18)), g = new THREE.Group();
+      for (let i = 0; i < n; i++) {
+        const seg0 = i * span / n, seg1 = (i + 1) * span / n, u = seg0 + seg1 < span ? seg1 - 2.5 : seg0 + 2.5, t = 0.6, out = 0.9, along = t, up = 12;
+        let px, py, w, d;
+        if (ns) { w = along; d = t; px = f.x + u - along / 2; py = front === 'S' ? f.y + f.d + out - t : f.y - out; }
+        else { w = t; d = along; py = f.y + u - along / 2; px = front === 'E' ? f.x + f.w + out - t : f.x - out; }
+        const b = place(box(w, up, d, ZM.hw), px, py, w, d, 44 - up / 2, up); b.castShadow = true; g.add(b);
+      }
+      g.traverse(o => { if (o.isMesh) o.userData.label = 'Cabinet pull (placeholder)'; });
+      tag(g, { status: 'assumed', why: 'Placeholder pull so the hardware finish reads on the option cabinets; no hardware is selected.', source: 'Design Studio (placeholder)', fix: 'Owner chooses hardware.' });
+      grp.add(g);
+    }
+  }
+}
+
 // 4. state: current pick, saved alternatives (this browser only), compare
 const CATS = Object.keys(DS.options);
 const schemeById = id => DS.schemes.find(s => s.id === id);
@@ -1154,9 +1200,12 @@ const FINISH = CATS.filter(k => !(DS.features && DS.features[k]) && !['brick', '
 const pickName = p => { const s = DS.schemes.find(s => FINISH.every(k => s.pick[k] === p[k])); const tv = p.tvwall && p.tvwall !== 'none' ? ' + TV wall ' + p.tvwall.replace('Ab', 'A black') : ''; return (s ? s.name : 'Custom mix') + tv + (p.famuse === 'studio' ? ' + family room: ' + DS.options.famuse.items.studio.name : '') + (p.foyer && p.foyer !== 'A' ? ' + foyer ' + p.foyer : '') + ((p.staging || 'on') === 'on' ? ' · staged' : '') + (p.brick && p.brick !== 'natural' ? ' + brick: ' + DS.options.brick.items[p.brick].name.toLowerCase() : ''); };
 const pickTextUnused = p => CATS.map(k => DS.options[k].label + ': ' + DS.options[k].items[p[k]].name).join('; ');
 
+// 12/13c: picks that change only first-floor layers keep the current level
+const FIRST_CATS = new Set([...Object.entries(DS.features || {}).filter(([c, g]) => !['info', 'hides', 'infoBy'].includes(c) && Object.values(g).some(a => Array.isArray(a) && a.some(it => it.level === 'first'))).map(([c]) => c), 'ltwall']);
+const FIRST_ONLY = (a, b) => { const ch = Object.keys(b).filter(k => a[k] !== b[k]); return ch.every(k => FIRST_CATS.has(k)); };   // 12/13d: a pick that changes nothing keeps the level too
 function toLower() { if (cur !== lowerLv) { cur = lowerLv; setMode(mode === 'walk' ? 'doll' : mode); applyAssume(); } }
 function setPick(p, why) {
-  pick = norm({ ...pick, ...p }); store.set('douglas.studio.pick.v3', pick); applyPick(pick); if (typeof ARR !== 'undefined') applyArr(ARR); toLower(); renderDesign();
+  const prev = pick; pick = norm({ ...pick, ...p }); store.set('douglas.studio.pick.v3', pick); applyPick(pick); if (typeof ARR !== 'undefined') applyArr(ARR); if (!FIRST_ONLY(prev, pick)) toLower(); renderDesign();
   if (cmp.on) updateCmpTags();
 }
 const ALLP = ['dpanel', 'spanel', 'rpanel', 'lpanel'];
@@ -1177,6 +1226,7 @@ function renderDesign() {
   <div class="muted" style="margin-top:3px">${esc((DS.schemes.find(s => s.name === pickName(pick)) || { note: 'Your own mix of the options below.' }).note)}</div>
   ${pick.tvwall && pick.tvwall !== 'none' ? '<div class="muted" style="margin-top:4px;padding:5px;background:#fbf6e6;border-radius:6px"><b>TV wall concept:</b> the brick runs about 10\'-9\"; beside the seam there is only about 12 in of solid wall before the office pocket-door wall, so a console can cross the seam by about 8 in at most. Nothing may be fixed into the pocket-door wall. A floor-supported console with a recessed base needs the fewest holes in the brick, which is also the ADU / family room separation (anchors in mortar joints only; architect to confirm). Positions are ±4 in until measured.</div>' : ''}
   ${pick.famuse && pick.famuse !== 'open' ? '<div class="muted" style="margin-top:4px;padding:5px;background:#eef3f8;border-radius:6px"><b>Future guest-studio concept (not a sleeping room until an escape window is installed):</b> a hypothetical kept for future reference, not a current use. a queen wall bed opens from the east feature wall (the W8 blocking), the TV and fireplace move north to the capped second box (W7b), and the wall bar is the kitchenette (no cooking appliance). It stays part of the house: R-1-B allows one accessory apartment per lot and the ADU already is it, so this room cannot get its own kitchen. Governing rule (owner decision W8, 11/07): not a sleeping room until an escape window is installed. The hall door is conceptual only, not approved construction.</div>' : ''}
+  ${pick.adukit && pick.adukit !== 'a' ? '<div class="muted" style="margin-top:4px;padding:5px;background:#f6efe6;border-radius:6px"><b>ADU kitchen option B (comparison only, not approved):</b> tall pantry in the north-east corner, laundry in the pantry wall\'s east bay. Before choosing: measure the east window (its south edge sets where the laundry can go), the plumber confirms the washer drain and vent off the bath wall, and the washer and dryer models set the cabinet depth and the aisle. Model figures about \u00b14 in. The current layout (A) stays the design on record.</div>' : ''}
   <h4>Mix and match</h4><div class="grid">${CATS.map(k => `<span>${esc(O[k].label)}</span><span><span class="sw" style="background:${swatch(k, O[k].items[pick[k]])}"></span><select data-cat="${k}">${Object.entries(O[k].items).map(([id, it]) => `<option value="${id}"${pick[k] === id ? ' selected' : ''}>${esc(it.name)}</option>`).join('')}</select></span>`).join('')}</div>
   <h4>Lighting</h4><button class="opt${!studioLight && !warmLight ? ' on' : ''}" id="lightDef">Default</button><button class="opt${studioLight ? ' on' : ''}" id="lightBtn">Neutral studio</button><button class="opt${warmLight ? ' on' : ''}" id="lightWarm">Warm 2700K</button>
   <div class="muted">Neutral studio makes colours and reflections easy to compare. Warm 2700K tints the light the way the house's 2700K lamps will (an approximation: the fixtures are not light sources in the model). Stills say which light was used.</div>
@@ -1269,6 +1319,7 @@ addEventListener('resize', () => { if (cmp.on) updateCmpTags(); });
 // 5. shots: reusable camera views stored as numbers (data/design.json), and stills with an honesty stamp
 let lastShot = null;
 function goShot(s) {
+  if (window.__extOff) window.__extOff();   // 15h
   walkMark();   // remember the view before the shot, on its own level
   cur = LEVELS.find(v => v.L.id === s.level); setMode('walk', s.level === 'lower' ? 1 : 0); applyAssume();
   Object.assign(walker, { x: s.x, y: s.y, yaw: s.yaw, pitch: s.pitch, eye: s.eye }); camera.fov = walkFov(s.fov); camera.updateProjectionMatrix();
@@ -1382,12 +1433,14 @@ function studioStart() {
     setWarmLight, setPeople, shotById: id => DS.shots.find(s => s.id === id), project: (x, y, z) => { const v = new THREE.Vector3(x * S, z * S, y * S).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; },
     view: () => ({ mode, level: cur.L.id, w: { x: walker.x, y: walker.y, yaw: walker.yaw, pitch: walker.pitch }, c: camera.position.toArray(), t: controls.target.toArray(), shot: lastShot ? lastShot.id : null }),
     setView: v => {
+      if (window.__extOff) window.__extOff();   // 15h
       if (v.mode === 'walk') walkMark();
       cur = LEVELS.find(l => l.L.id === v.level) || cur; walker.eye = undefined; lastShot = null;
       if (v.mode === 'walk') { setMode('walk', 0); Object.assign(walker, v.w); hint.style.display = 'none'; }
       else { setMode(v.mode === 'top' ? 'top' : 'doll'); if (v.c && v.t) { camera.position.fromArray(v.c); controls.target.fromArray(v.t); controls.update(); } }
       applyAssume(); refresh(); updateSelBox(); },
     focusRoom: (levelId, x, y) => {
+      if (window.__extOff) window.__extOff();   // 15h
       cur = LEVELS.find(l => l.L.id === levelId) || cur; walker.eye = undefined; lastShot = null; setMode('doll'); applyAssume();
       const k = innerWidth / innerHeight < 1.1 ? 1.7 : 1; controls.target.set(x * S, 0.4, y * S);
       camera.position.set(x * S - 1.6 * k, 5.4 * k, y * S + 4.4 * k); controls.update(); refresh(); },
@@ -1667,6 +1720,9 @@ for (const id of ['bWalk', 'bWalk2', 'bDoll', 'bTop', 'bL1', 'bL0']) ui(id).addE
 const CHROME = mat(0xbab6ad, { roughness: 0.5, metalness: 0.4 });   // brushed nickel (owner, 11/19: replaces chrome house-wide); warm gray, satin, reads with or without the studio light
 const DETAIL_INFO = { status: 'assumed', why: 'Detail added so the finish scheme reads: placement and size are placeholders, not designed. Bath finishes (brushed nickel, white subway tile, floor formats) follow the bathroom finish direction (10/10); kitchen faucets and pulls follow the hardware choice.', source: 'Bathroom finish direction (10/10); whole-house palette (11/19); Design Studio placeholder', fix: 'Fixture and tile selection; plumber and tile installer set the real positions.' };
 const PICK_HOOK_LIST = [];
+// 12/13d: the living room window sconces show only with the 11/22 window (owner 12/13: pelmet and sheers, sconces removed)
+const WIN13 = new Set(["Existing window sconce: kept, own dimmer", 'Art on the living room south wall (staging)']);   // the staging print east of the window would sit behind the sheers
+PICK_HOOK_LIST.push(p => FIRST.root.traverse(o => { if (o.isMesh && WIN13.has(o.userData.label)) o.visible = (p.ffpelmet || 'pelmet') === 'before'; }));
 
 // which wall side a rectangle backs onto, limited by its proportions (a 35 x 19 vanity backs onto N or S)
 function backSide(L, f) {
@@ -2007,7 +2063,7 @@ const FL26 = LEVELS.find(v => v.L.id === 'first');
     if (Y1 - dy1 > 0.6) add26(g, place(box(0.4, GT - 2, Y1 - dy1 - 0.2, FM.glass), X + 0.2, dy1 + 0.2, 0.4, Y1 - dy1 - 0.2, 2, GT - 2), 'Fixed clear glass return at the wet-wall end');
     C26.notes.push('shower', HW, DOOR, +(Y1 - dy1).toFixed(1));
     // the swing: hinge at dy0, leaf sweeps west to x = X - DOOR and south to dy0 + DOOR; the bath door leaf sweeps north from the south wall
-    const bd = L.doors.find(d => d.x > 520 && d.x < 560 && d.y > 240 && d.y < 250);
+    const bd = L.doors.find(d => !d.pocket && d.x > 520 && d.x < 560 && d.y > 240 && d.y < 250);   // 12/14a: the pocket door does not swing
     C26.swing = { doorSweepTo: +(dy0 + DOOR).toFixed(1), bathDoorSweepTo: bd ? +(bd.y - bd.leaf).toFixed(1) : null, xFrom: +(X - DOOR).toFixed(1), toiletClear: +(X - 556.8).toFixed(1) };
     // wall-mounted paper holder on the half wall (replaces the freestanding one in the design layer)
     add26(g, place(box(1.5, 0.8, 6, CHROME), X - 1.5, 182, 1.5, 6, 26, 0.8), 'Toilet paper holder on the half wall, brushed nickel, about 26 in high and just ahead of the seat (owner 11/26; blocking in the wall)');
@@ -2380,8 +2436,6 @@ rug(LVF, 247, 50, 96, 60, RUGM, 'Rug 5 x 8 ft crosswise in Bed 113 (owner 11/22;
 art(LVF, 'N', 226, 48, 50, 30, 22, 4, 'Art in Bed 121 (staging)');
 plant(LVF, 178, 228, 'Tall plant at the north end of the TV wall (staging; balances the off-centre TV, owner 11/30)', 64);   // 30a
 // lower level: ADU and family room
-roundMirror(LVL, 'W', 243, 108, 62, 26, 'Round mirror over the ADU entry bench (staging)');
-plant(LVL, 253, 172, 'Plant by the ADU TV wall (staging)', 46);
 pillow(LVL, 291.4, 83, 19, 16, 5, 14, PILLOW[0]); pillow(LVL, 329, 83, 19, 16, 5, 14, PILLOW[1]);   // 22h: on the F5 sofa
 art(LVL, 'S', 364.5, 410, 48, 30, 24, 0, 'Art in the ADU office (staging)', FRAME_O);
 art(LVL, 'S', 366, 150, 48, 40, 30, 2, 'Art on the family room south wall (staging)');
@@ -2649,6 +2703,20 @@ const TVF = { mode: 'recess', parts: { recess: [] } };   // 30a
       const X0 = 245, W = 44, Z0 = 30, H = 60, FACE = 199.5, lbl = 'Tall plain mirror, about 44 x 60 in, centred on the north wall opposite the south window, nothing beside it, bottom about 30 in, thin matte black frame (owner 11/30; product not selected; needs blocking or a cleat)';
       put22(FF22, place(box(W, H, 1, FRAME_B), X0, FACE, W, 1, Z0, H), lbl, MI);
       put22(FF22, place(box(W - 1.5, H - 1.5, 0.3, MIRROR), X0 + 0.75, FACE + 1, W - 1.5, 0.3, Z0 + 0.75, H - 1.5), lbl, MI); } 
+    // 15c: full-wall mirror with a slim matte-black metal frame on the common hall north wall, east of the common bath (owner 12/15; replaces the frameless edges of 15b)
+    { const HM = { status: 'owner concept', why: 'Owner 12/15: the whole common hall north wall is a mirror with a slim matte-black metal frame (about 3/4 to 1 in) around the perimeter, facing south down the hall toward the family room door, read as one deliberate wall treatment: about 58 in wide, top of the baseboard to the ceiling, baseboard kept below. The frame replaces the frameless polished edges and bottom J-channel chosen earlier the same day; it makes the wall read as a mirror, not an opening. Owner design decision, not an architect-issued detail.', source: 'Owner 12/15', settle: 'Installer site check: wall plumb, corner alignment, and whether the frame can accommodate irregularities cleanly (a frame hides small perimeter gaps but does not correct an out-of-square wall). Glass installer confirms actual dimensions, weight, backing, attachment and wall blocking. Plain (non-tempered) mirror by owner choice, installed after the permit closes: full-coverage support on solid blocking plus mechanical clips, no spot adhesive (continuous backing support); safety backing film kept. Vestibule door on a closer so it rests closed (owner 12/15d); a physical door stop is still required so the door and handle can never touch the mirror; type after the door swing and hardware are checked. Ceiling height not verified (M8).' };
+      const Y = 5, X0 = 137.25, W = 58, Z0 = 5, C = lowerLv.L.ceil || 93, H = C - 0.5 - Z0, F = 1, D = 1.25, lbl = 'Full-wall mirror, slim matte-black metal frame (about 3/4 to 1 in), about 58 in wide, top of the baseboard to the ceiling (owner 12/15; installer checks plumb, corners and the frame fit; plain mirror on full-coverage support with backing film; door stop required at the vestibule door, type to confirm)';
+      const BLK = new THREE.MeshStandardMaterial({ color: 0x1e1e1e, roughness: 0.7, metalness: 0.35 });
+      put22(lowerLv, place(box(W, H, 0.3, MIRROR), X0, Y + 0.35, W, 0.3, Z0, H), lbl, HM);
+      for (const [x, z, w, h] of [[X0, Z0, F, H], [X0 + W - F, Z0, F, H], [X0 + F, Z0 + H - F, W - 2 * F, F], [X0 + F, Z0, W - 2 * F, F]])
+        put22(lowerLv, place(box(w, h, D, BLK), x, Y, w, D, z, h), lbl, HM); }
+    // 15d: ADU living / dining, tall framed mirror on the west wall south of the entry bench (owner 12/15, space pass)
+    { const AM = { status: 'owner concept', why: 'Owner 12/15 (space pass): one tall mirror, about 48 x 72 in with a slim matte-black frame (matching the hall mirror and the metal rule), on the ADU living room west wall just south of the entry bench, facing east down the whole open living, kitchen run (about 31 ft) toward the kitchen windows, to make the below-grade unit feel bigger. Furnishing, not construction. Replaces the round staging mirror over the bench. Owner design decision, not an architect-issued detail.', source: 'Owner 12/15', settle: 'The west wall is the 1-hour stair / separation wall: surface mounting only, with blocking or fixings the architect accepts; no cutting into the wall. Installer confirms size, weight and fixings. Lamp outlet at the bench end stays clear (north of the mirror).' };
+      const X = 243, Y0 = 138, W = 48, Z0 = 12, H = 72, F = 1, D = 1.25, lbl = 'Tall mirror, about 48 x 72 in, slim matte-black frame, ADU living west wall south of the bench (owner 12/15; furnishing; surface fixings on the 1-hour wall, installer and architect to confirm)';
+      const BLK = new THREE.MeshStandardMaterial({ color: 0x1e1e1e, roughness: 0.7, metalness: 0.35 });
+      put22(lowerLv, place(box(0.3, H, W, MIRROR), X + 0.35, Y0, 0.3, W, Z0, H), lbl, AM);
+      for (const [y, z, w, h] of [[Y0, Z0, F, H], [Y0 + W - F, Z0, F, H], [Y0 + F, Z0 + H - F, W - 2 * F, F], [Y0 + F, Z0, W - 2 * F, F]])
+        put22(lowerLv, place(box(D, h, w, BLK), X, y, D, w, z, h), lbl, AM); }
   } }
 
 // 5. apartment cleaning cabinet: two doors with a centre seam and pulls on the apartment hardware finish
@@ -3171,9 +3239,9 @@ function fromImg(id, px, py) {
   const z = d.zones[0]; return [(px - z.bx) / z.ax, (py - z.by) / z.ay];
 }
 
-Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-07g').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
+Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15h').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
   .then(([d, P]) => Promise.all(Object.entries(d.levels).map(([id, l]) => new Promise((res, rej) => {
-    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-07g';
+    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15h';
   }))).then(() => {
     mini.data = d; mini.places = Object.entries(P.places).map(([id, p]) => ({ id, ...p })).filter(p => p.at && lvById(p.level));
     const sel = ui('miniGo');
@@ -3522,7 +3590,8 @@ const fixParts = new Map();
 for (const v of LEVELS) {
   v.fix.updateMatrixWorld(true);
   const byMat = new Map(), orig = [];
-  v.fix.traverse(o => { if (!o.isMesh || o.material === EM.hit) return; orig.push(o); if (!byMat.has(o.material)) byMat.set(o.material, []); byMat.get(o.material).push(o.geometry.clone().applyMatrix4(o.matrixWorld)); });
+  v.fix.traverse(o => { if (!o.isMesh || o.material === EM.hit) return; if (o.userData.label === "Existing window sconce: kept, own dimmer") return;   // 12/13d: the window sconces stay separate meshes so the window-wall choice can hide them
+    orig.push(o); if (!byMat.has(o.material)) byMat.set(o.material, []); byMat.get(o.material).push(o.geometry.clone().applyMatrix4(o.matrixWorld)); });
   const merged = new THREE.Group();
   for (const [m, gs] of byMat) { const g = mergeGeometries(gs, false); if (g) merged.add(new THREE.Mesh(g, m)); gs.forEach(q => q.dispose()); }
   v.fix.add(merged); fixParts.set(v, { orig, merged });
@@ -4077,6 +4146,46 @@ window.__cc = { info: () => ({ on: CC.on, n: Object.fromEntries(Object.entries(C
 // ================= 30i: the firebox face sat exactly on the build-out face (z-fighting since 30a); 0.12 in proud (fix kept from 30h; the split option is removed) =================
 { const FL = LEVELS.find(v => v.L.id === 'first'), fpF = FL.L.furniture.find(q => /^electric fireplace/.test(q.label || '')), fg = fpF && grpOf(fpF); if (fg) fg.position.x += 0.12 * S; }
 const clock = new THREE.Clock();
+// 15g: name every material (exports and inspection only; no visual change)
+{ const regs = {}; for (const [n, get] of [['MAT', () => MAT], ['FM', () => FM], ['EM', () => EM], ['HM', () => HM], ['ZM', () => ZM]]) { try { regs[n] = get(); } catch (e) {} }
+  for (const [n, r] of Object.entries(regs)) for (const [k, m] of Object.entries(r || {})) if (m && m.isMaterial && !m.name) m.name = n + '.' + k;
+  for (const [n, get] of [['MIRROR', () => MIRROR], ['SHADE', () => SHADE], ['GLASS_LIVE', () => GLASS_LIVE], ['GLASS_PHOTO', () => GLASS_PHOTO], ['SPLASH', () => SPLASH], ['GHOST', () => GHOST], ['TRIM', () => TRIM], ['DOORM', () => DOORM], ['DOOR2', () => DOOR2], ['HANDLE', () => HANDLE]]) {
+    try { const m = get(); if (m && m.isMaterial && !m.name) m.name = n; } catch (e) {} }
+  let named = 0, total = 0; const seen = new Set();
+  scene.traverse(o => { if (!o.isMesh) return; for (const m of (Array.isArray(o.material) ? o.material : [o.material])) { if (!m || seen.has(m)) continue; seen.add(m); total++;
+    if (!m.name) { let p = o, l = ''; while (p && !l) { l = (p.userData && p.userData.label) || ''; p = p.parent; } m.name = 'used by: ' + (l ? l.slice(0, 60) : o.geometry.type); } else named++; } });
+  window.__matNames = { total, fromRegistry: named }; }
+// 15e: live reflections on every mirror glass (owner 12/15). Room side found by a ray test; rendered only when on screen and near.
+const REFL = { n: 0, on: new URLSearchParams(location.search).get('refl') !== '0' };
+if (REFL.on) { try {
+  const RES = matchMedia('(pointer: coarse)').matches ? 512 : 1024, NEAR = 360 * S, rc = new THREE.Raycaster(), all = [], mirrors = [];
+  scene.updateMatrixWorld(true);
+  scene.traverse(o => { if (o.isMesh) { all.push(o); if (o.material === MIRROR && o.geometry && (o.geometry.type === 'BoxGeometry' || o.geometry.type === 'CylinderGeometry')) mirrors.push(o); } });
+  const tmp = new THREE.Vector3(), q = new THREE.Quaternion();
+  for (const m of mirrors) {
+    const g = m.geometry, p = g.parameters, cyl = g.type === 'CylinderGeometry';
+    let ax, w, h, t;   // local thin axis, face size, thickness (world units)
+    if (cyl) { ax = new THREE.Vector3(0, 1, 0); w = h = p.radiusTop * 2; t = p.height; }
+    else { const d = [p.width, p.height, p.depth], k = d.indexOf(Math.min(...d)); ax = new THREE.Vector3(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0); t = d[k];
+      [w, h] = k === 0 ? [p.depth, p.height] : k === 1 ? [p.width, p.depth] : [p.width, p.height]; }
+    if (w < 6 * S || h < 6 * S) continue;
+    const c = m.getWorldPosition(new THREE.Vector3()), n = ax.clone().applyQuaternion(m.getWorldQuaternion(q)).normalize();
+    const dist = sgn => { rc.set(c.clone().addScaledVector(n, sgn * (t / 2 + 0.05 * S)), n.clone().multiplyScalar(sgn)); rc.far = 200 * S;
+      const hit = rc.intersectObjects(all, false).find(x => x.object !== m && x.object.material !== MIRROR); return hit ? hit.distance : Infinity; };
+    const sgn = dist(1) >= dist(-1) ? 1 : -1;
+    const rf = new Reflector(cyl ? new THREE.CircleGeometry(w / 2, 48) : new THREE.PlaneGeometry(w, h), { textureWidth: RES, textureHeight: Math.max(64, Math.round(RES * h / w)), color: 0xc9cccc, clipBias: 0.003 });
+    // orient the plane (faces local +z) to the mirror's room-facing axis, in the mirror's own frame
+    rf.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ax.clone().multiplyScalar(sgn));
+    if (!cyl && ax.y === 1) rf.rotateZ(0);
+    rf.position.copy(ax).multiplyScalar(sgn * (t / 2 + 0.04 * S));
+    rf.raycast = () => {}; rf.userData.reflection = true; m.add(rf); REFL.n++;
+    const ob = rf.onBeforeRender, wp = new THREE.Vector3();
+    rf.onBeforeRender = function (r, sc, cam, ...a) { rf.getWorldPosition(wp); if (cam.position.distanceTo(wp) > NEAR) return; ob.call(this, r, sc, cam, ...a); };
+  }
+} catch (e) { console.warn('reflections off:', e.message); } }
+window.__refl = REFL;
+// 15h: hook for the exterior (studio/exterior.js)
+window.__ext3 = { THREE, scene, camera, controls, renderer, S, sun, ground, hemi: hemiLight, refresh, setMode, getMode: () => mode };
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);   // walk release 1: slow devices keep real walking speed (moves are sub-stepped)
   if (mode === 'walk') stepWalk(dt); else controls.update();
@@ -4087,7 +4196,8 @@ renderer.setAnimationLoop(() => {
   if (!cmp.on) updateLabels(); else hideLabels();
 });
 </script>
-<script type="module" src="present.js?v=2026-12-07g"></script>
-<script type="module" src="nav.js?v=2026-12-07g"></script>
+<script type="module" src="present.js?v=2026-12-15h"></script>
+<script type="module" src="nav.js?v=2026-12-15h"></script>
+<script type="module" src="exterior.js?v=2026-12-15h"></script>
 </body>
 </html>

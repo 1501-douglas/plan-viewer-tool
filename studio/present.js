@@ -2,17 +2,23 @@
 // Opening screen, guided tour, shareable view links and plan-viewer handoff.
 // Presentation only: it moves the camera and applies existing finish picks through window.__studio.
 // It adds no geometry and changes no records.
-const V = '2026-12-07g';   // studio files version
-const VIEWER = '../1501-Douglas-Sheet-Viewer.html?v=2026-11-20';
+const V = '2026-12-15h';   // studio files version
+const VIEWER = '../1501-Douglas-Sheet-Viewer.html?v=2026-12-14t';   // 15f: the current viewer build
 const K_SEEN = 'douglas.studio.intro.seen', K_PICK = 'douglas.studio.pick.v3';
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-while (!window.__studio) await sleep(50);
+// 15f: wait for the model, and say so if it has not started after 20 s (the message clears if it then starts)
+{ let n = 0, shown = false; const w = document.getElementById('warn');
+  while (!window.__studio) { await sleep(50);
+    if (++n === 400 && w && getComputedStyle(w).display === 'none') { w.textContent = 'The 3D model is taking a long time to start. Check the connection and reload the page. If it still does not open, tell the owner: a file may be missing from the site.'; w.style.display = 'block'; shown = true; } }
+  if (shown) w.style.display = 'none'; }
+const getJ = u => fetch(u + '?v=' + V).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })
+  .catch(e => { const w = document.getElementById('warn'); if (w) { w.textContent = 'The 3D model opened, but part of the page could not load (' + e.message + '). Reload the page.'; w.style.display = 'block'; } throw e; });
 const ST = window.__studio;
-const [PL, TOUR, DS] = await Promise.all(['data/places.json', 'data/tour.json', 'data/design.json'].map(u => fetch(u + '?v=' + V).then(r => r.json())));
+const [PL, TOUR, DS] = await Promise.all(['data/places.json', 'data/tour.json', 'data/design.json'].map(getJ));
 const PLACES = PL.places, shotName = s => s.name.replace(/^\d+[a-z]?\.\s*/, '');
 const narrow = () => ST.narrow();
 
