@@ -109,7 +109,7 @@
 <div id="legend" style="position:fixed;left:10px;top:58px;background:rgba(255,255,255,.95);border:1px solid #bbb;border-radius:8px;padding:8px 10px;font-size:12px;display:none;max-width:280px;line-height:1.45"></div>
 <div id="warn">This page needs WebGL, which this browser did not provide.</div>
 <div id="note"><button class="x" id="noteX" aria-label="Hide note">×</button>
-  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15l (Outside: walk around the house and in through its doors; proposed landscape lighting; neighbor massing; the exterior is a concept on assumed heights and positions). Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
+  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15n (Outside: walk around the house and in through its doors; proposed landscape lighting; neighbor massing; the exterior is a concept on assumed heights and positions). Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
 </div>
 
 <script type="importmap">
@@ -130,7 +130,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const [M, EL, DS] = await Promise.all(['data/model.json', 'data/elements.json', 'data/design.json'].map(u =>
-  fetch(u + '?v=2026-12-15l').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
+  fetch(u + '?v=2026-12-15n').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
   const w = document.getElementById('warn'); w.textContent = 'Could not load the model data (' + e.message + ').'; w.style.display = 'block'; throw e; });
 const S = 0.0254, EYE = 63, RAD = 9;
 
@@ -463,7 +463,7 @@ optionA: { status: 'owner concept', why: 'Option A and the 11/18 storage ideas. 
   brick: { status: 'owner concept', why: 'Owner, 11/18: existing red brick, left exposed on both sides (the ADU TV wall and the family room north wall). Extent along the wall is taken from the owner sheets\' exposed-brick note. It is also the separation between the ADU and the family room, so its fire rating rests on the masonry itself; A001\'s WT1 shows furring at masonry, which would cover it.', source: 'Owner 11/18; owner sheets L-2 / L-3 notes', fix: 'Architect confirms the brick wall\'s rating with no furring, and the firestopping at any penetration; field-check its extent.' },
   riser: { status: 'owner concept', why: 'House duct riser chase beside the stair, kitchen side, with the fridge against it (owner decision 11/20, the 10/18 chase). It carries the house supply up and the return down between the common hall ceiling below and the attic, and matches the riser beside the stair on the architect\'s 11/13 M001. The living room feature wall has no chase. Size is the geometry file\'s chase (about 23 in square), a placeholder.', source: 'Owner decision 11/20; owner sheets L-1 Rev 13, SC-1 Rev 10, M001 11/20; architect set 11/13 (M001)', fix: 'Engineer sizes the chase; architect sets fire dampers or a rated enclosure where it leaves the common hall; field-check the floor framing at that corner.' },
   own1129: { status: 'owner concept', why: 'Owner 11/29, from a reference photo: a console table behind the sofa (light natural oak, waterfall style) with three round boucle ottomans tucked under, replacing the 36 in eating ledge and its two counter stools. Same 70 x 14 in footprint against the sofa back; 30 in high and 16 in ottomans are generic sizes.', source: 'Owner 11/29 (reference photo)', settle: 'Product selection; check the ottomans pull out clear of the walkway behind the sofa' },
-  mbath: { status: 'owner concept', why: 'Owner decision 11/19 (Master_Bath_Record Decision 5): a 60 in double vanity, about 21 in deep, on the bath\'s west wall from the north-west corner; the wall shared with the master bedroom moves about 16 in south so the vanity plus the door swing fit; the linen tower deepened to 24 in in the freed strip (changed 11/20, see below). Toilet stays. Owner decision 11/20: the shower is 72 x 36 with a valve on each end wall (owner decision, later 11/20: handheld on a slide bar at the north end, over a built-in bench about 36 x 16 in and 18 in high, under the east window; fixed head at the south end), a new framed wet wall (about 4.5 in) at its south end, and the linen cabinet back to about 12 in deep; 72 + 4.5 + 12 in needs about 88.5 in of bath depth, against about 88 in on the record and about 92 in in the model walls, so the measurement decides it. The bath depth is scaled, not measured.', source: 'Master_Bath_Record (11/19); owner sheets L-1 Rev 13, LP-1 Rev 19, SC-1 Rev 10, Owner P 11/19', fix: 'Measure the bath depth, its west wall length and the master bedroom depth; structural engineer confirms the moved wall is non-bearing; plumber confirms both sink drains.' },
+  mbath: { status: 'owner concept', why: 'Owner decision 11/19 (Master_Bath_Record Decision 5): a 60 in double vanity, about 21 in deep, on the bath\'s west wall from the north-west corner; the wall shared with the master bedroom moves about 16 in south so the vanity plus the door swing fit; the linen tower deepened to 24 in in the freed strip (changed 11/20, see below). Toilet stays. Owner decision 11/20: the shower is 72 x 36, first with a valve on each end wall (owner decision, later 11/20: a built-in bench about 36 x 16 in and 18 in high at the north end, under the east window; since 12/21, Decision 13: one handheld on a slide bar on the south wet wall facing the bench, one valve, no plumbing on the north wall), a new framed wet wall (about 4.5 in) at its south end, and the linen cabinet back to about 12 in deep; 72 + 4.5 + 12 in needs about 88.5 in of bath depth, against about 88 in on the record and about 92 in in the model walls, so the measurement decides it. The bath depth is scaled, not measured.', source: 'Master_Bath_Record (11/19); owner sheets L-1 Rev 13, LP-1 Rev 19, SC-1 Rev 10, Owner P 11/19', fix: 'Measure the bath depth, its west wall length and the master bedroom depth; structural engineer confirms the moved wall is non-bearing; plumber confirms both sink drains.' },
   duct: { status: 'owner concept', why: 'House ducts as the owner M sheet draws them (11/20): from the air handler in the lower-level common utility room, flat ducts in the common hall ceiling to the riser under the kitchen chase, and a short branch through the new hall wall into the family room. There is no family room north-wall soffit and no wet bar bulkhead. Sizes and depths are placeholders.', source: 'Owner M sheet 11/20; owner decision 11/20 (riser); owner decisions 11/13 (M5)', fix: 'Engineer sizes the ducts and confirms the hall ceiling clearance (not measured); architect sets fire dampers where ducts leave the common hall.' },
   ratedNew: { status: 'drawing-derived', why: 'DOB (S. Brown, program manager, email 11/05) gave no objection to the common hall on conditions: this new wall between the family room and the common hall is 1-hour rated and its door 45-minute rated, self-closing and latching; the door from the vestibule into the hall has passage hardware only and is never locked. The architect\'s 11/13 set draws the wall and rates it. Position from owner sheets L-3 and SC-2 (the owner\'s 11/01 sketch), within about 4 in.', source: 'DOB email 11/05 (DOB_Guidance_Log); architect set 11/13; owner sheets L-3 Rev 25, SC-2 Rev 20', fix: 'Architect tags the wall type and adds the door to a door schedule; the residential plan reviewer decides.' },
 };
@@ -823,7 +823,7 @@ function setMode(m, startIdx = 0) {
   mode = m; stairReset(); glide = null;
   for (const [id, k] of [['bDoll', 'doll'], ['bTop', 'top']]) ui(id).classList.toggle('on', k === m);
   ui('bWalk').classList.toggle('on', m === 'walk' && startIdx === 0); ui('bWalk2').classList.toggle('on', m === 'walk' && startIdx === 1);
-  lamp.intensity = m === 'walk' ? 6 : 0; controls.enabled = m !== 'walk'; ui('pick').style.display = 'none';
+  lamp.intensity = m === 'walk' && !movieOn ? 6 : 0; controls.enabled = m !== 'walk'; ui('pick').style.display = 'none';
   const cx = cur.cx, cz = cur.cz;
   if (m === 'top') sun.position.set(cx - 2.5, 24, cz + 3.5); else sun.position.set(cx - 9, 14, cz + 7); sun.target.position.set(cx, 0, cz);
   if (m === 'doll') { camera.fov = 55; camera.position.set(cx - 3, 11, cz + 12); controls.target.set(cx, 0.4, cz); controls.maxPolarAngle = Math.PI / 2.15; }
@@ -870,7 +870,7 @@ function applyAssume() {
   } else lg.style.display = 'none';
 }
 ui('bAs').onclick = () => { assume = !assume; applyAssume(); };
-const V_NOTE = '2026-12-15l';   // 12/01o: build id the note's close is remembered for
+const V_NOTE = '2026-12-15n';   // 12/01o: build id the note's close is remembered for
 ui('noteX').onclick = () => { ui('note').style.display = 'none'; try { localStorage.setItem('douglas.studio.noteHidden', V_NOTE); } catch (e) {} };
 try { if (localStorage.getItem('douglas.studio.noteHidden') === V_NOTE) ui('note').style.display = 'none'; } catch (e) {}   // 12/01o: closing the note is remembered for this build
 
@@ -1199,6 +1199,8 @@ for (const s of DS.schemes) s.pick = norm(s.pick);
 const validPick = p => p && CATS.every(k => DS.options[k].items[norm(p)[k]]);
 // the adopted whole-house direction (scheme W with TV wall B) is what a first visit shows; v3 key so earlier stored picks don't hide it
 let pick = validPick(store.get('douglas.studio.pick.v3')) ? norm(store.get('douglas.studio.pick.v3')) : norm({ ...schemeById(DS.meta.defaultScheme || 'base').pick, ...(DS.meta.defaultExtra || {}) });
+if (!store.get('douglas.studio.famopen15n') && pick.famuse && pick.famuse !== 'open') { pick = norm({ ...pick, famuse: 'open' }); store.set('douglas.studio.pick.v3', pick); }   // 15n (owner 12/21): family room open by default, once, for returning visitors
+store.set('douglas.studio.famopen15n', true);
 let saved = (store.get('douglas.studio.saved', []) || []).filter(a => validPick(a.pick)).map(a => ({ ...a, pick: norm(a.pick) }));
 const cmp = { on: false, other: null, label: '' };
 const FINISH = CATS.filter(k => !(DS.features && DS.features[k]) && !['brick', 'staging', 'foyer'].includes(k));
@@ -1233,8 +1235,8 @@ function renderDesign() {
   ${pick.famuse && pick.famuse !== 'open' ? '<div class="muted" style="margin-top:4px;padding:5px;background:#eef3f8;border-radius:6px"><b>Future guest-studio concept (not a sleeping room until an escape window is installed):</b> a hypothetical kept for future reference, not a current use. a queen wall bed opens from the east feature wall (the W8 blocking), the TV and fireplace move north to the capped second box (W7b), and the wall bar is the kitchenette (no cooking appliance). It stays part of the house: R-1-B allows one accessory apartment per lot and the ADU already is it, so this room cannot get its own kitchen. Governing rule (owner decision W8, 11/07): not a sleeping room until an escape window is installed. The hall door is conceptual only, not approved construction.</div>' : ''}
   ${pick.adukit && pick.adukit !== 'a' ? '<div class="muted" style="margin-top:4px;padding:5px;background:#f6efe6;border-radius:6px"><b>ADU kitchen option B (comparison only, not approved):</b> tall pantry in the north-east corner, laundry in the pantry wall\'s east bay. Before choosing: measure the east window (its south edge sets where the laundry can go), the plumber confirms the washer drain and vent off the bath wall, and the washer and dryer models set the cabinet depth and the aisle. Model figures about \u00b14 in. The current layout (A) stays the design on record.</div>' : ''}
   <h4>Mix and match</h4><div class="grid">${CATS.map(k => `<span>${esc(O[k].label)}</span><span><span class="sw" style="background:${swatch(k, O[k].items[pick[k]])}"></span><select data-cat="${k}">${Object.entries(O[k].items).map(([id, it]) => `<option value="${id}"${pick[k] === id ? ' selected' : ''}>${esc(it.name)}</option>`).join('')}</select></span>`).join('')}</div>
-  <h4>Lighting</h4><button class="opt${!studioLight && !warmLight ? ' on' : ''}" id="lightDef">Default</button><button class="opt${studioLight ? ' on' : ''}" id="lightBtn">Neutral studio</button><button class="opt${warmLight ? ' on' : ''}" id="lightWarm">Warm 2700K</button>
-  <div class="muted">Neutral studio makes colours and reflections easy to compare. Warm 2700K tints the light the way the house's 2700K lamps will (an approximation: the fixtures are not light sources in the model). Stills say which light was used.</div>
+  <h4>Lighting</h4><button class="opt${!studioLight && !warmLight && !movieOn ? ' on' : ''}" id="lightDef">Default</button><button class="opt${studioLight ? ' on' : ''}" id="lightBtn">Neutral studio</button><button class="opt${warmLight ? ' on' : ''}" id="lightWarm">Warm 2700K</button><button class="opt${movieOn ? ' on' : ''}" id="lightMovie">Movie (family room)</button>
+  <div class="muted">Neutral studio makes colours and reflections easy to compare. Warm 2700K tints the light the way the house's 2700K lamps will (an approximation: the fixtures are not light sources in the model). Stills say which light was used. Movie previews the lower-level family room as a theater (owner 12/21, a suggestion, not a decision): room lights off, the wet bar strip lights low, the TV and a bias light behind it. The glows are approximate, not a lighting calculation; the strip position is assumed.</div>
   <h4>People</h4><button class="opt${peopleOn ? ' on' : ''}" id="pplBtn">${peopleOn ? 'Scale figures: shown' : 'Scale figures: hidden'}</button>
   <div class="muted">Neutral figures show human scale and how each room is used. They sit on the owner-sheet furniture; a figure on a piece you move in Arrange is hidden.</div>
   <h4>Arrange furniture</h4><div id="arrBox"></div>
@@ -1247,9 +1249,10 @@ function renderDesign() {
   <div id="fileBox" style="display:none"><textarea id="fileTxt" spellcheck="false"></textarea><div id="fileMsg" class="muted"></div><button class="opt" id="fileGo" style="display:none">Load these alternatives</button></div>`;
   const el = ui('dpanel'); el.innerHTML = h;
   el.querySelector('[data-close]').onclick = () => openPanel('dpanel');
-  ui('lightBtn').onclick = () => { setWarmLight(false); setStudioLight(true); renderDesign(); };
-  ui('lightDef').onclick = () => { setWarmLight(false); setStudioLight(false); renderDesign(); };
-  ui('lightWarm').onclick = () => { setStudioLight(false); setWarmLight(true); renderDesign(); };
+  ui('lightBtn').onclick = () => { setMovie(false); setWarmLight(false); setStudioLight(true); renderDesign(); };
+  ui('lightDef').onclick = () => { setMovie(false); setWarmLight(false); setStudioLight(false); renderDesign(); };
+  ui('lightWarm').onclick = () => { setMovie(false); setStudioLight(false); setWarmLight(true); renderDesign(); };
+  ui('lightMovie').onclick = () => { const on = !movieOn; setStudioLight(false); setWarmLight(false); setMovie(on); if (on) goShot(MOVIE_SHOT); renderDesign(); };
   ui('pplBtn').onclick = () => { setPeople(!peopleOn); renderDesign(); };
   renderArrange();
   el.querySelectorAll('[data-scheme]').forEach(b => b.onclick = () => setPick({ ...schemeById(b.dataset.scheme).pick, ...Object.fromEntries(CATS.filter(k => !FINISH.includes(k)).map(k => [k, pick[k]])) }));
@@ -1358,7 +1361,7 @@ function captureStill() {
   if (dxWas) applyNavDX();
   const src = renderer.domElement, fs = Math.max(11, Math.round(src.height * 0.022)), lines = [];
   lines.push([`1501 Douglas · ${cur.L.name} · ${lastShot ? lastShot.name : (mode === 'walk' ? 'eye-level view' : mode === 'top' ? 'top view' : 'dollhouse view')}`, 600, '#fff']);
-  lines.push([`${pick.scope === 'house' ? 'Finishes (whole house)' : 'ADU finishes'}: ${cmp.on ? pickName(pick) + ' | ' + cmp.label : pickName(pick)}${arrChanged(ARR) ? ' · furniture arranged in the studio' : ''} · light: ${studioLight ? 'neutral studio light, not the house lighting' : warmLight ? 'warm 2700K (approximate)' : 'default'}${peopleOn ? ' · people are scale figures' : ''}${fixOn && !LAY.elec ? ' · fixtures from the owner lighting and power sheets (positions approximate)' : ''}${photoOn ? ' · photo mode (higher quality; glass, fill and window light approximate)' : ''}`, 400, '#e3e8ec']);
+  lines.push([`${pick.scope === 'house' ? 'Finishes (whole house)' : 'ADU finishes'}: ${cmp.on ? pickName(pick) + ' | ' + cmp.label : pickName(pick)}${arrChanged(ARR) ? ' · furniture arranged in the studio' : ''} · light: ${movieOn ? 'movie preview, family room (approximate)' : studioLight ? 'neutral studio light, not the house lighting' : warmLight ? 'warm 2700K (approximate)' : 'default'}${peopleOn ? ' · people are scale figures' : ''}${fixOn && !LAY.elec ? ' · fixtures from the owner lighting and power sheets (positions approximate)' : ''}${photoOn ? ' · photo mode (higher quality; glass, fill and window light approximate)' : ''}`, 400, '#e3e8ec']);
   if (typeof REAL !== 'undefined' && REAL.active) lines.push(['Apartment realism prototype (photo mode): generic textures, not selected products. Window light is not modeled (outside grade not measured).', 400, '#b9c3cc']);
   lines.push([`Concept view from drawing-derived geometry (about ±4 in); not to dimension. Design Studio v0.8, ${new Date().toLocaleDateString()}.`, 400, '#b9c3cc']);
   const lh = Math.round(fs * 1.45), band = lh * lines.length + Math.round(fs * 0.9), c = document.createElement('canvas');
@@ -2266,6 +2269,36 @@ function setWarmLight(on) {
   else { hemiLight.color.copy(HEMI0); hemiLight.groundColor.copy(HEMIG0); sun.color.copy(SUN0); lamp.color.copy(LAMP0); hemiLight.intensity = studioLight ? 0.85 : 1.25; }
   store.set('douglas.studio.warm', warmLight);
 }
+
+// 15n (owner 12/21): movie lighting preview for the lower-level family room as a theater. Approximate: three real lights and glow planes
+// built on first use, shown only while the preview is on. Room lights off, wet bar strips low (position assumed), TV screen and a 6500K bias light.
+let movieOn = false, MV = null;
+const MOVIE_SHOT = { level: 'lower', x: 240, y: 282, eye: 42, yaw: -Math.PI / 2, pitch: 0.02, fov: 72 };
+function movieGlowTex(r, g, b) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const gr = x.createRadialGradient(64, 64, 4, 64, 64, 64);
+  gr.addColorStop(0, `rgba(${r},${g},${b},0.9)`); gr.addColorStop(0.55, `rgba(${r},${g},${b},0.35)`); gr.addColorStop(1, `rgba(${r},${g},${b},0)`); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
+function movieBuild() {
+  if (MV) return MV; const lv = LEVELS[1]; MV = { g: new THREE.Group(), tv: null, bar: null }; MV.g.visible = false; lv.furn.add(MV.g); lv.furn.updateMatrixWorld(true);
+  const bbOf = re => { const bb = new THREE.Box3(); let n = 0; lv.furn.traverse(o => { if (o.isMesh && re.test(o.userData.label || '')) { bb.expandByObject(o); n++; } }); return n ? bb : null; };
+  const toL = v => MV.g.worldToLocal(v.clone()); const tv = bbOf(/^75" TV/), bar = bbOf(/^wet bar (counter|sink)/);
+  const add = (m, ro = 6) => { m.renderOrder = ro; m.userData.label = 'Movie preview (approximate; owner 12/21 suggestion)'; MV.g.add(m); return m; };
+  if (tv) { const W = tv.max.z - tv.min.z, H = tv.max.y - tv.min.y, cz = (tv.min.z + tv.max.z) / 2, cy = (tv.min.y + tv.max.y) / 2;
+    const scr = add(new THREE.Mesh(new THREE.PlaneGeometry(W * 0.96, H * 0.92), new THREE.MeshBasicMaterial({ color: 0xa8bfe6 }))); scr.position.copy(toL(new THREE.Vector3(tv.min.x - 0.004, cy, cz))); scr.rotation.y = -Math.PI / 2;
+    const glow = add(new THREE.Mesh(new THREE.PlaneGeometry(W * 1.9, H * 2.1), new THREE.MeshBasicMaterial({ map: movieGlowTex(225, 233, 255), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })), 5);
+    glow.position.copy(toL(new THREE.Vector3(tv.max.x - 0.012, cy, cz))); glow.rotation.y = -Math.PI / 2;
+    const L = new THREE.PointLight(0xaec6ff, 2.2, 5.5, 2); L.position.copy(toL(new THREE.Vector3(tv.min.x - 0.5, cy, cz))); MV.g.add(L); MV.tv = { W, H }; }
+  if (bar) { const W = bar.max.x - bar.min.x, cx = (bar.min.x + bar.max.x) / 2, y = bar.max.y + 0.46, z = bar.min.z + 0.04;
+    const strip = add(new THREE.Mesh(new THREE.BoxGeometry(W * 0.92, 0.012, 0.025), new THREE.MeshBasicMaterial({ color: 0xffd7a3 }))); strip.position.copy(toL(new THREE.Vector3(cx, y, z)));
+    const wash = add(new THREE.Mesh(new THREE.PlaneGeometry(W * 1.05, 0.9), new THREE.MeshBasicMaterial({ map: movieGlowTex(255, 196, 130), transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })), 5);
+    wash.position.copy(toL(new THREE.Vector3(cx, y - 0.32, bar.min.z + 0.012)));
+    const L = new THREE.PointLight(0xffc98a, 1.6, 3.6, 2); L.position.copy(toL(new THREE.Vector3(cx, y - 0.05, z + 0.25))); MV.g.add(L); MV.bar = { W }; }
+  return MV; }
+function setMovie(on) {
+  on = !!on; if (on === movieOn) return; movieOn = on; const m = movieBuild();
+  if (on) { m.s = { hemi: hemiLight.intensity, sun: sun.intensity, bg: scene.background.getHex(), sky: skyFill.intensity, env: scene.environment };
+    hemiLight.intensity = 0.05; sun.intensity = 0; skyFill.intensity = 0; scene.environment = null; scene.background.set(0x0b0d12); lamp.intensity = 0; }
+  else if (m.s) { hemiLight.intensity = m.s.hemi; sun.intensity = m.s.sun; skyFill.intensity = m.s.sky; scene.environment = m.s.env; scene.background.setHex(m.s.bg); lamp.intensity = mode === 'walk' ? 6 : 0; }
+  m.g.visible = movieOn; }
+window.__movie = { set: setMovie, on: () => movieOn, info: () => (movieBuild(), { tv: MV.tv, bar: MV.bar, parts: MV.g.children.length, hemi: hemiLight.intensity }) };
 
 // 7. people: neutral scale figures (entourage) so rooms read at human scale and in use; a toggle, tagged assumed
 const PPL_INFO = { status: 'assumed', why: 'Scale figure: a neutral mannequin showing human scale and how the room is used. Not an occupancy count or a design element. It sits on the owner-sheet furniture and does not follow furniture moved in arrange mode.', source: 'Design Studio entourage (design.json people)', fix: 'None needed; turn People off for clean views.' };
@@ -3245,9 +3278,9 @@ function fromImg(id, px, py) {
   const z = d.zones[0]; return [(px - z.bx) / z.ax, (py - z.by) / z.ay];
 }
 
-Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15l').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
+Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15n').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
   .then(([d, P]) => Promise.all(Object.entries(d.levels).map(([id, l]) => new Promise((res, rej) => {
-    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15l';
+    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15n';
   }))).then(() => {
     mini.data = d; mini.places = Object.entries(P.places).map(([id, p]) => ({ id, ...p })).filter(p => p.at && lvById(p.level));
     const sel = ui('miniGo');
@@ -3770,7 +3803,7 @@ const D26 = { niches: [], cut: 0, skipped: [] };
   const FL = LEVELS.find(v => v.L.id === 'first'), LO = lowerLv;
   const SPEC = [
     { key: 'hall', lv: FL, side: 'W', a: [9.8, 21.8], from: [399.8, 15.8], note: 'Hall bath niche: west (valve end) wall, in the stud bay toward the back wall; can be boxed into the Bed 113 closet for depth. Clear of the valve and the riser to the shower head (plumber)' },
-    { key: 'master', lv: FL, side: 'S', a: [593, 605], from: [599, 220], note: 'Master bath niche: south wet wall at the standing end, east of the valve (owner direction 11/22, I-4). The shelving side of that wall needs backer and waterproofing behind it' },
+    { key: 'master', lv: FL, side: 'S', a: [595.3, 607.3], from: [601.3, 220], note: 'Master bath niche: south wet wall at the standing end, east of the valve and slide bar, 21 to 33 in from the glass line on whole 3 in tiles (owner direction 11/22, I-4; set out 12/21). The shelving side of that wall needs backer and waterproofing behind it' },
     { key: 'common', lv: LO, side: 'S', a: [106.5, 118.5], from: [112.5, 83.1], note: 'Common bath niche: south wall of the shower. CONDITIONAL: confirmed only once the wall is opened at demolition and found clear; a shelf is the fallback' },
     { key: 'adu', lv: LO, side: 'S', a: [594, 606], from: [600, 176.5], note: 'Apartment bath niche: south wall (ADU record S8), boxed into the closet at niche height only, so the closet keeps its rod and shelf space' }];
   const Z0 = 48, Z1 = 72, T = 0.35, ray = new THREE.Raycaster(), v3 = (x, y, z) => new THREE.Vector3(x * S, z * S, y * S);
@@ -3788,6 +3821,15 @@ const D26 = { niches: [], cut: 0, skipped: [] };
     root.traverse(o => { if (!o.isMesh || !/^Shower \/ tub valve trim/.test(o.userData.label || '')) return; const p = new THREE.Vector3(); o.getWorldPosition(p);
       if (p.distanceTo(c) < 6 * S) { o.position.x -= 8 * S; moved++; } });
     D26.valveMoved = moved; }
+  // 15m (owner 12/21, Decision 13): one handheld on a slide bar on the south wet wall; the fixed head and arm there go, the valve sits on the bar's line
+  { const root = FL.root; root.updateMatrixWorld(true); const hd = root.localToWorld(v3(592.3, 224.1, 78)), vc = root.localToWorld(v3(584.3, 225.5, 49)); let gone = 0, vmv = 0;
+    root.traverse(o => { if (!o.isMesh) return; const l = o.userData.label || ''; const p = new THREE.Vector3(); o.getWorldPosition(p);
+      if (/^(Shower head|Shower arm), brushed nickel/.test(l) && p.distanceTo(hd) < 4 * S) { o.visible = false; o.userData.label = 'removed 15m'; gone++; }
+      if (/^Shower \/ tub valve trim/.test(l) && p.distanceTo(vc) < 3 * S) { o.position.x += 0.5 * S; o.position.y -= 9 * S; o.userData.label = 'Shower valve trim, brushed nickel: thermostatic recommended; on the slide bar\'s line about 10.5 in from the glass, centre about 40 in (owner 12/21, Decision 13; heights placeholders)'; vmv++; } });
+    const X = 584.8, Y = 225.6, lb = 'Handheld shower on a slide bar, brushed nickel: the only head (owner 12/21, Decision 13). Bar about 30 in, 48 to 78 in high, water inlet in the bottom bracket; hose 69 to 72 in recommended so it reaches the bench (model and lengths not selected)';
+    putD(FL, cylAt(0.4, 30, CHROME, X, Y, 48), lb); putD(FL, boxAt(1.6, 1.4, 1.2, CHROME, X, Y - 0.2, 47.3), lb); putD(FL, boxAt(1.6, 1.2, 1.2, CHROME, X, Y - 0.2, 77.4), lb);
+    putD(FL, boxAt(1.4, 1.6, 1.4, CHROME, X, Y - 1.1, 71.5), lb); const hh = putD(FL, cylAt(1.7, 0.7, CHROME, X, Y - 2.2, 74.8), lb); hh.rotation.x = Math.PI / 2.6;
+    D26.hand = { gone, vmv }; }
   // hall tub: the model put the valve, spout, arm and head on the tub's open front; move them to the west end wall (Hall_Bath_Record Decision 2, provisional)
   { const root = FL.root; root.updateMatrixWorld(true); const c = root.localToWorld(v3(421.5, 36.6, 46)); const yv = 21.7; let hm = 0;
     const put = (o, x, z, rot) => { const w = root.localToWorld(v3(x, yv, z)); o.position.copy(o.parent.worldToLocal(w)); if (rot) o.rotation.y += Math.PI / 2; o.userData.label += ' (26d: moved to the west end wall, Hall_Bath_Record Decision 2, provisional)'; hm++; };
@@ -4203,8 +4245,8 @@ renderer.setAnimationLoop(() => {
   if (!cmp.on) updateLabels(); else hideLabels();
 });
 </script>
-<script type="module" src="present.js?v=2026-12-15l"></script>
-<script type="module" src="nav.js?v=2026-12-15l"></script>
-<script type="module" src="exterior.js?v=2026-12-15l"></script>
+<script type="module" src="present.js?v=2026-12-15n"></script>
+<script type="module" src="nav.js?v=2026-12-15n"></script>
+<script type="module" src="exterior.js?v=2026-12-15n"></script>
 </body>
 </html>

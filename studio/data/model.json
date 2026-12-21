@@ -1544,7 +1544,7 @@
      "h": 78,
      "z": 0,
      "kind": "shower",
-     "label": "shower 72x36: handheld on a slide bar over the bench at the north end, fixed head at the south end (owner decisions 11/20)",
+     "label": "shower 72x36: bench at the north end; one handheld on a slide bar on the south wet wall, facing the bench (owner 12/21, Decision 13)",
      "op": 0.25,
      "info": "mbath"
     },
@@ -3914,28 +3914,9 @@
     {
      "k": "fix",
      "x": 582.0,
-     "y": 157.5,
-     "label": "Master bath shower valve, north end wall (owner 11/20): handheld on a slide bar over the bench; valve toward the door side",
-     "info": "fix"
-    },
-    {
-     "k": "fix",
-     "x": 582.0,
      "y": 222.5,
-     "label": "Master bath shower valve and fixed head, south end wall (owner 11/20); access from the linen cabinet",
+     "label": "Master bath shower valve and handheld on a slide bar, south wet wall (owner 12/21, Decision 13): the only head; valve toward the door side; access from the open shelving",
      "info": "fix"
-    },
-    {
-     "k": "wet",
-     "nx": 0,
-     "ny": 1,
-     "th": 3.0,
-     "h": null,
-     "x": 574.3,
-     "y": 153.4,
-     "len": 36.2,
-     "label": "Wet wall: supply for the master shower's north valve (interior wall to the Bed 132 closet). No supply in the east exterior wall",
-     "info": "wet"
     },
     {
      "k": "wet",
@@ -3946,7 +3927,7 @@
      "x": 574.3,
      "y": 226.1,
      "len": 36.2,
-     "label": "Wet wall: new framed wall at the shower's south end, supply for the second valve (owner 11/20)",
+     "label": "Wet wall: new framed wall at the shower's south end, supply for the only valve and the handheld (owner 11/20; one head since 12/21, Decision 13). Nothing on the north wall",
      "info": "wet"
     }
    ],
