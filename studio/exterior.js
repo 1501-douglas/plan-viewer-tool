@@ -1,4 +1,4 @@
-// 1501 Douglas Design Studio: exterior (build 12/15k). Built by build_exterior_js.py from the 12/17 exterior concept page (15h);
+// 1501 Douglas Design Studio: exterior (build 12/15l). Built by build_exterior_js.py from the 12/17 exterior concept page (15h);
 // from 15i this file is the source and is changed by asserted patches (patch_1215i.py).
 // Status: owner concept on assumed heights; not measured, not approved. The interior model is unchanged.
 while(!window.__ext3)await new Promise(r=>setTimeout(r,50));
@@ -31,7 +31,7 @@ const T=(id,lab,sm,chk)=>`<label class="xtg"><input type="checkbox" id="xo_${id}
 const d=document.createElement('div');d.innerHTML=`<div id="xSide" style="display:none" role="region" aria-label="Outside">
 <h4>Outside: exterior concept</h4><p class="xw">Heights, grade, roof pitch and the ADU stair are assumed, not measured. Nothing here is approved.</p>
 <div id="xConcepts" role="group" aria-label="Exterior concept"></div><p id="xCdesc"></p>
-<h4>Show</h4>${T('light','Proposed lighting, numbers, mail','',1)}${T('elec','Exterior electrical','outlets, cameras, floodlights, Tesla charger',1)}${T('wells','ADU escape window and well','required for the ADU bedroom',1)}${T('dusk','Dusk view','approximate; fixtures not chosen',0)}${T('frames','Black window frames','preview only, not selected',0)}${T('num2','Second numbers at driveway','optional',0)}${T('fence','Fence',' ',1)}${T('plant','Trees and shrubs (generic)','',1)}
+<h4>Show</h4>${T('light','Proposed lighting, numbers, mail','',1)}${T('elec','Exterior electrical','outlets, cameras, floodlights, Tesla charger',1)}${T('wells','ADU escape window and well','required for the ADU bedroom',1)}${T('dusk','Dusk view','approximate; fixtures not chosen',0)}${T('frames','Black window frames','preview only, not selected',0)}${T('num2','Second numbers at driveway','optional',0)}${T('fence','Fence',' ',1)}${T('plant','Trees and shrubs (generic)','',1)}${T('nbr','Neighbors (massing)','1510, from the aerial photo; approximate',1)}
 <h4>Landscape lighting (proposed)</h4><p class="xw" style="color:#555">Recommended view. Glows are approximate; fixtures, spacing and output are not chosen.</p>${T('lf','Facade wash','soffit downlights, Douglas and Channing',1)}${T('lc','Corner zone','Douglas and Channing corner, own control',1)}${T('lw','Front walk and stoop','private part of the walk only',1)}${T('lp','Walls and planting','planter wall and shrub lights',1)}${T('la','Address','backlit numbers, lit panel on the mailbox post',1)}${T('lg','Gate lights','front gate light is in public space (DDOT)',1)}${T('ls','Side gate and ADU route','side gate light and the east walk path lights, own control',1)}${T('pl','Property line','survey; tinted strip is public space',1)}<div id="xGo2" style="margin-top:6px"><button id="xLandDusk" style="border:1px solid #1f4e79;background:#1f4e79;color:#fff;border-radius:16px;padding:6px 12px;font-size:13px;min-height:34px">Landscape at dusk</button></div>
 <h4>Explore</h4><div id="xGo"><button id="xWalk">Walk outside</button><button id="xTourBtn">Outside tour</button></div><p style="font-size:12px;color:#777;margin:6px 0 0">Walk in through the front door, the side door or the ADU door; walk out the same way from inside.</p><h4>Views</h4><div id="xViews"></div>
 <h4>Record</h4><button id="xAsmbtn">What is assumed</button><p style="font-size:12px;color:#777;margin:6px 0 0">Tap any part of the house for its source. Exterior finish record, 12/17/2026. Back inside: First floor or Lower level.</p>
@@ -104,6 +104,8 @@ const INFO={
  aduplate:['ADU unit designation','open','The formal designation is an open question (architect / DOB).','Shown as a blank plate.','Architect / DOB.'],
  drive:['Driveway','survey','Concrete driveway at the north tip, off Douglas (survey).','Shape simplified.','None for this model.'],
  street:['Streets and sidewalks','survey','Douglas St (curved) and Channing St from the survey; sidewalks just outside the fence (15k).','Simplified and approximate; not for design.','None for this model.'],
+ nb1510:['Neighbor at 1510 (massing)','assumed','Owner 12/21: a plain block from the Google aerial photo, to show how close the neighbor is across the side yard, how it shades it, and where light could spill.','Footprint about 26 x 32 ft, about 4 ft past the lot 38 line (aerial, a perspective view: about +/-3 ft). Two stories per the 12/17 photo note; eave about 20 ft and the hip roof assumed. Its windows are not drawn.','Measure the side setback; note the windows facing the side yard.'],
+ fwalk:['Front walk','photo','Owner aerial photo (12/21): a line of stepping stones runs from the Douglas sidewalk to the house, not a poured walk.','Drawn on the same route as before, about 12 stones; count, size and spacing approximate. Path lights stay beside it, inside the property line.','Measure on site.'],
  fgate:['Front walk gate','assumed','Owner 12/20: there is a gate where the front walk meets the Douglas fence; it stands open.','Drawn open, swung in toward the house; width about 4 ft, hinge side and swing assumed. The fence and gate stand in public space (survey), so replacing them, or adding a light, needs DDOT review.','Measure; confirm the swing and whether it stays open.'],
  sgate:['Side yard gate (Channing fence)','assumed','Owner 12/20: the side yard gate is in the Channing fence where the side walk meets the sidewalk; the side yard starts at the street. The ADU entry and the side door are reached through it. The property has three gates only: this one, the garage-corner gate and the front walk gate.','In the fence line on the survey (public space, like the rest of the fence); leaf drawn over the side walk, about 3 ft; swing and latch side assumed. Potential Code: if the ADU exit route passes through it, the gate should open from the inside without a key; verify against the permit code basis.','Measure the line and the leaf; confirm the latch.'],
  pgate:['Backyard gate','photo','Existing gate between the garage corner and the patio fence, into the backyard (owner 12/20; the listing photo shows a gate).','Width about 3 ft, swing and latch side assumed. Drawn closed; the outside walk passes through it. Recommended view: black like the fence (suggestion).','Measure; confirm the swing.'],
@@ -113,7 +115,7 @@ const INFO={
  ground:['Ground','assumed','Drawn flat at grade 0.','Photos suggest grade falls toward the garage at the north end; not modelled.','Grade survey or spot elevations.'],
  gutter:['Fascia, gutters and downspouts','concept','Black in concepts 1 to 3; white existing.','Downspout positions assumed.','None.']
 };
-const ASM=[['First floor','3.5 ft above grade (about 6 stoop risers)'],['Eave','about 12 ft above grade (first floor + 8 ft ceiling and framing, A001)'],['Roof','hip, 4/12 pitch, 1.5 ft overhang; ridge about '+RIDGE.toFixed(1)+' ft'],['Lower level floor','about 5.1 ft below grade (the studio\'s assumed 103 in floor to floor)'],['Grade','flat at 0 everywhere; real grade is unmeasured and appears to fall toward the north end'],['Window heights','first floor sill about 2.8 ft above the floor; lower-level windows sill 0.4 ft and head 1.9 ft above grade; no wells drawn'],['Garage','about 16.5 x 19.3 ft from the survey, eave 9 ft, door 9 x 7 ft'],['ADU entry and side stoop','4 ft areaway with 9 risers down to a landing under a raised side stoop (about 2.3 ft high, 4 risers down to the patio); from survey labels, plans and photos'],['Escape windows','about 3.5 x 2.85 ft, sill about 44 in above the floor; wells about 4.7 x 3.2 ft and 32 in deep; ADU bedroom only (its plan-east window, on the Channing face)'],['Exterior electrical','outlets, Tesla connector and door lights are decided items at assumed positions; cameras and floodlights are suggested positions'],['Patio','bluestone from the side stoop to the garage end, wall to fence, with a gate at the north end'],['Old condensers','shown in the Existing view only; new outdoor unit locations not decided, not drawn'],['Stoop','landing about 4.5 x 5 ft, 6 risers'],['Chimney','plan chase position; top about 2 ft above the ridge'],['Site','streets, sidewalks, driveway and fence simplified from the survey; trees and shrubs generic'],['Lighting at dusk','approximate glow only; no fixture is chosen'],['Materials','generic brick, limewash and paint textures; no product is depicted'],['Landscape lighting (proposed)','glows are painted approximations, not lights or photometrics; fixture positions are assumed; nothing is placed in public space except the flagged front gate light'],['Property line','survey 258278, about 1 ft; the fence and sidewalks follow the survey from 15k'],['Walking outside','ground drawn flat at grade; stoops, steps and the areaway at the heights above; walls, fence, bins and equipment stop you; the front, side and ADU doors lead into the interior model (walls about ±4 in)']];
+const ASM=[['Neighbor 1510','plain massing from the aerial photo; position about +/-3 ft, height assumed, no windows'],['First floor','3.5 ft above grade (about 6 stoop risers)'],['Eave','about 12 ft above grade (first floor + 8 ft ceiling and framing, A001)'],['Roof','hip, 4/12 pitch, 1.5 ft overhang; ridge about '+RIDGE.toFixed(1)+' ft'],['Lower level floor','about 5.1 ft below grade (the studio\'s assumed 103 in floor to floor)'],['Grade','flat at 0 everywhere; real grade is unmeasured and appears to fall toward the north end'],['Window heights','first floor sill about 2.8 ft above the floor; lower-level windows sill 0.4 ft and head 1.9 ft above grade; no wells drawn'],['Garage','about 16.5 x 19.3 ft from the survey, eave 9 ft, door 9 x 7 ft'],['ADU entry and side stoop','4 ft areaway with 9 risers down to a landing under a raised side stoop (about 2.3 ft high, 4 risers down to the patio); from survey labels, plans and photos'],['Escape windows','about 3.5 x 2.85 ft, sill about 44 in above the floor; wells about 4.7 x 3.2 ft and 32 in deep; ADU bedroom only (its plan-east window, on the Channing face)'],['Exterior electrical','outlets, Tesla connector and door lights are decided items at assumed positions; cameras and floodlights are suggested positions'],['Patio','bluestone from the side stoop to the garage end, wall to fence, with a gate at the north end'],['Old condensers','shown in the Existing view only; new outdoor unit locations not decided, not drawn'],['Stoop','landing about 4.5 x 5 ft, 6 risers'],['Chimney','plan chase position; top about 2 ft above the ridge'],['Site','streets, sidewalks, driveway and fence simplified from the survey; trees and shrubs generic'],['Lighting at dusk','approximate glow only; no fixture is chosen'],['Materials','generic brick, limewash and paint textures; no product is depicted'],['Landscape lighting (proposed)','glows are painted approximations, not lights or photometrics; fixture positions are assumed; nothing is placed in public space except the flagged front gate light'],['Property line','survey 258278, about 1 ft; the fence and sidewalks follow the survey from 15k'],['Walking outside','ground drawn flat at grade; stoops, steps and the areaway at the heights above; walls, fence, bins and equipment stop you; the front, side and ADU doors lead into the interior model (walls about ±4 in)']];
 
 const CONC={
  pro:{n:'Recommended',d:'The rental package (owner direction 12/17, not final): red brick kept; the three new exterior doors in factory black; black fascia, gutters and downspouts; garage door in charcoal; black full-cutoff door and garage lights; numbers and a locking mailbox; side-yard equipment screen with the bins; front bed cleanup and path lights; optional flat black canopy last. Windows stay white. Fence shown in black vinyl-coated chain-link as a further suggestion. Fair assumptions throughout; nothing approved.',brick:'red',trim:'#17181a',awning:false,base:false,props:true,pro:true},
@@ -196,7 +198,7 @@ const M={
  stone:new THREE.MeshStandardMaterial({map:cv(256,256,(g,w,h)=>{const r=rnd(11);g.fillStyle='#55585a';g.fillRect(0,0,w,h);const C=['#8d9aa3','#9a9486','#a39686','#7f8c96','#978a91','#a8a395'];let y=0;while(y<h){const rh=26+r()*40|0;let x=0;while(x<w){const rw=30+r()*60|0;g.fillStyle=C[r()*C.length|0];g.fillRect(x+2,y+2,rw-3,rh-3);x+=rw}y+=rh}}),roughness:.85}),
  soil:new THREE.MeshStandardMaterial({color:'#4b3a2b',roughness:1})
 };
-const groups={awning:[],props:[],base:[],num2:[],fence:[],plant:[],spots:[],lenses:[],exist:[],pro:[],elec:[],disc:[],fspots:[],adu:[],aduOld:[],binsOld:[]};
+const groups={nbr:[],awning:[],props:[],base:[],num2:[],fence:[],plant:[],spots:[],lenses:[],exist:[],pro:[],elec:[],disc:[],fspots:[],adu:[],aduOld:[],binsOld:[]};
 const grab=(f,arr)=>{const n0=S.children.length;f();S.children.slice(n0).forEach(m=>arr.push(m))};
 
 function tag(o,k){o.traverse(m=>{if(m.isMesh){m.userData.k=k;m.castShadow=true;m.receiveShadow=true}});return o}
@@ -324,7 +326,9 @@ flat([...arc(RD+26,95,195,40),...arc(RD+68,195,95,40)],0.02,M.asphalt,'street');
 flat([[-80,-18.5],[90,-18.5],[90,-23.5],[-80,-23.5]],0.035,M.conc,'street');
 flat([[-90,-28],[110,-28],[110,-75],[-90,-75]],0.025,M.asphalt,'street');
 flat([[19.5,65.4],[31.5,65.4],[33,76],[40,86],[14,86],[19.5,76]],0.04,M.conc,'drive');
-flat([[-5.8,17.6],[-5.8,21],[-36,28.9],[-37.4,25.4]],0.04,M.conc,'drive');
+// 15k (owner aerial, 12/21): the front walk is a line of stepping stones from the Douglas sidewalk to the stoop, on the same route. Count and size approximate.
+{const a=[-5.8,19.3],b=[-36.7,27.15],L=Math.hypot(b[0]-a[0],b[1]-a[1]),th=Math.atan2(b[1]-a[1],b[0]-a[0]),n=12;
+ for(let i=0;i<n;i++){const t=(i+.5)/n,m=new THREE.Mesh(new THREE.BoxGeometry(1.5,.12,2.2),M.conc);m.position.set(a[0]+(b[0]-a[0])*t,.06,-(a[1]+(b[1]-a[1])*t));m.rotation.y=th;m.receiveShadow=true;m.userData.k='fwalk';S.add(m)}}
 flat([[38.6,-18.5],[41.4,-18.5],[41.4,40.2],[38.6,40.2]],0.04,M.conc,'drive');flat([[34,23],[38.6,23],[38.6,26],[34,26]],0.04,M.conc,'drive');
 flat([[34,40.2],[42,40.2],[42,65.4],[34,65.4]],0.05,M.stone,'patio');
 // fence
@@ -360,11 +364,18 @@ fenceLine([[-49,-18.2],[38.3,-18.2]]);fenceLine([[41.7,-18.2],[42,-18.2],[42,30]
  bar(a,lo,b,lo);bar(a,hi,b,hi);bar(a,lo,a,hi);bar(b,lo,b,hi);bar(a,lo,b,hi);
  for(const y of [.8,3.3]){const h=new THREE.Mesh(new THREE.BoxGeometry(.3,.12,.16),M.black);h.position.set(X0+.12,y,-Y);G(h)}
  const l=new THREE.Mesh(new THREE.BoxGeometry(.28,.22,.2),M.black);l.position.set(X1-.1,3.3,-Y);G(l)}
+// 15l (owner 12/21): neighbor at 1510 (lot 38) as plain massing from the Google aerial photo. Footprint about 26 x 32 ft, about 4 ft past the lot line;
+// two stories (12/17 photo note), eave about 20 ft and a hip roof, assumed. No windows. Position about +/-3 ft (the aerial is a perspective view).
+{const NB={x0:46.5,x1:72.5,y0:-1,y1:31,eave:20,rise:7},mw=new THREE.MeshLambertMaterial({color:'#b4b7bb'}),mr=new THREE.MeshLambertMaterial({color:'#85888d'});
+ const w=NB.x1-NB.x0,d=NB.y1-NB.y0,cx=(NB.x0+NB.x1)/2,cy=(NB.y0+NB.y1)/2;
+ const b=new THREE.Mesh(new THREE.BoxGeometry(w,NB.eave,d),mw);b.position.set(cx,NB.eave/2,-cy);
+ const r=new THREE.Mesh(new THREE.ConeGeometry(Math.SQRT1_2,1,4),mr);r.rotation.y=Math.PI/4;r.scale.set(w+2,NB.rise,d+2);r.position.set(cx,NB.eave+NB.rise/2,-cy);
+ for(const m of [b,r]){tag(m,'nb1510');S.add(m);groups.nbr.push(m)}}
 // trees and shrubs (generic)
 function tree(x,y,r,h){const g=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.5,.7,h*.55,8),M.trunk);t.position.y=h*.27;g.add(t);
  [[0,h*.62,0,r],[r*.5,h*.75,r*.2,r*.75],[-r*.45,h*.7,-r*.3,r*.7]].forEach(([a,b,c,rr],i)=>{const s=new THREE.Mesh(new THREE.IcosahedronGeometry(rr,1),i%2?M.leaf2:M.leaf);s.position.set(a,b,c);g.add(s)});
  g.position.set(x,0,-y);S.add(g);tag(g,'plant');groups.plant.push(g)}
-tree(-58,-24,9,34);tree(-38.3,35.3,8,30);tree(60,-25.5,7,26);
+tree(-58,-24,9,34);tree(-38.3,35.3,8,30);tree(23,-25.5,9,30);   // 15k: Channing street tree in front of the house (owner aerial 12/21; position approximate)
 function shrub(x,y,r){const s=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M.leaf2);s.position.set(x,r*.8,-y);s.scale.y=.85;S.add(s);tag(s,'plant');groups.plant.push(s)}
 [[-0.5,24,1.6],[-0.4,36,1.5],[0.6,44,1.3],[-0.6,8,1.5],[-1,3,1.2],[-3,13,1.4],[33,-1.8,1.3],[1,-1.5,1.4]].forEach(a=>shrub(...a));
 
@@ -415,7 +426,7 @@ for(const y of [18.7,19.5])groups.disc.push(onFace('E',y-0.35,y+0.35,3.6,4.5,0.3
 
 // ---------- lights: the studio hemisphere and sun, set by lightsFor() while outside ----------
 // ---------- state ----------
-const st={c:'pro',light:true,elec:true,wells:true,dusk:false,frames:false,num2:false,fence:true,plant:true};
+const st={c:'pro',light:true,elec:true,wells:true,dusk:false,frames:false,num2:false,fence:true,plant:true,nbr:true};
 function apply(){
  const c=CONC[st.c];
  M.brick.map=TEX[c.brick];M.brick.needsUpdate=true;
@@ -434,7 +445,7 @@ function apply(){
  groups.props.forEach(m=>m.visible=showProps);
  groups.num2.forEach(m=>m.visible=showProps&&st.num2);
  groups.fence.forEach(m=>m.visible=st.fence);
- groups.plant.forEach(m=>m.visible=st.plant);
+ groups.plant.forEach(m=>m.visible=st.plant);groups.nbr.forEach(m=>m.visible=st.nbr);
  const lit=st.dusk&&showProps;
  groups.spots.forEach(s=>s.intensity=lit?(s.isSpotLight?LK.spot:LK.point):0);
  groups.fspots.forEach(s=>s.intensity=st.dusk&&prop&&st.elec?LK.flood:0);
@@ -454,7 +465,7 @@ document.getElementById('xViews').addEventListener('click',e=>{const b=e.target.
 document.getElementById('xConcepts').innerHTML=Object.entries(CONC).map(([k,v])=>`<button data-c="${k}">${v.n}</button>`).join('');
 document.getElementById('xConcepts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.c=b.dataset.c;apply()}});
 const bind=(id,key)=>document.getElementById(id).addEventListener('change',e=>{st[key]=e.target.checked;apply()});
-for(const k of ['light','elec','wells','dusk','frames','num2','fence','plant'])bind('xo_'+k,k);
+for(const k of ['light','elec','wells','dusk','frames','num2','fence','plant','nbr'])bind('xo_'+k,k);
 document.getElementById('xSheet').addEventListener('click',()=>{const s=document.getElementById('xSide');s.classList.toggle('open');document.getElementById('xSheet').textContent=s.classList.contains('open')?'Close':'Outside options'});
 // assumptions dialog
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
