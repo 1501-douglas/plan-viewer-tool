@@ -2,7 +2,7 @@
 // Presentation only. It reads data/nav.json (group headings and id references), data/places.json (rooms) and the
 // shots in design.json through window.__studio, and moves the camera with the studio's own goShot / focusRoom / setView.
 // It stores no room, shot or tour data of its own and changes no design pick. The existing toolbar is left as it is.
-const V = '2026-12-15p';
+const V = '2026-12-15q';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 while (!window.__studio) await sleep(50);   // present.js shows the slow-start message
 const getJ = u => fetch(u + '?v=' + V).then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })

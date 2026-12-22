@@ -64,7 +64,8 @@ const INFO={
  tesla:['Tesla Wall Connector','concept','Decided 10/13: Tesla Wall Connector on the exterior garage wall by the driveway, dedicated circuit sized by the load calculation; conduit through the garage where possible.','Exact position assumed (right of the garage door).','Electrician.'],
  disc:['Heat pump disconnects','assumed','Each outdoor unit needs a disconnect within sight and readily accessible (NEC 440.14), with clear working space in front (NEC 110.26). 15j: beside the units, outside the screen.','Shown with the suggested unit location only.','Electrician / engineer.'],
  patio:['Bluestone patio','photo','Listing photo: bluestone paving from the wall to the fence between the side stoop and the garage end, with a gate.','Extent assumed. Suggestion: reset and re-joint rather than replace.','Measure.'],
- bins:['Trash and recycling bins','photo','Listing photo: bins parked by the condenser in the side yard.','Recommended view (15j): at the Channing corner, clear of the meter and the units. Other views keep the photo spot.','Owner.'],
+ bins:['Trash and recycling, set A (ADU)','concept','Owner 12/21: the home has two sets of a trash can and a recycling can. Suggested spot for the ADU set: the Channing corner of the side yard, clear of the meter and the units, out through the side yard gate to Channing. The other views show the single set from the listing photo.','Position is a suggestion; cart sizes are assumed (measure the real ones). DPW: store carts on the property between collections, not on the sidewalk.','Owner.'],
+ binsB:['Trash and recycling, set B (main house)','concept','Owner 12/21: second set. Suggested spot: on the patio against the garage wall, a few steps from the kitchen side door and beside the garage-corner gate, out to the driveway and Douglas.','Position is a suggestion; cart sizes are assumed. Leaves about 5 ft of patio beside the carts in the model. Check the real gate width against the trash cart.','Owner.'],
  walls:['Brick walls','survey','Footprint from survey 258278 (Duley, 9/19/2025) matched to plan geometry v1: 34.0 ft deep, about 51 ft long, 3.0 ft jog at the front stoop.','Wall height is assumed: first floor 3.5 ft above grade plus the 8 ft ceiling (A001), eave at about 12 ft (8 ft ceiling plus framing).','Measure grade to eave at each corner.'],
  base:['Dark base course','concept','Concepts 2 and 3 (exterior finish record, 12/17).','A proposed detail, not a measured or approved assembly. Shown 1.2 ft tall.','Decide only if a masonry coating is chosen.'],
  roof:['Main hip roof','assumed','Hip form from photos.','Pitch 4/12, overhang 1.5 ft and ridge about '+RIDGE.toFixed(1)+' ft above grade are assumed.','Measure pitch, eave and ridge heights.'],
@@ -398,7 +399,10 @@ groups.props.push(onFace('E',45.2,46.3,3,4,0.4,M.black,'adumail',0.24));
 
 // ---------- bins (both views) ----------
 grab(()=>{box(34.25,36.15,10.2,12.6,0,3.6,M.bin1,'bins');box(34.25,36.15,12.9,15.3,0,3.6,M.bin2,'bins')},groups.binsOld);
-groups.pro.push(box(34.25,36.15,0.3,2.5,0,3.6,M.bin1,'bins'),box(36.35,38.25,0.3,2.5,0,3.6,M.bin2,'bins'));   // 15j: Recommended, at the Channing corner
+// 15q (owner 12/21: two sets): Recommended view. Carts at assumed full size: trash (96 gal) about 2.3 x 2.8 x 3.7 ft, recycling (64 gal) about 2 x 2.4 x 3.5 ft
+{const cart=(x0,x1,y0,y1,h,mat,k)=>{const lid=0.22;groups.pro.push(box(x0,x1,y0,y1,0.12,h-lid,mat,k),box(x0-.04,x1+.04,y0-.04,y1+.04,h-lid,h,M.black,k))};
+ cart(34.25,36.5,-0.4,2.4,3.7,M.bin1,'bins');cart(36.6,38.55,0,2.4,3.5,M.bin2,'bins');      // set A, ADU: Channing corner, out through the side yard gate
+ cart(34.3,37.1,57.2,59.5,3.7,M.bin1,'binsB');cart(34.3,36.7,59.75,61.75,3.5,M.bin2,'binsB')}   // set B, main house: patio, against the garage wall, out through the garage-corner gate
 // ---------- escape windows and wells ----------
 function well(f,a0,a1,proj,rim,bot,k){const F=FACE[f],t=0.12,o=[],q=F.at+F.o*proj,lo=Math.min(F.at,q),hi=Math.max(F.at,q),fr=F.o<0?[lo-t,lo]:[hi,hi+t];
  if(F.ax==='y'){o.push(box(a0-t,a0,lo,hi,bot,rim,M.wellm,k),box(a1,a1+t,lo,hi,bot,rim,M.wellm,k),box(a0-t,a1+t,fr[0],fr[1],bot,rim,M.wellm,k),box(a0,a1,lo,hi,bot-0.3,bot,M.gravel,k))}
