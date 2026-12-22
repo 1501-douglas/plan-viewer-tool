@@ -21,6 +21,9 @@
   #pick { position: fixed; right: 10px; top: 58px; max-height: 60vh; overflow: auto; line-height: 1.4; background: rgba(255,255,255,.95); border: 1px solid #bbb; border-radius: 8px; padding: 7px 10px; font-size: 13px; display: none; max-width: 60vw; }
   #xh { position: fixed; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border: 2px solid rgba(255,255,255,.95); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.5); display: none; pointer-events: none; }
   #elegend { position: fixed; left: 10px; bottom: 10px; background: rgba(255,255,255,.95); border: 1px solid #bbb; border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.45; display: none; max-width: 330px; }
+  #mkey { position: fixed; right: 10px; top: 96px; z-index: 4; background: rgba(255,255,255,.95); border: 1px solid #bbb; border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.75; max-width: 210px; display: none; }
+  #mkey summary { cursor: pointer; font-weight: 600; } #mkey p { margin: 4px 0 0; color: #666; line-height: 1.35; }
+  #mkey i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 6px; text-align: center; font: bold 10px/18px Arial, sans-serif; vertical-align: middle; }
   #elegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; border: 1px solid #888; }
   #warn { position: fixed; left: 50%; top: 45%; transform: translate(-50%,-50%); background: #fff; border: 1px solid #c00; padding: 12px 16px; border-radius: 8px; display: none; max-width: 80vw; }
   .spanel { position: fixed; right: 10px; top: 58px; width: min(370px, calc(100vw - 20px)); max-height: calc(100vh - 80px); overflow: auto; background: rgba(255,255,255,.97); border: 1px solid #bbb; border-radius: 10px; padding: 9px 11px; font-size: 13px; line-height: 1.4; display: none; z-index: 6; box-sizing: border-box; }
@@ -109,7 +112,7 @@
 <div id="legend" style="position:fixed;left:10px;top:58px;background:rgba(255,255,255,.95);border:1px solid #bbb;border-radius:8px;padding:8px 10px;font-size:12px;display:none;max-width:280px;line-height:1.45"></div>
 <div id="warn">This page needs WebGL, which this browser did not provide.</div>
 <div id="note"><button class="x" id="noteX" aria-label="Hide note">×</button>
-  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15n (Outside: walk around the house and in through its doors; proposed landscape lighting; neighbor massing; the exterior is a concept on assumed heights and positions). Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
+  <b>Owner concept model, not to dimension; not the permit set.</b> Design Studio v0.8, build 2026-12-15p (Outside: walk around the house and in through its doors; proposed landscape lighting; neighbor massing; the exterior is a concept on assumed heights and positions). Walls come from the 10/01 geometry file (about ±4 in); furniture, fixtures and devices are owner concepts, and comparisons under <b>Design</b> are not decisions. Tap <b>Show assumptions</b> to see what each object rests on. The architect's drawings govern.
 </div>
 
 <script type="importmap">
@@ -130,7 +133,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const [M, EL, DS] = await Promise.all(['data/model.json', 'data/elements.json', 'data/design.json'].map(u =>
-  fetch(u + '?v=2026-12-15n').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
+  fetch(u + '?v=2026-12-15p').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); }))).catch(e => {
   const w = document.getElementById('warn'); w.textContent = 'Could not load the model data (' + e.message + ').'; w.style.display = 'block'; throw e; });
 const S = 0.0254, EYE = 63, RAD = 9;
 
@@ -693,6 +696,11 @@ function buildElectrical(L, pres = false) {   // pres (21f): the default present
         g.add(at(new THREE.Mesh(new THREE.SphereGeometry(D / 2 * S, 32, 20), GL), e.x, e.y, z - 0.7 - ST - D / 2));
         g.add(at(new THREE.Mesh(new THREE.SphereGeometry(1.4 * S, 14, 10), EM.glow), e.x, e.y, z - 0.7 - ST - D / 2 + 1));
         g.add(at(box(D + 2, D + ST + 2, D + 2, EM.hit), e.x, e.y, z - (D + ST + 2) / 2));
+      } else if (k === 'pendant' && /^Island pendant/.test(e.label || '')) {   // 15o: LP-3 Rev 40 (owner 12/14): matte black, about 9 in across, 10 in high, bottom about 66 in
+        const BK = EM.blackM || (EM.blackM = mat(0x232323, { roughness: 0.6 })), BOT = 66, H = 10;
+        g.add(at(ecyl(2.4, 0.7, BK, 24), e.x, e.y, z - 0.35)); g.add(at(ecyl(0.12, z - BOT - H, BK, 6), e.x, e.y, (z + BOT + H) / 2));
+        const sh = new THREE.Mesh(new THREE.CylinderGeometry(1.6 * S, 4.5 * S, H * S, 28, 1, true), EM.blackS || (EM.blackS = mat(0x232323, { roughness: 0.6, side: THREE.DoubleSide }))); g.add(at(sh, e.x, e.y, BOT + H / 2));
+        g.add(at(new THREE.Mesh(new THREE.SphereGeometry(1.7 * S, 14, 10), EM.glow), e.x, e.y, BOT + 2.5)); g.add(at(box(10, z - BOT, 10, EM.hit), e.x, e.y, (z + BOT) / 2));
       } else if (k === 'pendant') {
         g.add(at(ecyl(0.12, 26, EM.slot, 6), e.x, e.y, z - 13));
         const sh = new THREE.Mesh(new THREE.ConeGeometry(5 * S, 6 * S, 24, 1, true), EM.metal); sh.material.side = THREE.DoubleSide; g.add(at(sh, e.x, e.y, z - 28));
@@ -793,10 +801,12 @@ let cur = LEVELS[0];
 const ui = id => document.getElementById(id), hint = ui('hint');
 let mode = 'doll', labelsOn = true, furnOn = true, elegHidden = false, walkPrev = null, glide = null;   // glide: a tap-to-move in progress (walk release 2)   // walkPrev: the view Exit walk returns to
 const walker = { x: 0, y: 0, yaw: 0, pitch: 0 };
+try { if (!localStorage.getItem('studio.fix15o')) { localStorage.removeItem('studio.fixtures'); localStorage.setItem('studio.fix15o', '1'); } } catch (e) {}   // 15o: an 'off' clicked while the button was broken is cleared once
 let fixOn = (() => { try { return localStorage.getItem('studio.fixtures') !== '0'; } catch (e) { return true; } })();   // 21f: fixtures on unless this browser turned them off
 function refresh() {
   for (const v of LEVELS) {
-    v.root.visible = v === cur && !window.__extOn;   // 15h: hidden while Outside is on v.labs.visible = labelsOn && mode !== 'walk'; v.furn.visible = furnOn; v.ceil.visible = mode === 'walk'; for (const k in v.g) v.g[k].visible = LAY[k]; v.fix.visible = fixOn && !LAY.elec;
+    v.root.visible = v === cur && !window.__extOn;   // 15h: hidden while Outside is on
+    v.labs.visible = labelsOn && mode !== 'walk'; v.furn.visible = furnOn; v.ceil.visible = mode === 'walk'; for (const k in v.g) v.g[k].visible = LAY[k]; v.fix.visible = fixOn && !LAY.elec; if (v.mk) v.mk.visible = mkOn();
   }
   ui('bL1').classList.toggle('on', cur === LEVELS[0] && !window.__extOn); ui('bL0').classList.toggle('on', cur === LEVELS[1] && !window.__extOn);
   ui('bWalk2').style.display = cur.L.starts.length > 1 ? '' : 'none'; if (cur.L.starts[1]) ui('bWalk2').textContent = cur.L.starts[1].label || 'Walk ' + cur.L.starts[1].name;
@@ -815,6 +825,7 @@ function refresh() {
   ui('xh').style.display = anyLay() && mode === 'walk' && document.pointerLockElement === canvas ? 'block' : 'none';
   ui('bWalk').textContent = cur.L.starts.length > 1 ? 'Walk ' + cur.L.starts[0].name.toLowerCase() : 'Walk';
   if (window.__walkUi) window.__walkUi();
+  if (window.__mkKey) window.__mkKey();
 }
 function walkMark() { if (mode !== 'walk') walkPrev = { mode, ext: !!window.__extOn, level: cur.L.id, c: camera.position.toArray(), t: controls.target.toArray(), fov: camera.fov }; }   // walk release 1b: remember the view before a walk
 function setMode(m, startIdx = 0) {
@@ -846,6 +857,29 @@ ui('bTop').onclick = () => setMode('top');
 ui('bWalk').onclick = () => setMode('walk', 0);
 ui('bWalk2').onclick = () => setMode('walk', 1);
 ui('bFurn').onclick = e => { furnOn = !furnOn; e.target.classList.toggle('on', furnOn); refresh(); };
+// 15o (owner 12/21): every electrical device readable from above. Colour-coded markers, larger than the devices, in Dollhouse and Top only.
+const MK = { light: ['', '#f5b301', 'Light', '#222'], pendant: ['P', '#f5b301', 'Pendant', '#222'], outlet: ['O', '#1565c0', 'Outlet'], switch: ['S', '#2e7d32', 'Switch'], appl: ['A', '#5e35b1', 'Appliance power'],
+  tv: ['TV', '#00838f', 'TV box'], data: ['D', '#ad1457', 'Data or Wi-Fi'], alarm: ['!', '#d32f2f', 'Smoke or CO alarm'], fan: ['F', '#546e7a', 'Fan'], sense: ['T', '#795548', 'Thermostat or sensor'], panel: ['EP', '#212121', 'Electrical panel'] };
+const MKK = { light: 'light', wash: 'light', accentC: 'light', closet: 'light', vanity: 'light', sconce: 'light', picture: 'light', pendant: 'pendant', outlet: 'outlet', switch: 'switch', appl: 'appl', tv: 'tv', tvcap: 'tv',
+  data: 'data', wifi: 'data', smoke: 'alarm', smokeco: 'alarm', cfan: 'fan', efan: 'fan', motion: 'sense', tstat: 'sense', sensor: 'sense', panel: 'panel' };
+const mkMats = {}; for (const k in MK) { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), [t, col, , ink] = MK[k];
+  x.beginPath(); x.arc(32, 32, 28, 0, 7); x.fillStyle = col; x.fill(); x.lineWidth = 5; x.strokeStyle = '#fff'; x.stroke();
+  x.fillStyle = ink || '#fff'; x.font = `bold ${t.length > 1 ? 26 : 36}px Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, 32, 34);
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; mkMats[k] = new THREE.SpriteMaterial({ map: tx, depthTest: false, depthWrite: false, transparent: true, toneMapped: false }); }
+const mkTour = () => { const t = document.getElementById('pTour'); return !!t && t.style.display === 'block'; };   // 15p: no markers while the guided tour card is open
+const mkOn = () => (fixOn || LAY.elec) && mode !== 'walk' && !assume && !mkTour();
+for (const v of LEVELS) { const g = new THREE.Group(), put = []; g.visible = false;
+  for (const e of (v.L.electrical || [])) { const k = MKK[e.k]; if (!k) { console.warn('no marker for', e.k); continue; }
+    let x = e.x, y = e.y; if (e.z !== undefined) { x += e.nx * 6; y += e.ny * 6; }
+    for (const d of [0, 9, -9, 18, -18]) { const X = x + (e.z !== undefined && e.nx ? 0 : d), Y = y + (e.z !== undefined && e.nx ? d : 0); if (put.every(p => Math.hypot(p[0] - X, p[1] - Y) > 8)) { x = X; y = Y; break; } }   // side by side where two share a spot
+    put.push([x, y]); const s = new THREE.Sprite(mkMats[k]), w = (k === 'light' ? 7 : 10) * (LOWPOWER ? 1.6 : 1); s.scale.set(w * S, w * S, 1); s.renderOrder = 40; s.raycast = function (r, h) { if (r.camera && r === ray) THREE.Sprite.prototype.raycast.call(this, r, h); };
+    at(s, x, y, e.z !== undefined ? e.z : v.L.ceil - 2); s.userData = { label: e.label, elec: { src: e.src, hz: e.z !== undefined ? ` Mounting height: about ${e.z} in to center (assumed).` : ' Ceiling-mounted.' }, mk: k }; g.add(s); }
+  v.mk = g; v.root.add(g); }
+{ const el = document.createElement('details'); el.id = 'mkey'; el.open = innerWidth > 900 && innerHeight > 600; document.body.appendChild(el);
+  el.innerHTML = '<summary>Electrical key</summary>' + Object.values(MK).map(([t, c, n, ink]) => `<div><i style="background:${c};color:${ink || '#fff'}">${t}</i>${n}</div>`).join('') + '<p>From your lighting and power sheets. Markers are larger than the devices. Tap one for its label.</p>';
+  window.__mkKey = () => { for (const v of LEVELS) if (v.mk) v.mk.visible = mkOn(); el.style.display = mkOn() && !window.__extOn ? 'block' : 'none'; }; }
+window.__mk = { count: id => LEVELS.find(v => v.L.id === id).mk.children.length, kinds: id => [...new Set(LEVELS.find(v => v.L.id === id).mk.children.map(s => s.userData.mk))], visible: id => { const v = LEVELS.find(v => v.L.id === id); return v.root.visible && v.mk.visible; },
+  at: (id, re) => { const s = LEVELS.find(v => v.L.id === id).mk.children.find(s => new RegExp(re).test(s.userData.label)); return s ? [s.position.x / S, s.position.z / S, s.position.y / S] : null; } };
 function setFixtures(on) { fixOn = !!on; try { localStorage.setItem('studio.fixtures', fixOn ? '1' : '0'); } catch (e) {} ui('bFix').classList.toggle('on', fixOn); refresh(); }
 ui('bFix').classList.toggle('on', fixOn); ui('bFix').onclick = () => setFixtures(!fixOn);
 window.__fix = { set: setFixtures, on: () => fixOn, count: id => { let n = 0; LEVELS.find(v => v.L.id === id).fix.traverse(o => { if (o.isMesh && o.material.visible !== false) n++; }); return n; }, kinds: id => [...new Set(LEVELS.find(v => v.L.id === id).fix.children.map(g => g.children.length))].length, visible: id => LEVELS.find(v => v.L.id === id).fix.visible,
@@ -870,7 +904,7 @@ function applyAssume() {
   } else lg.style.display = 'none';
 }
 ui('bAs').onclick = () => { assume = !assume; applyAssume(); };
-const V_NOTE = '2026-12-15n';   // 12/01o: build id the note's close is remembered for
+const V_NOTE = '2026-12-15p';   // 12/01o: build id the note's close is remembered for
 ui('noteX').onclick = () => { ui('note').style.display = 'none'; try { localStorage.setItem('douglas.studio.noteHidden', V_NOTE); } catch (e) {} };
 try { if (localStorage.getItem('douglas.studio.noteHidden') === V_NOTE) ui('note').style.display = 'none'; } catch (e) {}   // 12/01o: closing the note is remembered for this build
 
@@ -971,10 +1005,12 @@ canvas.addEventListener('pointerup', e => {
   ray.setFromCamera(new THREE.Vector2(sx, sy), camera);
   const ok = h => assume ? h.object.userData.info : h.object.userData.label;
   const sysObjs = Object.keys(LAY).filter(k => LAY[k] && k !== 'rated').flatMap(k => cur.g[k].children);
+  const mkHit = cur.mk.visible ? ray.intersectObjects(cur.mk.children, false)[0] : null;   // 15o: markers draw over everything, so they take the tap first
   let hit = sysObjs.length ? ray.intersectObjects(sysObjs, true).find(ok) : null;
   if (!hit && LAY.rated) hit = ray.intersectObjects(cur.g.rated.children, true).find(ok) || null;
   const other = ray.intersectObjects([...(furnOn ? cur.furn.children : []), ...cur.walls.children, ...(cur.fix.visible ? cur.fix.children : []), ...(mode === 'walk' ? cur.ceil.children : [])], true).find(ok);
   if (!hit || (other && other.distance < hit.distance - 0.05)) hit = other || hit;
+  if (mkHit) hit = mkHit;
   if (hit && mode === 'walk' && hit.distance > 6) hit = null;
   const p = ui('pick');
   if (hit && hit.object.userData.rec) { p.innerHTML = recHTML(hit.object.userData.rec); p.style.display = 'block'; }
@@ -1542,6 +1578,8 @@ function makeAdded(a) {   // a = {key, cat, x, y, level} with x, y the piece's c
 // arrangement state: {items: {key: {dx, dy, rot, sx, sy, removed}}, added: [{key, cat, x, y}]}
 const blankArr = () => ({ items: {}, added: [] });
 const cloneArr = a => JSON.parse(JSON.stringify(a || blankArr()));
+{ const mv = a => { if (!a || !a.items) return a; const o = {}; for (const k in a.items) { const m = /^m(\d+)$/.exec(k), n = m ? +m[1] : -1; if (n === 13) continue; o[n > 13 ? 'm' + (n - 1) : k] = a.items[k]; } return { ...a, items: o }; };
+  if (!store.get('douglas.studio.arr15o')) { const a = store.get('douglas.studio.arr'); if (a && a.items) store.set('douglas.studio.arr', mv(a)); for (const s of saved) for (const k of ['arr', 'arrange', 'arrangement']) if (s[k]) s[k] = mv(s[k]); if (saved.length) store.set('douglas.studio.saved', saved); store.set('douglas.studio.arr15o', true); } }   // 15o: the chair (m13) left the furniture list
 let ARR = (() => { const a = store.get('douglas.studio.arr'); return a && a.items && Array.isArray(a.added) ? a : blankArr(); })();
 const T = key => ARR.items[key] || (ARR.items[key] = { dx: 0, dy: 0, rot: 0, sx: 1, sy: 1, removed: false });
 const isIdentity = t => !t || (!t.dx && !t.dy && !t.rot && (t.sx ?? 1) === 1 && (t.sy ?? 1) === 1 && !t.removed);
@@ -2297,6 +2335,7 @@ function setMovie(on) {
   if (on) { m.s = { hemi: hemiLight.intensity, sun: sun.intensity, bg: scene.background.getHex(), sky: skyFill.intensity, env: scene.environment };
     hemiLight.intensity = 0.05; sun.intensity = 0; skyFill.intensity = 0; scene.environment = null; scene.background.set(0x0b0d12); lamp.intensity = 0; }
   else if (m.s) { hemiLight.intensity = m.s.hemi; sun.intensity = m.s.sun; skyFill.intensity = m.s.sky; scene.environment = m.s.env; scene.background.setHex(m.s.bg); lamp.intensity = mode === 'walk' ? 6 : 0; }
+  EM.glow.emissiveIntensity = movieOn ? 0.03 : 3;   // 15o: with the ceiling drawn again, the fixtures go dark in the movie scene
   m.g.visible = movieOn; }
 window.__movie = { set: setMovie, on: () => movieOn, info: () => (movieBuild(), { tv: MV.tv, bar: MV.bar, parts: MV.g.children.length, hemi: hemiLight.intensity }) };
 
@@ -3278,9 +3317,9 @@ function fromImg(id, px, py) {
   const z = d.zones[0]; return [(px - z.bx) / z.ax, (py - z.by) / z.ay];
 }
 
-Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15n').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
+Promise.all(['data/minimap.json', 'data/places.json'].map(u => fetch(u + '?v=2026-12-15p').then(r => { if (!r.ok) throw new Error(u + ': ' + r.status); return r.json(); })))
   .then(([d, P]) => Promise.all(Object.entries(d.levels).map(([id, l]) => new Promise((res, rej) => {
-    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15n';
+    const im = new Image(); im.onload = () => { mini.img[id] = im; res(); }; im.onerror = () => rej(new Error(l.img)); im.src = 'data/' + l.img + '?v=2026-12-15p';
   }))).then(() => {
     mini.data = d; mini.places = Object.entries(P.places).map(([id, p]) => ({ id, ...p })).filter(p => p.at && lvById(p.level));
     const sel = ui('miniGo');
@@ -3635,8 +3674,9 @@ for (const v of LEVELS) {
   for (const [m, gs] of byMat) { const g = mergeGeometries(gs, false); if (g) merged.add(new THREE.Mesh(g, m)); gs.forEach(q => q.dispose()); }
   v.fix.add(merged); fixParts.set(v, { orig, merged });
 }
-function fixAssume() { for (const { orig, merged } of fixParts.values()) { merged.visible = !assume; for (const o of orig) o.visible = assume; } }   // the per-device meshes still take taps while hidden (rays ignore visibility)
+function fixAssume() { for (const v of LEVELS) v.mk.visible = mkOn(); window.__mkKey(); for (const { orig, merged } of fixParts.values()) { merged.visible = !assume; for (const o of orig) o.visible = assume; } }   // the per-device meshes still take taps while hidden (rays ignore visibility)
 fixAssume(); window.__fixReady = true;
+{ const ov = ao.overrideVisibility.bind(ao); ao.overrideVisibility = () => { ov(); for (const v of LEVELS) v.mk.visible = false; }; }   // 15o: markers stay out of the soft-shade pass (it drew black patches); it restores them itself
 window.__fix.drawn = id => { const p = fixParts.get(LEVELS.find(v => v.L.id === id)); return { merged: p.merged.children.length, devices: p.orig.length }; };
 window.__design = { feats: () => Object.fromEntries(Object.entries(FEAT).map(([c, g]) => [c, Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.visible]))])),
   stageVisible: label => { let r = null; for (const g of stageRoot.values()) for (const c of g.children) c.traverse(o => { if (o.isMesh && o.userData.label === label) r = c.visible && g.visible; }); return r; },
@@ -4245,8 +4285,8 @@ renderer.setAnimationLoop(() => {
   if (!cmp.on) updateLabels(); else hideLabels();
 });
 </script>
-<script type="module" src="present.js?v=2026-12-15n"></script>
-<script type="module" src="nav.js?v=2026-12-15n"></script>
-<script type="module" src="exterior.js?v=2026-12-15n"></script>
+<script type="module" src="present.js?v=2026-12-15p"></script>
+<script type="module" src="nav.js?v=2026-12-15p"></script>
+<script type="module" src="exterior.js?v=2026-12-15p"></script>
 </body>
 </html>

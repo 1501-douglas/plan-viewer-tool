@@ -2,7 +2,7 @@
 // Opening screen, guided tour, shareable view links and plan-viewer handoff.
 // Presentation only: it moves the camera and applies existing finish picks through window.__studio.
 // It adds no geometry and changes no records.
-const V = '2026-12-15n';   // studio files version
+const V = '2026-12-15p';   // studio files version
 const VIEWER = '../1501-Douglas-Sheet-Viewer.html?v=2026-12-14t';   // 15f: the current viewer build
 const K_SEEN = 'douglas.studio.intro.seen', K_PICK = 'douglas.studio.pick.v3';
 const ls = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
@@ -126,10 +126,10 @@ function showStop(i) {
   const t = STOPS[tourAt];
   if (t) ST.goShot(t.cam ? { id: 'tour-' + tourAt, level: ST.shotById(t.shot)?.level || 'lower', ...t.cam } : ST.shotById(t.shot));
   ST.highlight(t && t.highlight ? t.highlight : null);
-  renderTour(); $('note').style.display = 'none'; $('elegend').style.display = 'none';
+  renderTour(); if (window.__mkKey) window.__mkKey(); $('note').style.display = 'none'; $('elegend').style.display = 'none';
 }
 function startTour(i = 0) { hideStudioChrome(); closeLink(false); showStop(i); }
-function stopTour() { tourAt = -1; ST.highlight(null); renderTour(); }
+function stopTour() { tourAt = -1; ST.highlight(null); renderTour(); if (window.__mkKey) window.__mkKey(); }
 tourEl.addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
   const a = b.dataset.t;
