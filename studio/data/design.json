@@ -741,6 +741,23 @@
      "color": "#efe8dc"
     }
    }
+  },
+  "ffriser": {
+   "label": "Kitchen duct riser (comparison, owner 12/22)",
+   "items": {
+    "plain": {
+     "name": "As designed now: plain drywall box beside the fridge",
+     "color": "#d9d2c6"
+    },
+    "panel": {
+     "name": "Pantry look: cabinet panels to the ceiling, fridge built in",
+     "color": "#f4f2ec"
+    },
+    "paint": {
+     "name": "Budget: painted, baseboard around it, cabinet over the fridge",
+     "color": "#cfc8bb"
+    }
+   }
   }
  },
  "schemes": [
@@ -947,6 +964,17 @@
    "yaw": 0.64,
    "pitch": -0.1,
    "fov": 70
+  },
+  {
+   "id": "ff-riser",
+   "name": "10b. Kitchen: fridge and duct riser",
+   "level": "first",
+   "x": 97,
+   "y": 160,
+   "eye": 60,
+   "yaw": -1.12,
+   "pitch": -0.06,
+   "fov": 74
   },
   {
    "id": "ff-fridgewall",
@@ -2427,6 +2455,12 @@
     "why": "Owner 12/13: the living room window wall gets a flat-face pelmet, wall to wall from the TV build-out to the east wall (about 199 in), about 8 in deep and 6 in down from the 96 in ceiling, painted the wall colour, with a manual ceiling-mounted ripplefold track inside and oatmeal linen-look sheers to the floor (about 1/2 in clear). The inside-mount shade stays. The two window sconces are removed and their boxes patched. A concealed LED strip at the back of the pelmet, behind the track, aimed down (3000K, CRI 90+), runs on the existing switch 9X as a dimmer, with its driver inside the pelmet. A one-wall exception to the 11/29 no-decorative-molding rule; replaces the 11/22 window decision. Found on the model: the sheers hang about 4.5 to 6.5 in off the wall and the sofa's south end (about 3.5 in off the wall) reaches into them; the sofa would move about 6 in north (it is not moved here). The owner M001 sketch puts both living room ceiling supplies about 2.5 in off this wall, inside the pelmet zone. The LED glow is approximate: the studio's fixtures are not light sources.",
     "source": "Owner 12/13 (chat); 11/22 window decision; 11/29 trim rule; owner M001 sketch (register positions)",
     "fix": "Mechanical engineer: relocate the two supplies outside the pelmet and curtain zone and confirm airflow and throw on the engineered layout. Pick the track first, then size the pelmet; confirm the LED channel position against the track and fabric (no hot streak), driver removal from below, and dimmer compatibility with switch 9X. Blocking for the track."
+   },
+   "ffriser": {
+    "status": "concept",
+    "why": "Owner 12/22: wants the duct riser in the kitchen to be inconspicuous. A mockup for comparison only, not a decision and not approved for construction. The riser itself is unchanged. The panels are drawn as a surface layer over the finished enclosure; the doors on the riser are for looks and do not open.",
+    "source": "Owner 12/22 (chat); riser location, owner 11/20; model positions within about 4 in",
+    "fix": "HVAC engineer sizes the ducts and the enclosure first. Architect confirms whether the enclosure must be rated. Then the fridge model, the panel depth, and matching panels from the maker of the owned cabinets. The kitchen light switch at this corner needs a new spot clear of the riser."
    }
   },
   "aduwin": {
@@ -17647,6 +17681,625 @@
     }
    ],
    "before": []
+  },
+  "ffriser": {
+   "plain": [],
+   "panel": [
+    {
+     "type": "box",
+     "x": 167.7,
+     "y": 93.5,
+     "w": 23.8,
+     "d": 35.6,
+     "z": 72,
+     "h": 12,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.8,
+     "y": 93.7,
+     "w": 0.9,
+     "d": 17.5,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 93.7,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 109.0,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 95.9,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 72.2,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 95.9,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 81.6,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.8,
+     "y": 111.4,
+     "w": 0.9,
+     "d": 17.5,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 111.4,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 126.7,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 113.60000000000001,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 72.2,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 113.60000000000001,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 81.6,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167,
+     "y": 92.75,
+     "w": 24.5,
+     "d": 0.75,
+     "z": 36,
+     "h": 60,
+     "mat": "cab",
+     "level": "first",
+     "label": "Side panel on the open side of the fridge (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.2,
+     "y": 129.1,
+     "w": 1.2,
+     "d": 1.9,
+     "z": 0,
+     "h": 84,
+     "mat": "cab",
+     "level": "first",
+     "label": "Filler strip between the fridge and the riser, about 2 in (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.2,
+     "y": 92.75,
+     "w": 24.3,
+     "d": 38.25,
+     "z": 84,
+     "h": 12,
+     "mat": "cab",
+     "level": "first",
+     "label": "Flat strip above the doors, up to the ceiling (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.2,
+     "y": 131,
+     "w": 1.3,
+     "d": 24,
+     "z": 84,
+     "h": 12,
+     "mat": "cab",
+     "level": "first",
+     "label": "Flat strip above the doors, up to the ceiling (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 168.2,
+     "y": 131,
+     "w": 0.3,
+     "d": 23.2,
+     "z": 0,
+     "h": 4.5,
+     "mat": "black",
+     "level": "first",
+     "label": "Recessed toe kick, for looks (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.7,
+     "y": 131,
+     "w": 0.8,
+     "d": 24,
+     "z": 4.5,
+     "h": 79.5,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.8,
+     "y": 131.2,
+     "w": 0.9,
+     "d": 11.7,
+     "z": 4.7,
+     "h": 79.1,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 131.2,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 4.7,
+     "h": 79.1,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 140.7,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 4.7,
+     "h": 79.1,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 133.39999999999998,
+     "w": 0.4,
+     "d": 7.299999999999999,
+     "z": 4.7,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 133.39999999999998,
+     "w": 0.4,
+     "d": 7.299999999999999,
+     "z": 81.6,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.8,
+     "y": 143.1,
+     "w": 0.9,
+     "d": 11.7,
+     "z": 4.7,
+     "h": 79.1,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 143.1,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 4.7,
+     "h": 79.1,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 152.6,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 4.7,
+     "h": 79.1,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 145.29999999999998,
+     "w": 0.4,
+     "d": 7.299999999999999,
+     "z": 4.7,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 145.29999999999998,
+     "w": 0.4,
+     "d": 7.299999999999999,
+     "z": 81.6,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Riser cover: fixed shaker panel made to look like pantry doors; it does not open (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 165.5,
+     "y": 141.7,
+     "w": 0.9,
+     "d": 0.6,
+     "z": 38,
+     "h": 12,
+     "mat": "black",
+     "level": "first",
+     "label": "Pull, matte black (placeholder)"
+    },
+    {
+     "type": "box",
+     "x": 165.5,
+     "y": 143.7,
+     "w": 0.9,
+     "d": 0.6,
+     "z": 38,
+     "h": 12,
+     "mat": "black",
+     "level": "first",
+     "label": "Pull, matte black (placeholder)"
+    },
+    {
+     "type": "box",
+     "x": 165.5,
+     "y": 109.6,
+     "w": 0.9,
+     "d": 0.6,
+     "z": 73.2,
+     "h": 4,
+     "mat": "black",
+     "level": "first",
+     "label": "Pull, matte black (placeholder)"
+    },
+    {
+     "type": "box",
+     "x": 165.5,
+     "y": 112.4,
+     "w": 0.9,
+     "d": 0.6,
+     "z": 73.2,
+     "h": 4,
+     "mat": "black",
+     "level": "first",
+     "label": "Pull, matte black (placeholder)"
+    },
+    {
+     "type": "box",
+     "x": 168.5,
+     "y": 152,
+     "w": 27.5,
+     "d": 3,
+     "z": 0,
+     "h": 96,
+     "mat": "wallpaint",
+     "level": "first",
+     "label": "Hall side of the riser: brought flush with the closet wall, wall colour (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.2,
+     "y": 154.2,
+     "w": 1.3,
+     "d": 0.8,
+     "z": 0,
+     "h": 84,
+     "mat": "cab",
+     "level": "first",
+     "label": "End panel (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 168.5,
+     "y": 155,
+     "w": 27.5,
+     "d": 0.5,
+     "z": 0,
+     "h": 4.5,
+     "mat": "trim",
+     "level": "first",
+     "label": "Baseboard carried across the riser (mockup)"
+    }
+   ],
+   "paint": [
+    {
+     "type": "box",
+     "x": 167.7,
+     "y": 93.5,
+     "w": 23.8,
+     "d": 35.6,
+     "z": 72,
+     "h": 12,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.8,
+     "y": 93.7,
+     "w": 0.9,
+     "d": 17.5,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 93.7,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 109.0,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 95.9,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 72.2,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 95.9,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 81.6,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.8,
+     "y": 111.4,
+     "w": 0.9,
+     "d": 17.5,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 111.4,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 126.7,
+     "w": 0.4,
+     "d": 2.2,
+     "z": 72.2,
+     "h": 11.6,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 113.60000000000001,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 72.2,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 166.4,
+     "y": 113.60000000000001,
+     "w": 0.4,
+     "d": 13.1,
+     "z": 81.6,
+     "h": 2.2,
+     "mat": "cab",
+     "level": "first",
+     "label": "Cabinet over the fridge, 24 in deep (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 165.5,
+     "y": 109.6,
+     "w": 0.9,
+     "d": 0.6,
+     "z": 73.2,
+     "h": 4,
+     "mat": "black",
+     "level": "first",
+     "label": "Pull, matte black (placeholder)"
+    },
+    {
+     "type": "box",
+     "x": 165.5,
+     "y": 112.4,
+     "w": 0.9,
+     "d": 0.6,
+     "z": 73.2,
+     "h": 4,
+     "mat": "black",
+     "level": "first",
+     "label": "Pull, matte black (placeholder)"
+    },
+    {
+     "type": "box",
+     "x": 168.5,
+     "y": 152,
+     "w": 27.5,
+     "d": 3,
+     "z": 0,
+     "h": 96,
+     "mat": "wallpaint",
+     "level": "first",
+     "label": "Hall side of the riser: brought flush with the closet wall, wall colour (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 168.2,
+     "y": 131,
+     "w": 0.3,
+     "d": 24,
+     "z": 0,
+     "h": 96,
+     "mat": "wallpaint",
+     "level": "first",
+     "label": "Riser, painted the wall colour (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.7,
+     "y": 131,
+     "w": 0.5,
+     "d": 24,
+     "z": 0,
+     "h": 4.5,
+     "mat": "trim",
+     "level": "first",
+     "label": "Baseboard carried across the riser (mockup)"
+    },
+    {
+     "type": "box",
+     "x": 167.7,
+     "y": 155,
+     "w": 28.3,
+     "d": 0.5,
+     "z": 0,
+     "h": 4.5,
+     "mat": "trim",
+     "level": "first",
+     "label": "Baseboard carried across the riser (mockup)"
+    }
+   ]
   }
  },
  "people": {
