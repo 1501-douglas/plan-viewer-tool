@@ -31,7 +31,7 @@ const T=(id,lab,sm,chk)=>`<label class="xtg"><input type="checkbox" id="xo_${id}
 const d=document.createElement('div');d.innerHTML=`<div id="xSide" style="display:none" role="region" aria-label="Outside">
 <h4>Outside: exterior concept</h4><p class="xw">Heights, grade, roof pitch and the ADU stair are assumed, not measured. Nothing here is approved.</p>
 <div id="xConcepts" role="group" aria-label="Exterior concept"></div><p id="xCdesc"></p>
-<h4>Show</h4>${T('light','Proposed lighting, numbers, mail','',1)}${T('elec','Exterior electrical','outlets, cameras, floodlights, Tesla charger',1)}${T('wells','ADU escape window and well','required for the ADU bedroom',1)}${T('dusk','Dusk view','approximate; fixtures not chosen',0)}${T('frames','Black window frames','preview only, not selected',0)}${T('num2','Second numbers at driveway','optional',0)}${T('fence','Fence',' ',1)}${T('plant','Trees and shrubs (generic)','',1)}${T('rent','Phase 1: landscape now, patio later','untick to see phase 2; Recommended view',1)}${T('guide','Phase 1 guide','patio outline (white), conduit (orange), drainage direction (light blue), umbrella sleeve (dark blue); suggestions',0)}${T('out','Phase 2: patios and connecting path (concept)','shows when phase 1 is unticked',1)}${T('car','Car in the driveway','Model Y size, backed in and charging; Recommended view',1)}${T('nbr','Neighbors (massing)','1510, from the aerial photo; approximate',1)}
+<h4>Show</h4>${T('light','Proposed lighting, numbers, mail','',1)}${T('elec','Exterior electrical','outlets, cameras, floodlights, Tesla charger',1)}${T('wells','ADU escape window and well','required for the ADU bedroom',1)}${T('dusk','Dusk view','approximate; fixtures not chosen',0)}${T('frames','Black window frames','preview only, not selected',0)}${T('num2','Second numbers at driveway','optional',0)}${T('fence','Fence',' ',1)}${T('plant','Trees and shrubs (generic)','',1)}${T('rent','Phase 1: landscape now, patio later','untick to see phase 2; Recommended view',1)}${T('guide','Phase 1 guide','patio outline (white), conduit (orange), drainage direction (light blue), umbrella sleeve (dark blue); suggestions',0)}${T('drain','Roof drainage (concept)','gutter slope (light blue), buried pipe and outlets (blue), separate drains needed (pink), possible rain garden (green); not measured',0)}${T('out','Phase 2: patios and connecting path (concept)','shows when phase 1 is unticked',1)}${T('gpat','Patio beside the garage (option)','instead of the corner, which stays open lawn; untick phase 1 to see the patio',0)}${T('car','Car in the driveway','Model Y size, backed in and charging; Recommended view',1)}${T('nbr','Neighbors (massing)','1510, from the aerial photo; approximate',1)}
 <h4>Landscape lighting (proposed)</h4><p class="xw" style="color:#555">Recommended view. Glows are approximate; fixtures, spacing and output are not chosen.</p>${T('lf','Facade wash','soffit downlights, Douglas and Channing',1)}${T('lc','Corner zone','Douglas and Channing corner, own control',1)}${T('lw','Front walk and stoop','private part of the walk only',1)}${T('lp','Walls and planting','planter wall and shrub lights',1)}${T('la','Address','backlit numbers, lit panel on the mailbox post',1)}${T('lg','Gate lights','front walk gate and patio gate',1)}${T('ls','Side gate and ADU route','side gate light and the east walk path lights, own control',1)}${T('pl','Property line','at the fence (owner, 12/22)',1)}<div id="xGo2" style="margin-top:6px"><button id="xLandDusk" style="border:1px solid #1f4e79;background:#1f4e79;color:#fff;border-radius:16px;padding:6px 12px;font-size:13px;min-height:34px">Landscape at dusk</button></div>
 <h4>Explore</h4><div id="xGo"><button id="xWalk">Walk outside</button><button id="xTourBtn">Outside tour</button></div><p style="font-size:12px;color:#777;margin:6px 0 0">Walk in through the front door, the side door or the ADU door; walk out the same way from inside.</p><h4>Views</h4><div id="xViews"></div>
 <h4>Record</h4><button id="xAsmbtn">What is assumed</button><p style="font-size:12px;color:#777;margin:6px 0 0">Tap any part of the house for its source. Exterior finish record, 12/17/2026. Back inside: First floor or Lower level.</p>
@@ -91,6 +91,19 @@ const INFO={
  yplant:["Border planting", "concept", "Owner 12/22: the property runs to the fence, so the yard is planned to the fence. Brainstorming, nothing decided. The same grass and low evergreen as by the house.", "Species not chosen.", "Owner."],
  ypave:["Front patio", "concept", "Owner 12/22: the property runs to the fence, so the yard is planned to the fence. Brainstorming, nothing decided. Phase 2: about 18 x 13 ft, warm staggered slabs, joined to the front walk.", "One look with the walk, but its own base, grading and drainage design. Whether a permeable system suits each spot is open (soil test, slope). 11-D DCMR 308, 11-C 502.", "Owner / architect."],
  ypatio:["Front patio seating", "concept", "Owner 12/22: the property runs to the fence, so the yard is planned to the fence. Brainstorming, nothing decided. Phase 2: six seats, a table for four plus two lounge chairs. Metal frames, no loose cushions.", "Furnishing.", "Owner."],
+ dpipe:["Buried downspout pipe", "concept", "Suggestion, 12/24, for the owner to consider. Solid 4 in pipe from a downspout to a lawn outlet at least 10 ft from the house walls, with cleanouts. Clear of the patio, the tree and the planting screen.", "NOT for digging. The ground is drawn flat and the real grades are not measured, so whether each line falls to its outlet is unknown. Mark utilities; keep clear of the street tree roots.", "Owner to measure grades; drainage contractor."],
+ dout:["Pipe outlet in the lawn", "concept", "Suggestion, 12/24, for the owner to consider. Pop-up outlet, kept back from the sidewalk and the neighbor's lot.", "Position depends on the measured grades.", "Drainage contractor."],
+ dslope:["Gutter slope", "concept", "Suggestion, 12/24, for the owner to consider. High point in the middle, falling to both ends, so the side yard needs no downspout.", "The high gutter drops into the garage gutter at the garage end.", "Gutter contractor."],
+ dmark:["Needs its own drain", "open", "The ADU stairwell and the escape window well collect rain. Each needs its own drain.", "Not tied to the roof pipes. Where each one goes is open.", "Architect / plumber."],
+ dgarden:["Possible rain garden", "concept", "Suggestion, 12/24, for the owner to consider. A planted low spot that takes one outlet.", "Size, soil test and overflow not worked out; DOEE RiverSmart may help pay.", "Owner / DOEE."],
+ gpave:["Patio beside the garage (option)", "concept", "Option, 12/24, to compare with the corner patio; no spot chosen. About 14 x 12 ft, between the bay and the garage wall, same slabs as the front walk. Two walls shelter it; it faces Douglas only.", "Check first: whether water collects here (the ground seems to fall this way), the low summer sun from about 6 pm, and utilities. By a model test it gets about 7 hours of sun in April and August and under 2 in October. Kept about 1.3 ft off the bay wall for the lower window. Size and base not designed.", "Owner / architect / landscape contractor."],
+ gpatio:["Table for four (option)", "concept", "Option, 12/24, to compare with the corner patio; no spot chosen. Four seats, metal frames, no loose cushions.", "Furnishing.", "Owner."],
+ gumb:["Umbrella (option)", "concept", "Option, 12/24, to compare with the corner patio; no spot chosen. About 8 ft across, for summer sun. Close it in wind.", "Product, sleeve and wind rating.", "Owner."],
+ gbed:["Evergreen screen (option)", "concept", "Option, 12/24, to compare with the corner patio; no spot chosen. A clipped evergreen hedge about 5 ft tall on the Douglas and driveway sides, with a way in about 3 ft wide. Planted with the patio, not in phase 1.", "Drawn at full size; new plants may take years to fill in. Plant type for summer sun and winter shade, height rules and the driveway sight line to confirm.", "Landscaper / DOB."],
+ ggrass:["Evergreen screen (option)", "concept", "Option, 12/24, to compare with the corner patio; no spot chosen. A clipped evergreen hedge about 5 ft tall.", "Drawn at full size; new plants may take years to fill in. Plant type for summer sun and winter shade, height rules and the driveway sight line to confirm.", "Landscaper / DOB."],
+ gstone:["Path to the garage-side patio (option)", "concept", "Option, 12/24, part of the garage-side patio; no spot chosen. Slabs about 31 x 22 in, set close, in the front walk color, with gravel up to the house bed. Plain stones by the driveway.", "Built only with that patio. Slope away from the house; bury the roof drain pipe that crosses here first; locate utilities.", "Owner / landscape contractor."],
+ ggravel:["Gravel around the path (option)", "concept", "Option, 12/24, part of the garage-side patio; no spot chosen. Crushed angular gravel with a black steel edge, no extra plants.", "Needs weeding and leaf clearing. Whether gravel counts as pervious: architect.", "Owner / architect."],
+ gguide:["Garage-side patio outline", "concept", "Option, 12/24, to compare with the corner patio; no spot chosen. Footprint to keep clear in phase 1, with drainage away from both walls.", "Suggested position only; measure the grades first.", "Landscaper."],
  xwalk:["Front walk", "concept", "Owner 12/22: brainstorming, nothing decided. Part of the no-patio version. About 4 ft wide, large straight slabs, on the route of the existing stepping stones.", "The paving system, base and drainage are designed for this spot; a permeable system is open until the soil and slope are checked. Check the 50% pervious minimum (11-D DCMR 308; permeable paving counts, 11-C 502).", "Owner / DDOT / architect."],
  xbed:["Planting bed", "concept", "Owner 12/22: brainstorming, nothing decided. Part of the no-patio version. Dark mulch with black steel edging.", "Mark buried utilities before digging.", "Owner."],
  xplant:["Repeated planting", "concept", "Owner 12/22: brainstorming, nothing decided. Part of the no-patio version. Low evergreens by the house and one band of ornamental grass, in place of the round shrubs.", "Species not chosen. Kept low at the lower-level windows and off the escape window well.", "Owner."],
@@ -148,7 +161,7 @@ const INFO={
  plant:['Tree or shrub','generic','Generic placeholder for context.','Not the real trees. Large trees near any digging need a tree check.','None.'],
  planter:['Front planter wall','photo','Low walls and beds across the front, in photos.','Size and line assumed. Kept as existing red brick in every concept (no decision on record).','Measure.'],
  ground:['Ground','assumed','Drawn flat at grade 0.','Photos suggest grade falls toward the garage at the north end; not modelled.','Grade survey or spot elevations.'],
- gutter:['Fascia, gutters and downspouts','concept','Black in concepts 1 to 3; white existing.','Downspout positions assumed.','None.']
+ gutter:['Fascia, gutters and downspouts','concept','Black in concepts 1 to 3; white existing. Recommended view (12/24 suggestion): four downspouts, none in the side yard by the ADU stairs or at the garage corner by the charger. 6 in seamless aluminum with 3 x 4 in downspouts suggested.','The 2020 photo shows downspouts in the side yard; exact existing positions, and where they drain, are not recorded.','Gutter contractor; owner to trace the existing downspouts.']
 };
 const ASM=[['Patios and connecting path','a concept; back patio about 8 x 25 ft from photos, ground drawn flat, sizes, paving and planting assumed'],['Neighbor 1510','plain massing from the aerial photo; position about +/-3 ft, height assumed, no windows'],['First floor','3.5 ft above grade (about 6 stoop risers)'],['Eave','about 12 ft above grade (first floor + 8 ft ceiling and framing, A001)'],['Roof','hip, 4/12 pitch, 1.5 ft overhang; ridge about '+RIDGE.toFixed(1)+' ft'],['Lower level floor','about 5.1 ft below grade (the studio\'s assumed 103 in floor to floor)'],['Grade','flat at 0 everywhere; real grade is unmeasured and appears to fall toward the north end'],['Window heights','first floor sill about 2.8 ft above the floor; lower-level windows sill 0.4 ft and head 1.9 ft above grade; no wells drawn'],['Garage','about 16.5 x 19.3 ft from the survey, eave 9 ft, door 9 x 7 ft'],['ADU entry and side stoop','4 ft areaway with 9 risers down to a landing under a raised side stoop (about 2.3 ft high, 4 risers down to the patio); from survey labels, plans and photos'],['Escape windows','about 3.5 x 2.85 ft, sill about 44 in above the floor; wells about 4.7 x 3.2 ft and 32 in deep; ADU bedroom only (its plan-east window, on the Channing face)'],['Exterior electrical','outlets, Tesla connector and door lights are decided items at assumed positions; cameras and floodlights are suggested positions'],['Patio','bluestone from the side stoop to the garage end, wall to fence, with a gate at the north end'],['Old condensers','shown in the Existing view only; new outdoor unit locations not decided, not drawn'],['Stoop','landing about 4.5 x 5 ft, 6 risers'],['Chimney','plan chase position; top about 2 ft above the ridge'],['Site','streets, sidewalks, driveway and fence simplified from the survey; trees and shrubs generic'],['Lighting at dusk','approximate glow only; no fixture is chosen'],['Materials','generic brick, limewash and paint textures; no product is depicted'],['Landscape lighting (proposed)','glows are painted approximations, not lights or photometrics; fixture positions are assumed; nothing is placed in public space except the flagged front gate light'],['Property line','survey 258278, about 1 ft; the fence and sidewalks follow the survey from 15k'],['Walking outside','ground drawn flat at grade; stoops, steps and the areaway at the heights above; walls, fence, bins and equipment stop you; the front, side and ADU doors lead into the interior model (walls about ±4 in)']];
 
@@ -273,8 +286,9 @@ function hip(x0,x1,y0,y1,h,k){
 hip(0.5-OH,34+OH,-OH,46.1+OH,EAVE,'roof');
 hip(3.4-OH,17.5+0.2,46.1-0.5,51.25+OH,EAVE-0.15,'bayroof');
 hip(17.5-OH,34+OH,46.1,65.4+OH,GEAVE,'groof');
-// downspouts
-[[0.5,0,-1,-1],[34,0,1,-1],[34,65.4,1,1],[17.5,65.4,-1,1],[3.4,47.3,-1,1],[34,21.2,1,0]].forEach(([x,y,sx,sy])=>{const h=(y>60?GEAVE:EAVE)-0.4;box(x+sx*0.15-0.13,x+sx*0.15+0.13,y+sy*0.15-0.13,y+sy*0.15+0.13,y===21.2?0.2:0,h,M.trim,'gutter')});
+// downspouts; 24a keeps the ones it drops from the Recommended view
+const DSOLD=[];
+[[0.5,0,-1,-1],[34,0,1,-1],[34,65.4,1,1],[17.5,65.4,-1,1],[3.4,47.3,-1,1],[34,21.2,1,0]].forEach(([x,y,sx,sy])=>{const h=(y>60?GEAVE:EAVE)-0.4,ds=box(x+sx*0.15-0.13,x+sx*0.15+0.13,y+sy*0.15-0.13,y+sy*0.15+0.13,y===21.2?0.2:0,h,M.trim,'gutter');if(y===21.2||(x===34&&y>60))DSOLD.push(ds)});
 // chimney
 box(21.5,24.3,12.8,15.9,EAVE,RIDGE+2.2,M.brick,'chimney');box(21.35,24.45,12.65,16.05,RIDGE+2.2,RIDGE+2.45,M.found,'chimney');
 
@@ -500,7 +514,7 @@ for(const y of [18.7,19.5])groups.disc.push(onFace('E',y-0.35,y+0.35,3.6,4.5,0.3
 
 // ---------- lights: the studio hemisphere and sun, set by lightsFor() while outside ----------
 // ---------- state ----------
-const st={c:'pro',light:true,elec:true,wells:true,dusk:false,frames:false,num2:false,fence:true,plant:true,nbr:true,out:true,rent:true,guide:false,car:true};
+const st={c:'pro',light:true,elec:true,wells:true,dusk:false,frames:false,num2:false,fence:true,plant:true,nbr:true,out:true,rent:true,guide:false,car:true,drain:false,gpat:false};
 function apply(){
  const c=CONC[st.c];
  M.brick.map=TEX[c.brick];M.brick.needsUpdate=true;
@@ -533,14 +547,14 @@ function apply(){
 function draw(){}   // the studio renders every frame
 
 // ---------- views ----------
-const VIEWS={corner:['Corner',[-42,7,40],[15,6,-24]],front:['Douglas front',[-34,6.5,-22],[8,5,-24]],drive:['Driveway',[16,7,-98],[25,4,-58]],adu:['East side / ADU entry',[41.2,8,13],[35,1.5,-30]],patio:['Patio',[40.6,6.4,-66.5],[36.6,2,-50]],lawn:['Front patio',[-1,10.5,-21],[-15,.8,-6]],path:['Path to the back',[-10,7.2,3.4],[14,0,5.4]],yard:['Patios and path, from above',[8,96,-29],[8.1,0,-29]],channing:['Channing',[18,7,42],[18,6,-20]],air:['Aerial',[-48,72,62],[17,0,-30]]};
+const VIEWS={corner:['Corner',[-42,7,40],[15,6,-24]],front:['Douglas front',[-34,6.5,-22],[8,5,-24]],drive:['Driveway',[16,7,-98],[25,4,-58]],drain:['Roof drainage',[-44,46,16],[6,0,-28]],adu:['East side / ADU entry',[41.2,8,13],[35,1.5,-30]],patio:['Patio',[40.6,6.4,-66.5],[36.6,2,-50]],lawn:['Front patio',[-1,10.5,-21],[-15,.8,-6]],gside:['Garage side',[-13,10,-76],[9,1,-56]],path:['Path to the back',[-10,7.2,3.4],[14,0,5.4]],yard:['Patios and path, from above',[8,96,-29],[8.1,0,-29]],channing:['Channing',[18,7,42],[18,6,-20]],air:['Aerial',[-48,72,62],[17,0,-30]]};
 function go(k){const v=VIEWS[k];S.updateMatrixWorld(true);cam.position.copy(S.localToWorld(new THREE.Vector3(...v[1])));ctl.target.copy(S.localToWorld(new THREE.Vector3(...v[2])));ctl.update()}
 document.getElementById('xViews').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('');
 document.getElementById('xViews').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 document.getElementById('xConcepts').innerHTML=Object.entries(CONC).map(([k,v])=>`<button data-c="${k}">${v.n}</button>`).join('');
 document.getElementById('xConcepts').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.c=b.dataset.c;apply()}});
 const bind=(id,key)=>document.getElementById(id).addEventListener('change',e=>{st[key]=e.target.checked;apply()});
-for(const k of ['light','elec','wells','dusk','frames','num2','fence','plant','nbr','out','rent','guide','car'])bind('xo_'+k,k);
+for(const k of ['light','elec','wells','dusk','frames','num2','fence','plant','nbr','out','rent','guide','car','drain','gpat'])bind('xo_'+k,k);
 document.getElementById('xSheet').addEventListener('click',()=>{const s=document.getElementById('xSide');s.classList.toggle('open');document.getElementById('xSheet').textContent=s.classList.contains('open')?'Close':'Outside options'});
 // assumptions dialog
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -602,7 +616,7 @@ const FEN=[];{for(const pts of [arc(RD+15,130,153.0,10),arc(RD+15,154.45,168.8,6
  FEN.push([[-49,-18.2],[38.3,-18.2]]);const L=[[41.7,-18.2],[42,-18.2],[42,30],[42,65.4],[37.4,65.4]];for(let i=0;i<L.length-1;i++)FEN.push([L[i],L[i+1]])}   // 15k: side yard gate in the Channing fence (leaf open to the walker)
 // surfaces you can stand on (tops of stoops, steps and the areaway) and obstacles, from the visible meshes
 const SURFK=new Set(['stoop','sidestoop','adustair']);
-const SKIPK=new Set(['walls','garage','ground','street','drive','patio','fence','pgate','ogate','ofence','opave','opath','opaveb','ofront','oadu','rmulch','cable','zscreen','zgrass','zguide','zumb','yborder','yplant','ypave','xwalk','xbed','xgar','sgate','fgate','base','rail','fdoor','sidedoor','adudoor']);
+const SKIPK=new Set(['walls','garage','ground','street','drive','patio','fence','pgate','ogate','ofence','opave','opath','opaveb','ofront','oadu','rmulch','gpave','gbed','ggrass','gstone','ggravel','gguide','gumb','dpipe','dout','dslope','dmark','dgarden','cable','zscreen','zgrass','zguide','zumb','yborder','yplant','ypave','xwalk','xbed','xgar','sgate','fgate','base','rail','fdoor','sidedoor','adudoor']);
 let SURF=[],OBST=[];
 function cache(){SURF=[];OBST=[];S.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(S.matrixWorld).invert(),mm=new THREE.Matrix4(),bb=new THREE.Box3();
  const vis=o=>{while(o&&o!==S){if(!o.visible)return false;o=o.parent}return true};
@@ -923,6 +937,86 @@ document.getElementById('xLandDusk').addEventListener('click',()=>{for(const k o
  const coil=TS.children.filter(m=>m.userData.coil);
  const L5=window.__land;window.__land=()=>{L5();const pro=!!CONC[st.c].pro,on1=pro&&!!st.car,plug=on1&&!!st.elec;CR.forEach(m=>m.visible=on1);CB.forEach(m=>m.visible=plug);coil.forEach(m=>m.visible=!plug)};
  window.__car={car,len,nose,rear:RY,cx:CX}}
+// ---------- 24a (owner 12/24): roof drainage concept, its own switch, off by default. Routes are suggestions: the ground is drawn flat and grades are not measured ----------
+{const DR=[],mB=c=>new THREE.MeshBasicMaterial({color:c}),mP=mB('#2f86f0'),mO=mB('#ffffff'),mA=mB('#25d0e8'),mD=mB('#d63fd0'),mG=new THREE.MeshStandardMaterial({color:'#5d7f4a',roughness:1}),mR=mB('#8fe06a');
+ const seg=(a,b,m,w,h,k)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),q=new THREE.Mesh(new THREE.BoxGeometry(l+w*.5,.06,w),m);q.position.set((a[0]+b[0])/2,h,-(a[1]+b[1])/2);q.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);q.userData.k=k;S.add(q)};
+ const disc=(x,y,r,h,m,k)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.07,24),m);q.position.set(x,h,-y);q.userData.k=k;S.add(q);return q};
+ const head=(x,y,h,dx,dy,m,k,s)=>{const q=new THREE.Mesh(new THREE.ConeGeometry(.42*s,1.1*s,4),m);q.position.set(x,h,-y);q.rotation.order='YXZ';q.rotation.set(0,Math.atan2(dy,dx),-Math.PI/2);q.userData.k=k;S.add(q)};
+ // buried pipe from each downspout to a lawn outlet
+ const PIPES=[[[.35,-.15],[-2.2,-4],[-6,-12]],[[34,-.2],[33.2,-3.2],[29.5,-11.5]],[[3.25,47.45],[-2.6,47.4],[-9.2,41.4]],[[17.3,65.5],[13,66.6],[7.5,66]]];
+ grab(()=>{for(const p of PIPES){for(let i=0;i<p.length-1;i++)seg(p[i],p[i+1],mP,.3,.27,'dpipe');const e=p[p.length-1],f=p[p.length-2],l=Math.hypot(e[0]-f[0],e[1]-f[1]);disc(e[0],e[1],.95,.2,mO,'dout');disc(e[0],e[1],.68,.24,mP,'dout');head(f[0]+(e[0]-f[0])*.55,f[1]+(e[1]-f[1])*.55,.33,(e[0]-f[0])/l,(e[1]-f[1])/l,mP,'dpipe',1.1);disc(p[0][0],p[0][1],.42,.3,mA,'dpipe')}
+  // gutter slope, drawn above the gutter lip: [from, to, height]
+  for(const [a,b,h] of [[[35.7,23],[35.7,1],12.25],[[35.7,23],[35.7,45],12.25],[[35.7,48],[35.7,65.5],9.25],[[34,67.1],[18,67.1],9.25],[[17,-1.7],[2,-1.7],12.25],[[17,-1.7],[32.5,-1.7],12.25],[[-1.2,23],[-1.2,1],12.25],[[-1.2,24],[-1.2,45],12.25]]){const l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/l,(b[1]-a[1])/l];seg([a[0]+u[0]*.8,a[1]+u[1]*.8],b,mA,.22,h,'dslope');head(b[0],b[1],h+.05,u[0],u[1],mA,'dslope',1.5);head((a[0]+b[0])/2,(a[1]+b[1])/2,h+.05,u[0],u[1],mA,'dslope',1.2)}
+  // drains the roof system must not feed: ADU stairwell and escape window well
+  for(const [x,y,b] of [[36.3,34.2,LOW],[7.55,-1.7,-2.2]]){const q=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.6-b,8),mD);q.position.set(x,(3.6+b)/2,-y);q.userData.k='dmark';S.add(q);const s=new THREE.Mesh(new THREE.SphereGeometry(.42,16,12),mD);s.position.set(x,3.8,-y);s.userData.k='dmark';S.add(s)}
+  // possible rain garden at the Douglas side outlet
+  {const g=disc(-13.6,37.4,1,.05,mG,'dgarden');g.scale.set(4.2,1,3);const n=26;for(let i=0;i<n;i++){const a=i/n*6.283,c=(i+.55)/n*6.283;seg([-13.6+4.2*Math.cos(a),37.4+3*Math.sin(a)],[-13.6+4.2*Math.cos(c),37.4+3*Math.sin(c)],mR,.16,.14,'dgarden')}}
+ },DR);
+ // proposed downspouts: the side yard one and the garage corner one by the charger go away; the high gutter drops to the garage gutter instead
+ const LD=[];grab(()=>{box(35.57,35.83,46.95,47.21,GEAVE-.2,EAVE-.4,M.trim,'gutter')},LD);
+ const L6=window.__land;window.__land=()=>{L6();const pro=!!CONC[st.c].pro;DSOLD.forEach(m=>m.visible=!pro);LD.forEach(m=>m.visible=pro);DR.forEach(m=>m.visible=pro&&!!st.drain)};
+ window.__drain={DR,PIPES,DSOLD,LD}}
+// ---------- 24b (owner 12/24): the patio beside the garage as a second option, its own switch, off by default. The corner then stays open lawn. Sizes and positions are suggestions ----------
+{const GP=[],GG=[],GL=[],GB=[],DB=[],r=rnd(131),D=new THREE.Object3D(),mk=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.95},o||{})),pick=a=>a[r()*a.length|0];
+ const mM=mk('#2f2119'),mF=mk('#2b2d30',{roughness:.6,metalness:.3}),mT=mk('#c9b08a',{roughness:.8}),PT=[3,17,52.6,64.6],BEDS=[[0,2.7,54.9,67.1],[2.7,12.9,64.9,67.1],[0,2.7,49,51.9]],STONES=[];
+ const inst=(geo,list,k)=>{const im=new THREE.InstancedMesh(geo,mk('#ffffff'),list.length),c=new THREE.Color();list.forEach((q,i)=>{D.position.set(q.x,q.h,-q.y);D.rotation.order='YXZ';D.rotation.set(q.t||0,q.a||0,0);D.scale.set(...q.s);D.updateMatrix();im.setMatrixAt(i,D.matrix);im.setColorAt(i,c.set(q.c))});im.frustumCulled=false;im.userData.k=k;im.castShadow=im.receiveShadow=true;S.add(im)};
+ const [X0,X1,Y0,Y1]=PT;
+ grab(()=>{box(X0,X1,Y0,Y1,0,.075,M.ojoint,'gpave');
+  {const n=6,h=(Y1-Y0-.12*(n+1))/n,L=4.4;for(let b=0;b<n;b++){const y=Y0+.12+b*(h+.12);for(let x=X0+.12-(b%2?L/2:0);x<X1-.2;x+=L+.12){const p=Math.max(x,X0+.12),q=Math.min(x+L,X1-.12);if(q-p>.3)box(p,q,y,y+h,.02,.13,M.oslab,'gpave')}}}
+  // stepping stones: from the front walk, and a short run to the driveway
+  const st1=(x,y)=>{STONES.push([x,y]);box(x-.8,x+.8,y-.65,y+.65,.02,.12,M.oslab,'gstone')};
+  // 24d: the path from the front walk: slabs about 31 x 22 in, gravel up to the house bed, black steel edge on the lawn side
+  {const cv=new THREE.CatmullRomCurve3([[-6.85,21.8],[-6.85,43.2],[-6.3,45.6],[-4.6,48.6],[-2.6,51.6],[-1,53],[.4,53.4],[2.95,53.4]].map(p=>new THREE.Vector3(p[0],0,p[1])),false,'catmullrom',.25),N=120,q=[...Array(N+1)].map((_,i)=>[cv.getPointAt(i/N),cv.getTangentAt(i/N)]),len=cv.getLength();
+   const w=i=>1.7-.28*Math.max(0,Math.min(1,(i/N-.8)/.12)),off=(i,d)=>[q[i][0].x+q[i][1].z*d,q[i][0].z-q[i][1].x*d];
+   const surf=(pts,ix,h,m,k)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts.flatMap(p=>[p[0],h,-p[1]]),3));g.setIndex(ix);g.computeVertexNormals();const s=new THREE.Mesh(g,m);s.receiveShadow=true;s.userData.k=k;S.add(s)};
+   const strip=(a,b)=>{const p=[],ix=[];for(let i=0;i<=N;i++)p.push(off(i,a(i)),off(i,b(i)));for(let i=0;i<N;i++){const j=i*2;ix.push(j,j+1,j+2,j+1,j+3,j+2)}return [p,ix]};
+   const mG=mk('#a89b84',{side:THREE.DoubleSide}),mE=mk('#15171a',{side:THREE.DoubleSide});
+   surf(...strip(i=>-w(i),w),.06,mG,'ggravel');surf(...strip(i=>-w(i)-.07,i=>-w(i)),.16,mE,'ggravel');
+   const T=[[-5.1,43.66],[-2.25,43.66],[-2.25,47.15],[3.3,47.15],[2.7,48.92],[-.06,48.92],[-.06,51.9],[-2,50.6],[-4.4,47.2]];surf(T,THREE.ShapeUtils.triangulateShape(T.map(p=>new THREE.Vector2(...p)),[]).flat(),.05,mG,'ggravel');
+   const L=[],C=['#b5a78f','#c6b89f','#9d917c','#d1c6b1','#8c8373'],peb=(x,y)=>{const s=.075*(.6+r()*.8);L.push({x,y,h:.085,a:r()*6,s:[s,s*.6,s*(.7+r()*.6)],c:pick(C)})};
+   for(let k=0;k<5200;k++){const i=r()*N|0,p=off(i,(r()*2-1)*(w(i)-.06));peb(p[0],p[1])}
+   for(let k=0;k<2400;k++){const x=-5.05+r()*7.7,y=43.8+r()*5.1;if(x>-2.35&&y<47.25||x<-4.6&&y>46.5||x>-.1&&y>48.85)continue;peb(x,y)}
+   inst(new THREE.OctahedronGeometry(1,0),L,'ggravel');S.children[S.children.length-1].castShadow=false;
+   for(let s=.95;s<len-2.2;s+=2.25){const p=cv.getPointAt(s/len),t=cv.getTangentAt(s/len),b=new THREE.Mesh(new THREE.BoxGeometry(2.6,.11,1.85),M.oslab);b.position.set(p.x,.105,-p.z);b.rotation.y=-Math.atan2(t.x,t.z);b.castShadow=b.receiveShadow=true;b.userData.k='gstone';S.add(b);STONES.push([p.x,p.z])}}
+  st1(14.8,65.7);st1(16.4,67.4);
+  // a table for four, metal frames, no loose cushions; 24c adds an umbrella, about 8 ft, for the summer sun
+  const cx=10,cy=58.6,chair=(x,y,th)=>{const g=new THREE.Group(),b=(sx,sh,sd,px,py,pz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sh,sd),mF);m.position.set(px,py,pz);g.add(m)};b(1.5,.12,1.5,0,1.5,0);b(1.5,1.1,.1,0,2.2,-.7);for(const p of [-.65,.65])for(const q of [-.65,.65])b(.09,1.5,.09,p,.75,q);g.position.set(x,0,-y);g.rotation.y=th;S.add(g);tag(g,'gpatio')};
+  box(cx-1.9,cx+1.9,cy-1.4,cy+1.4,2.35,2.5,mT,'gpatio');for(const a of [-1.6,1.6])for(const b of [-1.1,1.1])box(cx+a-.08,cx+a+.08,cy+b-.08,cy+b+.08,.1,2.35,mF,'gpatio');
+  for(const a of [-1,1]){chair(cx+a,cy-2.4,Math.PI);chair(cx+a,cy+2.4,0)}
+  {const u=new THREE.Mesh(new THREE.ConeGeometry(4,1.35,8,1,true),mk('#efe6d4',{side:THREE.DoubleSide}));u.position.set(cx,8.35,-cy);S.add(u);tag(u,'gumb');const p=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,9.1,10),mF);p.position.set(cx,4.6,-cy);S.add(p);tag(p,'gumb')}
+  for(const [x,y] of [[3.2,51.95],[13.3,64.75]]){box(x-.12,x+.12,y-.12,y+.12,0,1.5,M.black,'gpatio');box(x-.13,x+.13,y-.13,y+.13,1.27,1.37,M.obulb,'gpatio');pool(x+.9,y-(y>60?1.2:-.6),2.8,.1,GM.poolS,GL)}
+ },GP);
+ {const s=new Set(GL);for(let i=GP.length;i--;)if(s.has(GP[i]))GP.splice(i,1)}
+ // 24c: clipped evergreen hedge about 5 ft tall, on the Douglas and driveway sides, with a 3 ft way in
+ grab(()=>{const leaf=[],G=['#2f5228','#3a6130','#345a2c','#456d38','#4d7540'],HT=5,core=mk('#26431f');
+  for(const [a,b,c,d] of BEDS){box(a,b,c,d,.01,.1,mM,'gbed');box(a+.3,b-.3,c+.2,d-.2,.1,HT-.2,core,'ggrass');
+   for(const [p,q,u,v] of [[a-.06,a,c-.06,d+.06],[b,b+.06,c-.06,d+.06],[a,b,c-.06,c],[a,b,d,d+.06]])if(!BEDS.some(z=>z[0]<(p+q)/2&&z[1]>(p+q)/2&&z[2]<(u+v)/2&&z[3]>(u+v)/2)&&!(p===2.7&&d>60))box(p,q,u,v,0,.24,M.black,'gbed');
+   const W=b-a-.5,L=d-c-.3,put=(x,y,h)=>{const s=.17+r()*.12;leaf.push({x,y,h,a:r()*6,t:r()*3,s:[s,s*.85,s],c:pick(G)})};
+   for(let i=0,n=Math.round(2*(W+L)*HT*7);i<n;i++){const t=r()*2*(W+L),h=.2+r()*(HT-.35);if(t<L)put(a+.25,c+.15+t,h);else if(t<2*L)put(b-.25,c+.15+t-L,h);else if(t<2*L+W)put(a+.25+t-2*L,c+.15,h);else put(a+.25+t-2*L-W,d-.15,h)}
+   for(let i=0,n=Math.round(W*L*10);i<n;i++)put(a+.25+r()*W,c+.15+r()*L,HT-.18+r()*.1)}
+  inst(new THREE.IcosahedronGeometry(1,0),leaf,'ggrass')},GB);
+ // phase 1 guide for this spot: outline, and drainage away from both walls
+ grab(()=>{const mO=new THREE.MeshBasicMaterial({color:'#ffffff'}),mD=new THREE.MeshBasicMaterial({color:'#27d3e6'}),dash=(a,b,m,w,s)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(l/s));for(let i=0;i<n;i++){const t=(i+.32)/n,q=new THREE.Mesh(new THREE.BoxGeometry(l/n*.64,.05,w),m);q.position.set(a[0]+(b[0]-a[0])*t+(b[0]-a[0])/n*.16,.2,-(a[1]+(b[1]-a[1])*t+(b[1]-a[1])/n*.16));q.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);q.userData.k='gguide';S.add(q)}};
+  const P=[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]];P.forEach((p,i)=>dash(p,P[(i+1)%4],mO,.22,1.5));
+  for(const [a,b] of [[[14.5,54.5],[9.5,59]],[[9.5,59],[5,63]]]){dash(a,b,mD,.2,.9);const c=new THREE.Mesh(new THREE.ConeGeometry(.45,1.1,4),mD);c.position.set(b[0],.24,-b[1]);c.rotation.order='YXZ';c.rotation.set(0,Math.atan2(b[1]-a[1],b[0]-a[0]),-Math.PI/2);c.userData.k='gguide';S.add(c)}},GG);
+ // roof drainage with this option: the garage pipe goes past the patio to the lawn by the driveway instead
+ const PB=[[17.3,65.5],[12.6,68.2],[9.2,75]],mP=new THREE.MeshBasicMaterial({color:'#2f86f0'}),mW=new THREE.MeshBasicMaterial({color:'#ffffff'});
+ grab(()=>{for(let i=0;i<2;i++){const a=PB[i],b=PB[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),q=new THREE.Mesh(new THREE.BoxGeometry(l+.15,.06,.3),mP);q.position.set((a[0]+b[0])/2,.27,-(a[1]+b[1])/2);q.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);q.userData.k='dpipe';S.add(q)}
+  for(const [R,h,m] of [[.95,.2,mW],[.68,.24,mP]]){const q=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.07,24),m);q.position.set(PB[2][0],h,-PB[2][1]);q.userData.k='dout';S.add(q)}},DB);
+ const DA=window.__drain.DR.filter(m=>/^d(pipe|out)$/.test(m.userData.k)&&m.position.x>5&&m.position.x<17.2&&-m.position.z>60);
+ const DA2=window.__drain.DR.filter(m=>/^d(pipe|out)$/.test(m.userData.k)&&m.position.x<2.5&&-m.position.z>40&&-m.position.z<49),PB2=[[3.25,47.45],[-2.6,47.4],[-10.9,43.2]],DB2=[];
+ grab(()=>{for(let i=0;i<2;i++){const a=PB2[i],b=PB2[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]),q=new THREE.Mesh(new THREE.BoxGeometry(l+.15,.06,.3),mP);q.position.set((a[0]+b[0])/2,.27,-(a[1]+b[1])/2);q.rotation.y=Math.atan2(b[1]-a[1],b[0]-a[0]);q.userData.k='dpipe';S.add(q)}
+  for(const [R,h,m] of [[.95,.2,mW],[.68,.24,mP]]){const q=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.07,24),m);q.position.set(PB2[2][0],h,-PB2[2][1]);q.userData.k='dout';S.add(q)}},DB2);
+ const MB=[];S.traverse(m=>{if(m.isMesh&&/^(mail|laddr)$/.test(m.userData.k)&&m.position.x<-5&&Math.abs(m.position.z+22.7)<.6)MB.push([m,m.position.x,m.position.z])});
+ // what the corner gives up: its patio, screen bed, and the path along Channing with its lights (the side yard walk stays)
+ const kk=m=>{let k='';m.traverse(o=>{k=k||o.userData.k||''});return k};
+ const CP=S.children.filter(m=>{const k=kk(m);return /^(ypave|ypatio|zumb|zscreen|zgrass|zguide)$/.test(k)||(k==='obol')||(k==='opath'&&m.position.x<37.5)||(m.userData.glow&&Math.abs(-m.position.z+7.2)<.05&&m.position.x>0&&m.position.x<30)}).concat(window.__y.YP);
+ const YPG=S.children.filter(m=>m.userData.glow&&!GL.includes(m)&&m.position.x<-7&&m.position.x>-25&&-m.position.z>.5&&-m.position.z<15);
+ const L7=window.__land;window.__land=()=>{L7();const pro=!!CONC[st.c].pro,g=pro&&!!st.gpat,pat=g&&st.out!==false&&!st.rent;
+  if(g){CP.forEach(m=>m.visible=false);YPG.forEach(m=>m.visible=false)}
+  GP.forEach(m=>m.visible=pat);GB.forEach(m=>m.visible=pat&&(st.plant||m.userData.k!=='ggrass'));GL.forEach(m=>m.visible=pat&&st.dusk);GG.forEach(m=>m.visible=g&&!!st.rent&&!!st.guide);
+  const dr=pro&&!!st.drain;DB.forEach(m=>m.visible=dr&&g);DA.forEach(m=>m.visible=dr&&!g);DB2.forEach(m=>m.visible=dr&&pat);DA2.forEach(m=>m.visible=dr&&!pat);for(const [m,x,z] of MB)m.position.set(pat?x-3.6:x,m.position.y,pat?z-.7:z)};
+ window.__g={GP,GB,GG,GL,DB,DA,CP,PT,BEDS,STONES,PB,PB2,DA2,DB2,MB}}
 window.__land();
 window.__ext={st,apply,go,show,setOn,on:()=>on,views:Object.keys(VIEWS),group:S,LK,LSX};
 }
